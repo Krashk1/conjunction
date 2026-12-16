@@ -1,4 +1,4 @@
-/* Witcher Masa: internet sitesi için bağlantı katmanı.
+/* Conjunction: internet sitesi için bağlantı katmanı.
    window.claude'un db / room / user arayüzünü taklit eder; mesajlar halka açık MQTT
    sunucuları üzerinden, masa koduyla türetilen anahtarla şifrelenerek taşınır.
    DM'in tarayıcısı masanın asıl kaydını tutar (host); oyuncular ona bağlanır. */
