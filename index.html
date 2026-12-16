@@ -375,6 +375,73 @@ body.csopen #csModal{display:grid;position:fixed;inset:0;z-index:55;background:#
 .csm{width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
 body.sheetwide.player #pvWrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
 @media(max-width:700px){.cstats{grid-template-columns:repeat(5,minmax(0,1fr))}.hidem{display:none}.csav{width:64px;height:64px}}
+/* ---- görünüm düzenleyici ---- */
+.lookc{padding:0;overflow:hidden}
+.lookt{display:flex;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#141417}
+.lookt button{flex:1 1 auto;min-height:42px;font-weight:600;font-size:14px}
+.lookt button[aria-selected=true]{background:#3a1715;box-shadow:inset 0 -3px 0 var(--red2)}
+.lookb{padding:12px 14px;display:grid;gap:12px;max-height:560px;overflow:auto}
+.optw label{font-weight:600;color:var(--ink);margin-bottom:6px}
+.optw label .mut{font-weight:400}
+.optg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.optg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 4px 6px;min-height:0;border-radius:10px;background:#141417;border:1px solid var(--line);transition:border-color .12s,transform .12s}
+.optg button svg{width:100%;aspect-ratio:1;border-radius:8px;background:#0d0d0f}
+.optg button span{font-size:11px;line-height:1.2;color:var(--mut);text-align:center}
+.optg button:hover{border-color:#5a5a64;transform:translateY(-1px)}
+.optg button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#221c12}
+.optg button[aria-pressed=true] span{color:var(--gold)}
+body.lookonly #bPrev,body.lookonly #bNext,body.lookonly .sidechk,body.lookonly #bldSide .ministats,body.lookonly #bldSide .chips{display:none}
+.lookcard .lookrow{display:flex;gap:16px;align-items:flex-start}
+.lookav{width:120px;height:120px;flex:0 0 120px;border-radius:50%;object-fit:cover}
+span.lookav{display:grid;place-items:center;font:700 34px Cinzel,serif;color:#111}
+/* ---- savaş sekmesi ---- */
+.cbar{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.cbar .chip{font-size:13px;padding:3px 9px}
+.chip.bad{border-color:#8c2a24;color:#ffb4ad;background:#2a1513}
+.chip.ok{border-color:#3e6b33;color:#c9eebc;background:#16220f}
+.chip.fx{background:#1f1a12;border-color:#5a4a28;color:#e8d3a2;font-size:11px}
+.chip.tg{cursor:pointer;min-height:0;padding:4px 9px;font-size:12.5px}
+.chip.tg[aria-pressed=true]{background:#3a1715;border-color:var(--red2);color:#fff}
+.atkc h3,.cscard h3{margin-bottom:6px}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:10px}
+.wcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:9px 10px;min-height:0;border-radius:10px;background:#141417;border:1px solid var(--line)}
+.wcard b{font-size:14.5px}.wcard .wd{font:700 17px Cinzel,serif;color:var(--ink)}.wcard .wd small{font:600 11px system-ui,sans-serif;color:var(--mut)}
+.wcard .mut{font-size:12px}.wcard .chips{display:flex;flex-wrap:wrap}
+.wcard.on{border-color:var(--red2);background:linear-gradient(180deg,#2a1513,#161214);box-shadow:0 0 0 1px var(--red2) inset}
+.relb{width:100%;height:5px;border-radius:3px;background:#2a2a31;overflow:hidden}.relb i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#c9a646)}
+.acfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:8px}
+.acfg label{margin-bottom:4px}
+.seg.sm button{min-height:32px;padding:4px 10px;font-size:13px}.seg.sm button small{color:var(--mut);font-size:11px}
+.seg.sm button[aria-pressed=true] small{color:#ffd2ce}
+details.mods{margin:6px 0 8px}details.mods summary{cursor:pointer;color:var(--mut);font-size:14px}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:9px 11px;border-radius:10px;background:#101013;border:1px dashed var(--line);font-size:13px;margin:4px 0 10px}
+.calc span b{color:var(--ink)}.calc span.neg b{color:#ff9d94}.calc i{color:#55555e;font-style:normal}
+.calc .tot{margin-left:auto;font:700 18px Cinzel,serif;color:var(--gold)}
+.bigacts{gap:8px}.bigacts button.big{flex:1 1 200px;min-height:52px;font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.bigacts button.big small{font-weight:400;font-size:12px;opacity:.85}
+.dgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.defb{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:1px 8px;padding:9px 10px;min-height:0;border-radius:10px;background:#141417}
+.defb b{font-size:14px}.defb .dv{grid-row:1/3;grid-column:2;font:700 20px Cinzel,serif;color:var(--sil)}
+.defb small{grid-column:1/-1;font-size:11.5px;line-height:1.3}
+.defb:hover{border-color:var(--sil)}
+.dollw{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.doll{width:110px;height:auto}
+.alist{display:grid;gap:6px}
+.arow{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;background:#141417}
+.arow small{display:block;font-size:11.5px}
+.spv{font:700 18px Cinzel,serif;min-width:52px;text-align:right}.spv small{font:12px system-ui;color:var(--mut)}.spv.hl{color:#e0b84c}
+.arow button{min-height:30px;padding:2px 9px}
+.effr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:#1d1414;border:1px solid #4a2522;margin-bottom:6px}
+.effr p{margin:2px 0;font-size:13.5px}.effr small{font-size:12px}
+.cwr{padding:9px 10px;border-radius:10px;margin-bottom:8px;background:#141417;border-left:4px solid #8a6a2a}
+.cwr.lv1{border-left-color:#c07a2a}.cwr.lv2{border-left-color:#c8322b}.cwr.lv3{border-left-color:#7a1010;background:#1a0f0f}
+.cwr p{margin:6px 0;font-size:13.5px}.chip.lvc{background:#2a1513;border-color:#5a2a27;color:#ffd2ce}
+.manl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-top:8px}
+.manr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:8px 10px;border-radius:8px;background:#141417}
+.manr small{display:block;font-size:11.5px}.manr p{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+details.cscard>summary{cursor:pointer;list-style:none}details.cscard>summary::-webkit-details-marker{display:none}
+details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard[open]>summary h3::before{content:'▾ '}
+@media(max-width:600px){.dollw{grid-template-columns:80px 1fr}.doll{width:80px}.lookcard .lookrow{flex-direction:column;align-items:center}.optg{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.calc .tot{margin-left:0}}
 
 /*BCSS-END*/
 </style>
@@ -611,6 +678,7 @@ body.sheetwide.player #pvWrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.4
       <h2>Tablolar</h2>
       <div class="row">
         <div style="flex:1 1 160px"><label for="crLv">Kritik seviyesi</label><select id="crLv"><option value="0">Basit (7+)</option><option value="1">Karmaşık (10+)</option><option value="2">Zor (13+)</option><option value="3">Ölümcül (15+)</option></select></div>
+        <div style="flex:1 1 160px"><label for="crTo">Hedef (isteğe bağlı)</label><select id="crTo"></select></div><label class="row" style="margin:0;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="crBal" style="width:20px;min-height:20px"> Dengeli silah (2d6+2)</label>
         <button class="p" id="crRoll">Kritik yara at (2d6)</button>
       </div>
       <div class="row" style="margin-top:10px">
@@ -715,6 +783,8 @@ body.sheetwide.player #pvWrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.4
       <label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" id="dStr" style="width:20px;min-height:20px"> Güçlü vuruş ×2</label>
       <label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" id="dRes" style="width:20px;min-height:20px"> Direnç ½</label>
       <label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" id="dMon" style="width:20px;min-height:20px"> Canavar vuruş tablosu</label>
+      <label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" id="dAp" style="width:20px;min-height:20px"> Zırh delici (SP ½)</label>
+      <label class="row" style="margin:0;color:var(--ink)"><input type="checkbox" id="dLz" checked style="width:20px;min-height:20px"> Hedefin bölge zırhını kullan</label>
     </div>
     <div class="row" style="margin-top:6px">
       <div style="flex:1 1 140px"><label for="dCr">Kritik ek hasar</label><select id="dCr"><option value="0">Yok</option><option value="3">Basit +3</option><option value="5">Karmaşık +5</option><option value="8">Zor +8</option><option value="10">Ölümcül +10</option></select></div>
@@ -972,8 +1042,25 @@ const PROFS={
   q:'"Bu dünyanın bir kahramana ihtiyacı yok. Bir profesyonele ihtiyacı var."',d:'Canavar avcısı. Kılıç, işaretler ve iksirlerle yaşayan, herkesin ihtiyaç duyup kimsenin sevmediği.'}
 };
 // silah ve zırh kataloğu: [ad, hasar, beceri, not]
-const WEAPONS=[['Hançer','1d6+2','smb',''],['Stiletto','1d6','smb','Gizlenebilir'],['Poniard','2d6+2','smb','Kanama %25'],['Jambiya','2d6','smb','Zırh delici, kanama %25'],['Demir uzun kılıç','2d6+2','swo',''],['Arming kılıcı','2d6+4','swo',''],['Gleddyf','3d6+2','swo',''],['Avcı palası','3d6','swo',''],['Krigsverd','4d6+4','swo',''],['Esboda','5d6','swo',''],['Kord','5d6','swo','Kanama %25'],['Witcher çelik kılıcı','4d6+2','swo','Zırh delici, iki el'],['Witcher gümüş kılıcı','1d6+2','swo','Gümüş: canavarlara +3d6'],['El baltası','2d6+1','mel',''],['Savaş baltası','5d6','mel',''],['Topuz','5d6','mel',''],['Pirinç muşta','1d6','bra','Yumruğa eklenir'],['Asa','1d6+2','sta','Uzun menzil, odak (1)'],['Mızrak','3d6','sta','Uzun menzil, iki el'],['Teber (pole axe)','4d6+2','sta','Uzun menzil'],['Fırlatma bıçağı','1d6','ath','Menzil BODY×4 m'],['Kısa yay','3d6+3','arc','100 m'],['Uzun yay','4d6','arc','200 m'],['El arbaleti','2d6+2','cro','50 m, yavaş dolum'],['Arbalet','4d6+2','cro','100 m, yavaş dolum']];
-const ARMOR=[['Gambeson','torso',3],['Aedirn gambesonu','torso',5],['Çift dokuma gambeson','torso',8],['Brigandin','torso',12],['Lyria deri ceketi','torso',16],['Plaka zırh','torso',20],['Verden okçu başlığı','head',3],['Çift dokuma başlık','head',5],['Zincir başlık','head',12],['Zırhlı başlık','head',14],['Süvari pantolonu','legs',3],['Dolgulu pantolon','legs',5],['Çift dokuma pantolon','legs',8],['Zırhlı pantolon','legs',12],['Deri kalkan','shield',4],['Çelik kalkan (buckler)','shield',6],['Temerya kalkanı','shield',8]];
+const WEAPONS=[['Hançer','1d6+2','smb',''],['Stiletto','1d6','smb','Gizlenebilir'],['Poniard','2d6+2','smb','Kanama %25'],['Jambiya','2d6','smb','Zırh delici, Kanama %25'],['Demir uzun kılıç','2d6+2','swo',''],['Arming kılıcı','2d6+4','swo',''],['Gleddyf','3d6+2','swo',''],['Avcı palası','3d6','swo',''],['Krigsverd','4d6+4','swo',''],['Esboda','5d6','swo',''],['Kord','5d6','swo','Kanama %25'],['Vicovaro kılıcı','5d6+4','swo','Dengeli'],['Torrwr','6d6','swo','Kanama %50'],['Witcher çelik kılıcı','4d6+2','swo','Zırh delici, Meteorit'],['Witcher gümüş kılıcı','1d6+2','swo','Gümüş (+3d6)'],['El baltası','2d6+1','mel',''],['Savaş baltası','5d6','mel',''],['Berserker baltası','6d6','mel','Aşındırıcı, Kanama %25'],['Topuz','5d6','mel',''],['Yayla tokmağı','6d6+2','mel','Sersemletme (−2), Meteorit'],['Pirinç muşta','1d6','bra','Yumruğa eklenir'],['Asa','1d6+2','sta','Uzun menzil, Odak (1)'],['Kancalı asa','2d6','sta','Uzun menzil, Odak (1), Kapma'],['Demir asa','3d6','sta','Uzun menzil, Odak (2)'],['Kristal asa','2d6+2','sta','Uzun menzil, Odak (3), Büyük odak'],['Mızrak','3d6','sta','Uzun menzil'],['Teber (pole axe)','4d6+2','sta','Uzun menzil'],['Kızıl teber','6d6+3','sta','Uzun menzil'],['Fırlatma bıçağı','1d6','ath','Menzil BODY×4 m'],['Fırlatma baltası','2d6','ath','Menzil BODY×2 m'],['Orion','1d6','ath','Menzil BODY×4 m'],['Kısa yay','3d6+3','arc','Menzil 100 m'],['Uzun yay','4d6','arc','Menzil 200 m'],['Savaş yayı','6d6','arc','Menzil 300 m'],['El arbaleti','2d6+2','cro','Menzil 50 m, Yavaş dolum'],['Arbalet','4d6+2','cro','Menzil 100 m, Yavaş dolum'],['Canavar avcısı arbaleti','6d6','cro','Menzil 200 m, Yavaş dolum, Zırh delici']];
+/* tür, isabet (WA), dayanıklılık, el sayısı */
+const WSTAT={'Hançer':['S/P',0,10,1],'Stiletto':['S/P',2,5,1],'Poniard':['S/P',1,10,1],'Jambiya':['S/P',2,10,1],'Demir uzun kılıç':['S/P',0,10,1],'Arming kılıcı':['S/P',0,15,1],'Gleddyf':['S/P',0,15,1],'Avcı palası':['S/P',0,15,1],'Krigsverd':['S/P',2,10,1],'Esboda':['S/P',1,10,1],'Kord':['S/P',0,15,1],'Vicovaro kılıcı':['S/P',0,15,2],'Torrwr':['S/P',0,15,2],'Witcher çelik kılıcı':['S/P',0,15,2],'Witcher gümüş kılıcı':['S/P',0,10,2],'El baltası':['S',0,10,1],'Savaş baltası':['S',0,15,1],'Berserker baltası':['S',0,15,2],'Topuz':['B',0,15,1],'Yayla tokmağı':['B',0,20,2],'Pirinç muşta':['B',1,15,1],'Asa':['B',0,10,2],'Kancalı asa':['P/B',0,10,2],'Demir asa':['B',0,15,2],'Kristal asa':['B',0,5,2],'Mızrak':['P/B',0,10,2],'Teber (pole axe)':['S/P/B',0,10,2],'Kızıl teber':['S/P/B',0,10,2],'Fırlatma bıçağı':['P',0,5,1],'Fırlatma baltası':['S',0,10,1],'Orion':['S',0,5,1],'Kısa yay':['P',0,10,2],'Uzun yay':['P',0,10,2],'Savaş yayı':['P',0,15,2],'El arbaleti':['P',1,5,1],'Arbalet':['P',1,5,2],'Canavar avcısı arbaleti':['P',1,15,2]};
+const WFXN={bleed:'Kanama: isabette yüzde şansla kanama (her tur 2 hasar, First Aid DC 15).',ap:'Zırh delici: hedefin zırhının yarısı sayılır.',stun:'Sersemletme: kafaya ya da gövdeye isabette hedef cezalı Stun save atar.',bal:'Dengeli: kritik yarada 2d6+2 atılır.',reach:'Uzun menzil: 2 m uzaktaki hedefe vurabilir.',abl:'Aşındırıcı: zırhı delerse zırhın SP\'si 1d6/2 düşer.',slow:'Yavaş dolum: doldurmak 1 eylem.',silver:'Gümüş: canavarlara ek hasar.',focus:'Odak: büyünün STA bedelini düşürür.',met:'Meteorit: meteorite zayıf canavarlara tam hasar.',conc:'Gizlenebilir: gizlemeye +2.',grab:'Kapma: boğuşma ve çelme için kullanılabilir.',punch:'Yumruk hasarına eklenir.'};
+function wfx(s){s=String(s||'');const o={};let m;if(m=s.match(/Kanama %(\d+)/))o.bleed=+m[1];if(/Zırh delici/.test(s))o.ap=1;if(m=s.match(/Sersemletme \(([−-]?\d+)\)/))o.stun=+m[1].replace('−','-');if(/Dengeli/.test(s))o.bal=1;if(/Uzun menzil/.test(s))o.reach=1;if(/Aşındırıcı/.test(s))o.abl=1;if(/Yavaş dolum/.test(s))o.slow=1;if(m=s.match(/Gümüş \(\+?(\d+d\d+)\)/))o.silver=m[1];if(m=s.match(/Odak \((\d)\)/))o.focus=+m[1];if(/Meteorit/.test(s))o.met=1;if(/Gizlenebilir/.test(s))o.conc=1;if(/Kapma/.test(s))o.grab=1;if(/Yumruğa/.test(s))o.punch=1;if(m=s.match(/Menzil ([^,]+)/))o.rng=m[1].trim();return o}
+const ARMOR=[['Gambeson','torso',3,'H'],['Aedirn gambesonu','torso',5,'H'],['Çift dokuma gambeson','torso',8,'H'],['Brigandin','torso',12,'O'],['Redanya teberci zırhı','torso',14,'O'],['Lyria deri ceketi','torso',16,'O'],['Plaka zırh','torso',20,'A'],['Hindarsfjall ağır zırhı','torso',25,'A'],['Nilfgaard plaka zırhı','torso',30,'A'],['Verden okçu başlığı','head',3,'H'],['Çift dokuma başlık','head',5,'H'],['Gözlüklü miğfer','head',8,'H'],['Zincir başlık','head',12,'O'],['Zırhlı başlık','head',14,'O'],['Temerya armeti','head',16,'O','Kısıtlı görüş'],['Büyük miğfer','head',20,'A','Kısıtlı görüş'],['Skellige miğferi','head',25,'A','Kısıtlı görüş'],['Nilfgaard miğferi','head',30,'A','Kısıtlı görüş'],['Süvari pantolonu','legs',3,'H'],['Dolgulu pantolon','legs',5,'H'],['Çift dokuma pantolon','legs',8,'H'],['Zırhlı pantolon','legs',12,'O'],['Redanya dizlikleri','legs',14,'O'],['Lyria deri pantolonu','legs',16,'O'],['Plaka dizlikler','legs',20,'A'],['Hindarsfjall ağır çorapları','legs',25,'A'],['Nilfgaard dizlikleri','legs',30,'A'],['Deri kalkan','shield',4,'H'],['Çelik kalkan (buckler)','shield',6,'H'],['Temerya kalkanı','shield',8,'O'],['Skellige akıncı kalkanı','shield',10,'O'],['Kaedwen kalkanı','shield',14,'O'],['Çelik uçurtma kalkan','shield',16,'A'],['Pavese','shield',20,'A','Tam siper']];
+const ARMCLS={H:'Hafif',O:'Orta',A:'Ağır'};
+/* kritik yaralar: [zar, ad, bölge, taze etki, stabilize, tedavi edildi] */
+const CRITX=[
+ [[12,'Çatlak çene','head','Büyü becerileri ve sözlü çatışmaya −2.','Büyü ve sözlü çatışmaya −1.','Büyü becerilerine −1.'],[11,'Yüzde kalıcı yara izi','head','Empatik sözlü çatışmaya −3 (Karizma, İkna, Baştan çıkarma, Aldatma, Görgü, Liderlik).','Empatik sözlü çatışmaya −1.','Baştan çıkarmaya −1.'],[9,'Çatlak kaburga','torso','BODY −2 (HP değişmez).','BODY −1.','Taşıma kapasitesi −10.'],[6,'Yarada yabancı cisim','torso','Enfeksiyon: Recovery ve kritik iyileşme ¼.','Recovery ve kritik iyileşme ½.','Recovery −2, kritik iyileşme −1.'],[4,'Burkulmuş kol','arm','O kolla yapılan eylemlere −2.','O kolla yapılan eylemlere −1.','Etkisi kalmadı.'],[2,'Burkulmuş bacak','leg','SPD, Kaçınma ve Atletizm −2.','SPD, Kaçınma ve Atletizm −1.','SPD −1.']],
+ [[12,'Hafif kafa yarası','head','INT, WILL ve Stun −1.','INT ve WILL −1.','WILL −1.'],[11,'Kırık dişler','head','1d10 diş gider. Büyü ve sözlü çatışmaya −3.','Büyü ve sözlü çatışmaya −2.','Büyü ve sözlü çatışmaya −1.'],[9,'Yırtık dalak','torso','Her 5 turda Stun save. Kanama başlar.','Her 10 turda Stun save.','Stun −2.'],[6,'Kırık kaburgalar','torso','BODY −2, REF ve DEX −1.','BODY ve REF −1.','BODY −1.'],[4,'Kırık kol','arm','O kolla yapılan eylemlere −3.','O kolla yapılan eylemlere −2.','O kolla yapılan eylemlere −1.'],[2,'Kırık bacak','leg','SPD, Kaçınma ve Atletizm −3.','SPD, Kaçınma ve Atletizm −2.','SPD, Kaçınma ve Atletizm −1.']],
+ [[12,'Kafatası çatlağı','head','INT ve DEX −1; kafaya gelen hasar ×4. Kanama.','INT ve DEX −1; kafaya gelen hasar ×4.','Kafaya gelen hasar ×4.'],[11,'Beyin sarsıntısı','head','Her 1d6 turda Stun save; INT, REF ve DEX −2.','INT, REF ve DEX −1.','INT ve DEX −1.'],[9,'Yırtık mide','torso','Tüm eylemlere −2, her tur 4 asit hasarı.','Tüm eylemlere −2.','Tüm eylemlere −1.'],[6,'Delik akciğer','torso','BODY ve SPD −3; boğulmaya başlar.','BODY ve SPD −2.','BODY ve SPD −1.'],[4,'Açık kol kırığı','arm','Kol kullanılamaz. Kanama.','Kol kullanılamaz.','Kol askıda; eşya tutabilir.'],[2,'Açık bacak kırığı','leg','SPD, Kaçınma ve Atletizm ¼. Kanama.','SPD, Kaçınma ve Atletizm ½.','SPD, Kaçınma ve Atletizm −2.']],
+ [[12,'Boyun kırıldı / kafa koptu','head','Anında ölüm.','Stabilize edilemez.','Tedavi edilemez.'],[11,'Hasarlı göz','head','Görmeye dayalı Farkındalık −5, DEX −4. Kanama.','Görmeye dayalı Farkındalık −3, DEX −2.','Kalıcı: görmeye dayalı Farkındalık ve DEX −1.'],[9,'Kalp hasarı','torso','Hemen Death save. Stamina, SPD ve BODY ¼. Kanama.','Stamina, SPD ve BODY ½.','Kalıcı: kanamadan +2 hasar alırsın.'],[6,'Septik şok','torso','Stamina ¼; INT, WILL, REF, DEX −3. Zehirlenir.','Stamina ½; INT, WILL, REF, DEX −1.','Kalıcı: Stamina −5.'],[4,'Kopan kol','arm','Kol kullanılamaz. Kanama.','Kol kullanılamaz.','Protez takılabilir.'],[2,'Kopan bacak','leg','SPD, Kaçınma ve Atletizm ¼. Kanama.','SPD, Kaçınma ve Atletizm ¼.','Protez takılabilir.']]];
+const CRITLV=['Basit','Karmaşık','Zor','Ölümcül'],CRITBON=[3,5,8,10],CRITSTAB=[12,14,16,18];
+/* durum etkileri: açıklama, bitirmek için atış [etiket, stat, beceri, DC] */
+const EFFX={'Ateş':['Her tur vücudunun her bölgesine 5 hasar; zırh emer ama zırh ve silahlar her tur 1 aşınır.','Bir tur harcayıp yuvarlan ya da su dök.',null],'Kanama':['Her tur 2 hasar.','First Aid DC 15 ya da iyileştirme büyüsü.',['İlk yardım','INT','fir',15]],'Zehir':['Her tur 3 hasar; zırh işlemez.','Endurance DC 15.',['Dayanıklılık','BODY','end',15]],'Sersem':['Eylem yapamazsın; sana saldıran DC 10\'u geçmesi yeter. Bir darbe alırsan ayılırsın.','Tüm turunu harcayıp Stun save at.','stun'],'Donma':['SPD −3, REF −1.','Physique DC 16.',['Fizik','BODY','phy',16]],'Sendeleme':['Sonraki eylemine −2.','Sonraki turunun başında geçer.',null],'Kör':['Saldırı ve savunmaya −3, görmeye dayalı Farkındalık −5.','Bir tur harcayıp gözlerini temizle.',null],'Yerde':['Saldırı ve savunmaya −2.','Kalkmak hareket eylemin sayılır.',null],'Sarhoş':['REF, DEX ve INT −2; sözlü çatışma −3.','Ayılmayı bekle.',null]};
+/* özel manevralar: [ad, stat, beceri, ceza, açıklama] */
+const MANV=[['Hücum','REF','',-3,'Tam tur: koşu hızın kadar ilerle ve güçlü vuruş yap (−3, ×2 hasar). Engellenirse Fizik karşılaştırmasıyla rakibi yere sereblirsin.'],['Kabza vuruşu','REF','',0,'Öldürücü olmayan darbe: silah hasarının yarısı, sersemletici.'],['Silahsızlandır','REF','',0,'Kazanırsan rakibin silahı 1d6 m uzağa uçar.'],['Çelme','REF','',0,'Kazanırsan rakip yere düşer.'],['Aldatmaca','EMP','dec',0,'İlk hızlı vuruşun yerine. Rakip Farkındalıkta kaybederse ikinci saldırın +3.'],['Boğuşma','REF','bra',0,'Rakip senden uzaklaşamaz; fiziksel eylemlere −2. Tutuş, boğma ve fırlatmanın ön şartı.'],['Tutuş','REF','bra',0,'Boğuşurken: rakip kaçana kadar hareket edemez, eylem yapamaz.'],['Boğma','REF','bra',0,'Boğuşurken: rakip kurtulana kadar boğulur (her tur 3 hasar).'],['Fırlatma','REF','bra',0,'Boğuşurken: rakip yere düşer, yumruk hasarı alır ve −1 ile Stun save atar.'],['İtme tekmesi','REF','bra',0,'Rakibi BODY/3 metre geri iter; yarı hasar, hep gövdeye.']];
+const ATKMOD=[['amb','Pusu',5],['imm','Hareketsiz hedef',4],['sil','Hedef silüet halinde',2],['adg','Hedef aktif kaçınıyor',-2],['fst','Hızlı hedef (REF>10)',-3],['cone','Görüş alanı dışında',-3],['dark','Karanlık',-2],['glare','Göz alıcı ışık',-3],['fd','Hızlı çekiş',-3],['dual','Çift silah',-3],['oneh','İki elli silah tek elde',-3],['run','Koşarken atış',-3],['ric','Sekme atışı',-5]];
 const GEARMAP={'Hançer':'Hançer','Stiletto':'Stiletto','Demir uzun kılıç':'Demir uzun kılıç','Topuz':'Topuz','Kord':'Kord','Mızrak':'Mızrak','Savaş baltası':'Savaş baltası','Asa':'Asa','El arbaleti':'El arbaleti','Arbalet ve 20 cıvata':'Arbalet','Fırlatma bıçağı ×5':'Fırlatma bıçağı','Pirinç muşta':'Pirinç muşta','Witcher çelik kılıcı':'Witcher çelik kılıcı','Witcher gümüş kılıcı':'Witcher gümüş kılıcı'};
 const ARMORMAP={'Zincir başlık':'Zincir başlık','Brigandin':'Brigandin','Zırhlı pantolon':'Zırhlı pantolon','Çelik kalkan (buckler)':'Çelik kalkan (buckler)','Çift dokuma gambeson':'Çift dokuma gambeson'};
 const SIGNS=[['Aard','Hava','Değişken','2 m koni. Telekinetik dalga sendeletir; %10 + harcanan her STA için %10 yere devirme şansı. Savunma: Kaçınma ya da büyülü kalkan.'],['Igni','Ateş','Değişken','2 m koni. Harcanan her STA için 1d6 hasar; %50 tutuşturma. Savunma: Kaçınma, engelleme ya da büyülü kalkan.'],['Yrden','Karma','Değişken','3 m yarıçaplı daire, 5 tur. İçine girenin SPD ve REF\'i harcanan STA kadar düşer; maddesiz varlıklar maddeleşir.'],['Quen','Toprak','Değişken','Kendine. Harcanan her STA için kaçınamadığın ya da engelleyemediğin bir saldırıyı durduran kalkan.'],['Axii','Su','Değişken','8 m. Hedef -1 ile Stun save yapana kadar sersemler; 1\'in üstündeki her 2 STA için zorluk +1. Savunma: Büyüye direnç. İkna yerine de kullanılabilir.']];
@@ -986,7 +1073,7 @@ const NAMES={kuzey:{m:['Sigurd','Olsen','Adalbert','Aplegatt','Barclay','Jacques
  cuce:{m:['Zoltan','Yarpen','Brouver','Rodolf','Golan','Rhundurin','Barclay','Addario','Munro','Caleb'],f:['Hilde','Eibhlin','Sigrun','Bertha','Ingrid','Rhosyn','Gisela','Fiadh'],sur:['Chivay','Zigrin','Hoog','Kazmer','Bruys','Vivaldi','Bibervelt','Dhun']},
  skellige:{m:['Ragnar','Aksel','Hakon','Olaf','Hjalmar','Crach','Svanrige','Madman'],f:['Brynhild','Cerys','Holger','Ingrid','Freya','Birna','Sigrdrifa'],sur:['an Craite','Tuirseach','Dimun','Drummond','Heymaey','Brokvar']},
  witcher:{m:['Eskel','Lambert','Coën','Aiden','Brehen','Gezras','Ivar','Kiyan','Arnaghad','Vesemir','Erland','Auckes'],f:['Ciri','Vesna','Kaya','Mirra','Rhiannon','Jesca'],sur:['Rivia\'lı','Kaer Morhen\'li','Gulet\'li','Lyria\'lı','Kovir\'li','Ysgith\'li']}};
-return {RACES,STANDING,HOMES,homeLang,FAMFATE,PARFATE,WHICHPARENT,FAMSTAT,FRIEND,SIB,FORTUNE,MISFORTUNE,SUB,ALLY,ENEMY,ROMANCE,STYLE,VALUES,WITCHER,COMBAT,PROFS,WEAPONS,ARMOR,GEARMAP,ARMORMAP,SIGNS,LEVELS,STATN,LANGS,NAMES};
+return {WSTAT,WFXN,wfx,ARMCLS,CRITX,CRITLV,CRITBON,CRITSTAB,EFFX,MANV,ATKMOD,RACES,STANDING,HOMES,homeLang,FAMFATE,PARFATE,WHICHPARENT,FAMSTAT,FRIEND,SIB,FORTUNE,MISFORTUNE,SUB,ALLY,ENEMY,ROMANCE,STYLE,VALUES,WITCHER,COMBAT,PROFS,WEAPONS,ARMOR,GEARMAP,ARMORMAP,SIGNS,LEVELS,STATN,LANGS,NAMES};
 })();
 
 </script>
@@ -1266,7 +1353,7 @@ const pub=()=>{const L=sorted();const curId=S.turn>=0?L[S.turn]?.id:null;
  return{ses:S.session||null,screen:S.screen,round:S.round,last:S.last,env:S.env,pv:S.pv,
   rolls:S.rolls||[],
   ord:L.map(c=>({n:c.name,side:c.side,cur:c.id===curId,st:status(c,true),col:tokCol(c),i:ini(c.name),hid:!!c.hid,u:c.uid||null})).filter(o=>!o.hid),
-  map:{bg:S.map.bg,cells:S.map.cells,tok:S.cbt.filter(c=>!c.hid&&c.x!=null).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:c.id===curId,dead:c.hp<=0,u:c.uid||null}))}}};
+  map:{bg:S.map.bg,cells:S.map.cells,tok:S.cbt.filter(c=>!c.hid&&c.x!=null).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:c.id===curId,dead:c.hp<=0,u:c.uid||null,pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''}))}}};
 function send(){const p=pub();try{bc?.postMessage(p)}catch(e){} try{room?.emit('st',p)?.catch?.(()=>{})}catch(e){}}
 let saveT=0;
 let touched=false;
@@ -1280,7 +1367,7 @@ function renderCbt(){
   const A=attacks(c);
   return `<div class="cb ${cur&&cur.id===c.id?'cur':''}" data-id="${c.id}">
    <div class="ini" title="İnisiyatif">${c.init||'–'}</div>
-   <div><div class="nm">${avatar(c,'sig')}${esc(c.name)}${c.hid?' <span class="chip">gizli</span>':''}${c.side==='ally'?' <span class="chip">dost</span>':''}</div>
+   <div><div class="nm">${avatar(c,'sig')}${esc(c.name)}${c.hid?' <span class="chip">gizli</span>':''}${c.side==='ally'?' <span class="chip">dost</span>':''}${c.cw?.length?` <span class="chip bad" title="${esc(c.cw.map(w=>WD.CRITLV[w.l]+': '+(WD.CRITX[w.l]?.[w.i]?.[1]||'')+' ('+['taze','stabilize','tedavi edildi'][w.s|0]+')').join(' · '))}">Kritik ×${c.cw.length}</span>`:''}</div>
     <div class="mut">REF ${c.ref} · Savunma ${defOf(c)} · SP ${c.sp} · Stun ${c.stun} · ${esc(st)}${c.hp<=0?` · Death save cezası -${c.ds}`:''}</div>${c.note?`<div class="mut">${esc(c.note)}</div>`:''}</div>
    <div class="hp"><input type="number" aria-label="${esc(c.name)} HP" data-a="hp" value="${c.hp}"><span class="mut">/ ${c.max}</span></div>
    <div class="bar ${cls}"><i style="width:${pct}%"></i></div>
@@ -1297,7 +1384,7 @@ function renderCbt(){
  $('#rndTop').textContent=S.round;
  $('#sampleNote').classList.toggle('hide',!S.sample);
  const opts='<option value="">— seç —</option>'+L.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
- const keep=[$('#dTo').value,$('#oWho').value];$('#dTo').innerHTML=opts;$('#oWho').innerHTML=opts;$('#dTo').value=keep[0];$('#oWho').value=keep[1];
+ const keep=[$('#dTo').value,$('#oWho').value];$('#dTo').innerHTML=opts;$('#oWho').innerHTML=opts;$('#dTo').value=keep[0];$('#oWho').value=keep[1];{const ct=$('#crTo'),kv=ct.value;ct.innerHTML=opts;ct.value=kv}
 }
 $('#cbList').addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;const box=t.closest('.cb');const c=S.cbt.find(x=>x.id==box.dataset.id);if(!c)return;
@@ -1366,19 +1453,23 @@ $('#dmg').onclick=()=>{const p=parseDice($('#dX').value);if(!p){$('#dRes').inner
  let v=p.t,steps=[`${$('#dX').value}: ${p.rs.join('+')}${p.half?' ½':''}${p.b?(p.b>0?'+':'')+p.b:''} = ${v}`];
  if($('#dStr').checked){v*=2;steps.push(`güçlü ×2 = ${v}`)}
  if($('#dRes').checked){v=Math.floor(v/2);steps.push(`direnç ½ = ${v}`)}
- const sp=+$('#dSp').value||0;v=Math.max(0,v-sp);steps.push(`− SP ${sp} = ${v}`);
  let loc;if($('#dLoc').value==='r'){loc=locRoll($('#dMon').checked);steps.push(`yer ${loc.r}: ${loc.name} ×${loc.mult}`)}else{const m=+$('#dLoc').value;loc={name:m===3?'Kafa':m===1?'Gövde':'Uzuv',mult:m}}
+ const tg=S.cbt.find(x=>x.id==$('#dTo').value),lk=locKey(loc.name);let sp=+$('#dSp').value||0;if(tg&&$('#dLz').checked&&typeof armorLocs==='function'&&(tg.inv||[]).some(i=>i.t==='a')){sp=armorLocs(tg)[lk]?.cur||0;$('#dSp').value=sp}
+ if($('#dAp').checked){sp=Math.floor(sp/2);steps.push('zırh delici: SP ½')}v=Math.max(0,v-sp);steps.push(`− SP ${sp} = ${v}`);
  v=Math.floor(v*loc.mult);const cr=+$('#dCr').value;if(cr){v+=cr;steps.push(`kritik +${cr}`)}
- lastDmg={v,loc:loc.name,pen:v>0};
+ lastDmg={v,loc:loc.name,lk,pen:v>0};
  $('#dRes').innerHTML=`<div class="big">${v}</div><div>${esc(loc.name)} · ${esc(steps.join(' → '))}</div>`;$('#dApply').disabled=false;log(`${v} hasar (${loc.name})`,'Hasar')};
 $('#dApply').onclick=()=>{const c=S.cbt.find(x=>x.id==$('#dTo').value);if(!c||!lastDmg){$('#dTo').focus();return}
- c.hp-=lastDmg.v;if(lastDmg.pen&&c.sp>0)c.sp--;if(c.cond.includes('Sersem')&&lastDmg)c.cond=c.cond.filter(k=>k!=='Sersem');
+ c.hp-=lastDmg.v;if(lastDmg.pen){const it=typeof armorLocs==='function'?armorLocs(c)[lastDmg.lk]?.item:null;if(it){it.cur=Math.max(0,(it.cur??it.sp)-1);armorSync(c)}else if(c.sp>0&&lastDmg.lk==='torso')c.sp--}if(c.cond.includes('Sersem')&&lastDmg)c.cond=c.cond.filter(k=>k!=='Sersem');
  log(`${c.name} ${lastDmg.v} hasar aldı → ${c.hp} HP${lastDmg.pen?', zırh −1':''}`);$('#dApply').disabled=true;$('#dCr').value=0;renderAll();save()};
 $('#dTo').onchange=()=>{const c=S.cbt.find(x=>x.id==$('#dTo').value);if(c)$('#dSp').value=c.sp};
+function locKey(n){n=String(n||'');return /Kafa|Baş/.test(n)?'head':/bacak/i.test(n)?'legs':'torso'}
 
 /* ================= TABLOLAR ================= */
-$('#crRoll').onclick=()=>{const lv=+$('#crLv').value,r=d(6)+d(6),e=CRIT[lv].find(x=>r>=x[0]);
- $('#tRes').innerHTML=`<div class="big">${r}</div><h3>${CRITN[lv]}: ${esc(e[1])}</h3><div>${esc(e[2])}</div><div class="mut">+${CRITB[lv]} hasar · Stun save · Stabilize: First Aid DC ${CRITDC[lv]}</div>`;log(`${CRITN[lv]} kritik (${r}): ${e[1]}. ${e[2]}`,'Kritik')};
+let lastCrit=null;
+$('#crRoll').onclick=()=>{const lv=+$('#crLv').value,r=Math.min(12,d(6)+d(6)+($('#crBal').checked?2:0)),X=WD.CRITX[lv],ix=X.findIndex(x=>r>=x[0]),e=X[ix];lastCrit={l:lv,i:ix};const tg=S.cbt.find(x=>x.id==$('#crTo').value);
+ $('#tRes').innerHTML=`<div class="big">${r}</div><h3>${CRITN[lv]}: ${esc(e[1])} <span class="mut">(${({head:'baş',torso:'gövde',arm:'kol',leg:'bacak'})[e[2]]})</span></h3><div>${esc(e[3])}</div><div class="mut">Stabilize: ${esc(e[4])} · Tedavi: ${esc(e[5])}</div><div class="mut">+${CRITB[lv]} hasar · Stun save · Stabilize: First Aid DC ${CRITDC[lv]}</div>${tg?`<button class="p" id="crApply" style="margin-top:8px">${esc(tg.name)} karakterine uygula (+${CRITB[lv]} hasar)</button>`:''}`;log(`${CRITN[lv]} kritik (${r}): ${e[1]}. ${e[3]}`,'Kritik');
+ const ap=$('#crApply');if(ap)ap.onclick=()=>{const c=S.cbt.find(x=>x.id==$('#crTo').value);if(!c||!lastCrit)return;(c.cw=c.cw||[]).push({l:lastCrit.l,i:lastCrit.i,s:0});c.hp-=CRITB[lastCrit.l];if(/Kanama/.test(e[3])&&!c.cond.includes('Kanama'))c.cond=[...c.cond,'Kanama'];log(`${c.name}: ${e[1]} (+${CRITB[lastCrit.l]} hasar → ${c.hp} HP). Stun save atmalı.`,'Kritik');ap.disabled=true;ap.textContent='Uygulandı';renderAll();save()}};
 $('#fuGo').onclick=()=>{const t=+$('#fuT').value,v=+$('#fuV').value||0,e=FUM[t].find(x=>v<=x[0]);$('#tRes').innerHTML=`<div class="big">${v}</div><div>${esc(e[1])}</div>`;log(`Fumble ${v}: ${e[1]}`,'Fumble')};
 const locShow=m=>{const l=locRoll(m);$('#tRes').innerHTML=`<div class="big">${l.r}</div><h3>${esc(l.name)}</h3><div>Hasar ×${l.mult}</div>`;log(`Vuruş yeri ${l.r}: ${l.name} ×${l.mult}`,'Yer')};
 $('#locH').onclick=()=>locShow(false);$('#locM').onclick=()=>locShow(true);
@@ -1427,12 +1518,12 @@ function bgSvg(bg){const b=BGS[bg]||BGS.bos,W=MW*CELL,H=MH*CELL,R=mulberry(bg.le
 function drawMap(svg,m,dm){const W=MW*CELL,H=MH*CELL;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let s=bgSvg(m.bg);for(const k in m.cells)s+=cellSvg(k,m.cells[k]);
  for(let x=0;x<=MW;x++)s+=`<path d="M${x*CELL} 0v${H}" stroke="#000" stroke-opacity=".22"/>`;for(let y=0;y<=MH;y++)s+=`<path d="M0 ${y*CELL}h${W}" stroke="#000" stroke-opacity=".22"/>`;
- const toks=dm?S.cbt.filter(c=>c.x!=null).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:sorted()[S.turn]?.id===c.id,dead:c.hp<=0,hid:c.hid,spd:c.st?.SPD})):m.tok;
+ const toks=dm?S.cbt.filter(c=>c.x!=null).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:sorted()[S.turn]?.id===c.id,dead:c.hp<=0,hid:c.hid,spd:c.st?.SPD,pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''})):m.tok;
  if(dm&&selId!=null){const t=toks.find(t=>t.id===selId);if(t){const r=(t.spd||6)/2*CELL;s+=`<circle cx="${t.x*CELL+20}" cy="${t.y*CELL+20}" r="${r}" fill="#d9b25f14" stroke="#d9b25f" stroke-dasharray="6 5"/>`}}
  toks.forEach(t=>{const cx=t.x*CELL+20,cy=t.y*CELL+20,ring=t.side==='pc'?'#f4f4f4':t.side==='ally'?'#7fb069':'#2a0f0d';
   s+=`<g class="tok" data-id="${t.id}" transform="translate(${cx} ${cy})" opacity="${t.hid?.45:1}">${t.cur?`<circle r="19" fill="none" stroke="#d9b25f" stroke-width="3"><animate attributeName="r" values="17;20;17" dur="1.6s" repeatCount="indefinite"/></circle>`:''}${dm&&selId===t.id?'<circle r="19" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>':''}
   <circle r="15" fill="${t.col}" stroke="${ring}" stroke-width="2.5"${t.side==='npc'?'':''}/>${t.side==='npc'?'<path d="M-6 -15 L0 -21 L6 -15" fill="'+ring+'"/>':''}
-  <text y="1" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#111">${esc(t.i)}</text>
+  ${t.pt&&typeof portraitSvg==='function'?portraitSvg(t.pt,t.rk,t.sx,'',{x:-14,y:-14,w:28,noFrame:1})+`<circle r="15" fill="none" stroke="${t.col}" stroke-width="2.5"/>`:`<text y="1" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#111">${esc(t.i)}</text>`}
   ${t.dead?'<path d="M-11 -11L11 11M11 -11L-11 11" stroke="#c8322b" stroke-width="4"/>':''}
   ${dm?`<title>${esc(t.n)}</title>`:`<text y="27" text-anchor="middle" font-size="10" font-family="Source Sans 3,sans-serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(t.n.length>14?t.n.slice(0,13)+'…':t.n)}</text>`}</g>`});
  svg.innerHTML=s}
@@ -1487,10 +1578,10 @@ $('#newWiz').onclick=()=>openBuilder({title:'Karakter yaratıcı (DM)',label:'Ka
 var csId=null,csTab="act",csAll=false;
 function openCsModal(id){csId=id;csTab='act';document.body.classList.add('csopen');renderCsModal();$('#csClose').focus()}
 function renderCsModal(){const c=S.cbt.find(x=>x.id===csId);if(!c){document.body.classList.remove('csopen');return}$('#csmBody').innerHTML=csHeader(c)+csTabsHtml(csTab)+`<div class="cspanel">${csBody(c,csTab,{all:csAll})}</div>`}
-function dmCsRoll(c,lbl,base){const a=d10x(),tot=a.kind==='fum'?Math.max(0,base+a.v):base+a.v;const r=$('#csRoll');r.classList.remove('hide');
- r.innerHTML=`<div class="myroll"><svg class="d10" id="csD10" viewBox="0 0 100 100"></svg><div><div class="big">${tot}</div><div>${esc(c.name)}: ${esc(lbl)} · zar ${a.r.join(a.kind==='fum'?' −':'+')} + ${base}</div>${a.kind==='crit'?'<div class="gd">10 patladı!</div>':a.kind==='fum'?'<div class="hl">Fumble!</div>':''}</div></div>`;spinDie($('#csD10'),a.r[0],a.kind,500);
- log(`${c.name}: ${lbl} = ${tot}${a.kind==='crit'?' (patladı)':a.kind==='fum'?' (fumble)':''}`);pushFeed({l:`${c.name}: ${lbl}`,v:tot,k:a.kind});save()}
-csBind($('#csmBody'),()=>S.cbt.find(x=>x.id===csId),{roll:dmCsRoll,dmg:(c,l,x)=>{const p=parseDice(x);if(!p)return;const r=$('#csRoll');r.classList.remove('hide');r.innerHTML=`<div class="myroll"><div class="big">${p.t}</div><div>${esc(c.name)}: ${esc(l)} · ${esc(x)}</div></div>`;log(`${c.name}: ${l} = ${p.t}`);save()},
+function dmCsRoll(c,lbl,base,judge){const a=d10x(),tot=a.kind==='fum'?Math.max(0,base+a.v):base+a.v,jt=judge?judge(tot):'';const r=$('#csRoll');r.classList.remove('hide');
+ r.innerHTML=`<div class="myroll"><svg class="d10" id="csD10" viewBox="0 0 100 100"></svg><div><div class="big">${tot}</div><div>${esc(c.name)}: ${esc(lbl)} · zar ${a.r.join(a.kind==='fum'?' −':'+')} + ${base}</div>${jt?`<div class="${/Başarısız/.test(jt)?'hl':'gd'}">${esc(jt)}</div>`:''}${a.kind==='crit'?'<div class="gd">10 patladı!</div>':a.kind==='fum'?'<div class="hl">Fumble!</div>':''}</div></div>`;spinDie($('#csD10'),a.r[0],a.kind,500);
+ log(`${c.name}: ${lbl} = ${tot}${a.kind==='crit'?' (patladı)':a.kind==='fum'?' (fumble)':''}${jt?' · '+jt:''}`);pushFeed({l:`${c.name}: ${lbl}`,v:tot,k:a.kind,s:jt});save()}
+csBind($('#csmBody'),()=>S.cbt.find(x=>x.id===csId),{roll:dmCsRoll,rer:()=>renderCsModal(),dmg:(c,l,x,pre)=>{const p=pre?{t:pre.v}:parseDice(x);if(!p)return;const r=$('#csRoll');r.classList.remove('hide');r.innerHTML=`<div class="myroll"><div class="big">${p.t}</div><div>${esc(c.name)}: ${esc(l)} · ${esc(pre?pre.dice:x)}</div>${pre?.s?`<div class="gd">${esc(pre.s)}</div>`:''}</div>`;log(`${c.name}: ${l} = ${p.t}${pre?.s?' · '+pre.s:''}`);save()},
  save:(c,k)=>{const r1=d(10),need=k==='death'?c.stun-(c.ds||0):c.stun;if(k==='death')c.ds=(c.ds||0)+1;const ok=r1<need,txt=k==='death'?(ok?'Bu tur hayatta':'Öldü'):(ok?'Başarılı':'Başarısız: sersemledi');
   if(k==='stun'){c.cond=ok?c.cond.filter(x=>x!=='Sersem'):[...new Set([...c.cond,'Sersem'])]}const r=$('#csRoll');r.classList.remove('hide');
   r.innerHTML=`<div class="myroll"><div class="big">${r1}</div><div>${esc(c.name)}: ${k==='death'?'Death':'Stun'} save · gereken < ${need}</div><div class="${ok?'gd':'hl'}">${txt}</div></div>`;log(`${c.name}: ${k==='death'?'Death':'Stun'} save ${r1} → ${txt}`);renderAll();save()},
@@ -1672,43 +1763,119 @@ const PEYE=['#5b7fa6','#4d7a3e','#6b4a2e','#8a8d96','#2f2b28'];
 const PCLOTH=['#3a1715','#26313f','#2f3a26','#4a3a26','#3b2f45','#2a2a2e','#5b4630'];
 const PBG=['#3a1715','#1f2d3a','#26331f','#3a2f17','#2d2236','#1c1c20'];
 let ptSeq=0;
-function randPt(race,sex){const r=n=>Math.floor(Math.random()*n);
- return{sk:race==='elf'?pick([0,5,1]):r(5),hc:race==='witcher'?pick([0,0,7,1]):r(PHAIR.length),hs:r(10),bd:sex==='k'?0:race==='cuce'?pick([3,4]):pick([0,0,1,2,3]),ey:r(PEYE.length),sc:race==='witcher'?Math.random()<.6:Math.random()<.15,hd:Math.random()<.15,cl:r(PCLOTH.length),bg:r(PBG.length)}}
-function portraitSvg(p,race,sex,cls){p=p||{};const id='pt'+(++ptSeq);const S=PSKIN[p.sk|0]||PSKIN[0],H=PHAIR[p.hc|0]||PHAIR[2],E=race==='witcher'?'#f2c14e':(PEYE[p.ey|0]||PEYE[0]),C=PCLOTH[p.cl|0]||PCLOTH[0],G=PBG[p.bg|0]||PBG[0];
- const dw=race==='cuce',el=race==='elf',fem=sex==='k';const w=dw?25:el?19:fem?20:22,top=dw?33:29,jaw=dw?84:el?86:fem?84:85;
- const shade='rgba(0,0,0,.22)';const hs=p.hs|0,bd=fem?0:(p.bd|0);
- const face=`M${60-w} 54 C ${60-w} ${top}, ${60+w} ${top}, ${60+w} 54 C ${60+w} ${dw?74:70}, ${60+w*.55} ${jaw}, 60 ${jaw} C ${60-w*.55} ${jaw}, ${60-w} ${dw?74:70}, ${60-w} 54 Z`;
- const longBack=[0,3,4,8].includes(hs)||(fem&&![5,9,1,6].includes(hs));
- const back=p.hd?'':longBack?`<path d="M${60-w-4} 52 C ${60-w-6} 22, ${60+w+6} 22, ${60+w+4} 52 L ${60+w+(hs===4?10:6)} ${hs===4?100:94} C 76 ${hs===4?104:98}, 44 ${hs===4?104:98}, ${60-w-(hs===4?10:6)} ${hs===4?100:94} Z" fill="${H}"/>`:'';
- let ears='';if(el)ears=`<path d="M${60-w+2} 56 L${60-w-13} 38 L${60-w+1} 64 Z" fill="${S}"/><path d="M${60+w-2} 56 L${60+w+13} 38 L${60+w-1} 64 Z" fill="${S}"/><path d="M${60-w+1} 57 L${60-w-8} 44" stroke="${shade}" stroke-width="1"/><path d="M${60+w-1} 57 L${60+w+8} 44" stroke="${shade}" stroke-width="1"/>`;
- else ears=`<ellipse cx="${60-w}" cy="58" rx="${dw?5:4}" ry="${dw?7:6.5}" fill="${S}"/><ellipse cx="${60+w}" cy="58" rx="${dw?5:4}" ry="${dw?7:6.5}" fill="${S}"/>`;
- const cap=(y0,y1,jag)=>{const L=60-w-1,R=60+w+1;return jag?`<path d="M${L} ${y1} C ${L} ${y0-10}, ${R} ${y0-10}, ${R} ${y1} L ${R-4} ${y1-6} L ${R-9} ${y1-1} L ${R-14} ${y1-7} L ${R-19} ${y1-2} L 60 ${y1-8} L ${L+19} ${y1-2} L ${L+14} ${y1-7} L ${L+9} ${y1-1} L ${L+4} ${y1-6} Z" fill="${H}"/>`:`<path d="M${L} ${y1} C ${L} ${y0-10}, ${R} ${y0-10}, ${R} ${y1} C ${R-6} ${y1-12}, ${L+6} ${y1-12}, ${L} ${y1} Z" fill="${H}"/>`};
+const PACC=['#c9a646','#c9ccd4','#9b2c25','#2f6b8f','#3e7a45','#6a4a8c','#1b1b1d'];
+const PFRAME=['#c9ccd4','#d4af37','#b07a3a','#9b2c25'];
+const HAIRS=['Uzun ve salık','Kısa kesilmiş','Kendi kestiği kısa','Örgülü','Uzun ve dağınık','Kel','Düzgün kısa','Pejmürde ve karışık','Topuz','Yanları kazınmış','At kuyruğu','Omuz hizası dalgalı','Skellige örgüleri','Kıvırcık','Geriye taranmış'];
+const LOOKO={fs:['Oval','Köşeli','Uzun','Yuvarlak','Kalp'],br:['Düz','Gür','İnce','Kemerli','Çatık'],es:['Normal','Çekik','İri','Ağır kapaklı'],ns:['Düz','Kartal','Kırık','Küçük','Geniş'],mo:['Nötr','Gülümseme','Yarım gülüş','Asık','Sert çizgi'],ag:['Genç','Olgun','Yaşlı'],
+ bd:['Yok','Kirli sakal','Kısa sakal','Gür sakal','Örgülü sakal','Bıyık','Keçi sakalı'],sc:['Yok','Göz üstü','Yanak','Dudak','Alın','Yanık izi'],mk:['Yok','Çil','Savaş boyası','Yüz dövmesi','Ben','Kurum lekesi'],ac:['Yok','Göz bandı','Küpe','Alın bandı','Büyücü tacı','Kolye'],
+ hd:['Yok','Kapüşon','Tüylü bere','Geniş şapka','Burun korumalı miğfer'],ou:['Basit tunik','Deri ceket','Zincir zırh','Plaka zırh','Büyücü cübbesi','Witcher ceketi','Kürk pelerin','Soylu yeleği','Rahip cüppesi'],bu:['İnce','Orta','Geniş'],md:['Kurt','Grifon','Kedi','Engerek','Ayı'],hs:HAIRS};
+function randPt(race,sex){const r=n=>Math.floor(Math.random()*n),fem=sex==='k',ch=x=>Math.random()<x;
+ return{sk:race==='elf'?pick([0,5,1]):r(5),hc:race==='witcher'?pick([0,0,7,1]):r(PHAIR.length),hs:fem?pick([0,3,4,8,10,11,13,1]):pick([1,2,6,7,0,4,9,10,5,14]),bd:fem?0:race==='cuce'?pick([3,4]):pick([0,0,1,2,3,5,6]),ey:r(PEYE.length),
+  fs:r(5),br:r(5),es:race==='elf'?pick([1,2]):r(4),ns:race==='elf'?pick([0,3]):r(5),mo:r(5),ag:race==='elf'?0:pick([0,1,1,2]),
+  sc:race==='witcher'?pick([1,2,4]):ch(.18)?1+r(5):0,mk:ch(.3)?1+r(5):0,ac:ch(.3)?1+r(5):0,hd:ch(.12)?1+r(4):0,ou:race==='witcher'?5:r(9),c2:r(PACC.length),bu:race==='cuce'?2:r(3),md:0,fr:0,cl:r(PCLOTH.length),bg:r(PBG.length)}}
+function ptNorm(p){p=Object.assign({},p||{});if(p.sc===true)p.sc=1;if(p.sc===false)p.sc=0;if(p.hd===true)p.hd=1;if(p.hd===false)p.hd=0;return p}
+function portraitSvg(p,race,sex,cls,o){p=ptNorm(p);o=o||{};const id='pt'+(++ptSeq);const S=PSKIN[p.sk|0]||PSKIN[0],H0=PHAIR[p.hc|0]||PHAIR[2],E=race==='witcher'?'#f2c14e':(PEYE[p.ey|0]||PEYE[0]),C=PCLOTH[p.cl|0]||PCLOTH[0],G=PBG[p.bg|0]||PBG[0],A=PACC[p.c2|0]||PACC[0],FR=PFRAME[p.fr|0]||PFRAME[0];
+ const dw=race==='cuce',el=race==='elf',wi=race==='witcher',fem=sex==='k',ag=p.ag|0;const H=ag===2&&!wi&&H0!=='#ece9e2'?'#9a968f':H0;
+ const fs=p.fs|0;let w=(dw?25:el?19:fem?20:22)+[0,1.5,-2,2,0.5][fs],top=(dw?33:29)+(fs===2?-2:0),jaw=(dw?84:el?86:fem?84:85)+[0,-1,3,-2,1][fs],cf=[.55,.8,.45,.7,.32][fs],mid=(dw?74:70)+[0,4,2,2,-2][fs];
+ const shade='rgba(0,0,0,.22)',line='rgba(60,25,20,.55)';const hs=p.hs|0,bd=fem?0:(p.bd|0),hd=p.hd|0,ou=p.ou|0,bu=p.bu|0;
+ const L=60-w,R=60+w;const face=`M${L} 54 C ${L} ${top}, ${R} ${top}, ${R} 54 C ${R} ${mid}, ${60+w*cf} ${jaw}, 60 ${jaw} C ${60-w*cf} ${jaw}, ${L} ${mid}, ${L} 54 Z`;
+ /* arka saç */
+ const longBack=[0,3,4,8,11,12,13].includes(hs)||(fem&&![5,9,1,6,14].includes(hs));const blen=hs===4||hs===13?100:hs===11?86:94;
+ let back='';if(!(hd===1)&&longBack&&hs!==10)back=`<path d="M${L-4} 52 C ${L-6} 22, ${R+6} 22, ${R+4} 52 L ${R+(hs===13?12:hs===4?10:6)} ${blen} C 76 ${blen+4}, 44 ${blen+4}, ${L-(hs===13?12:hs===4?10:6)} ${blen} Z" fill="${H}"/>`+(hs===13?`<g fill="${H}">${[0,1,2,3].map(i=>`<circle cx="${L-8}" cy="${62+i*10}" r="5"/><circle cx="${R+8}" cy="${62+i*10}" r="5"/>`).join('')}</g>`:'');
+ if(!(hd===1)&&hs===10)back=`<path d="M${R-2} 40 C ${R+14} 44, ${R+10} 80, ${R+4} 100 C ${R} 86, ${R+4} 60, ${R-6} 46 Z" fill="${H}"/>`;
+ /* gövde ve kıyafet */
+ const sh=[[16,94,40,90],[10,96,38,86],[2,92,34,82]][bu];const body=`M${sh[0]} 124 C ${sh[0]+4} ${sh[1]}, ${sh[2]} ${sh[3]}, 60 ${sh[3]} C ${120-sh[2]} ${sh[3]}, ${120-sh[0]-4} ${sh[1]}, ${120-sh[0]} 124 Z`;
+ const steel='#8a8f99',steelD='#5d616a';let cloth='',over='';
+ const bodyFill=ou===2||ou===3?steel:C;
+ cloth=`<path d="${body}" fill="${bodyFill}"/>`;
+ if(ou===0)over=`<path d="M48 ${sh[3]} L60 100 L72 ${sh[3]}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`;
+ if(ou===1)over=`<path d="M46 ${sh[3]} L60 108 L56 124 L44 124 L40 ${sh[3]+2} Z M74 ${sh[3]} L60 108 L64 124 L76 124 L80 ${sh[3]+2} Z" fill="rgba(0,0,0,.28)"/><g fill="${A}">${[104,112,120].map(y=>`<circle cx="60" cy="${y}" r="1.4"/>`).join('')}</g>`;
+ if(ou===2)over=`<defs><pattern id="${id}m" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="none" stroke="${steelD}" stroke-width=".7"/></pattern></defs><path d="${body}" fill="url(#${id}m)"/><path d="M44 ${sh[3]} C 50 98, 70 98, 76 ${sh[3]}" fill="none" stroke="${C}" stroke-width="5"/>`;
+ if(ou===3)over=`<ellipse cx="${sh[0]+16}" cy="${sh[3]+12}" rx="17" ry="11" fill="#a3a8b2" stroke="${steelD}"/><ellipse cx="${104-sh[0]}" cy="${sh[3]+12}" rx="17" ry="11" fill="#a3a8b2" stroke="${steelD}"/><path d="M46 ${sh[3]} C 50 100, 70 100, 74 ${sh[3]} L 72 ${sh[3]+8} C 66 104, 54 104, 48 ${sh[3]+8} Z" fill="#a3a8b2" stroke="${steelD}"/><path d="M60 102 L60 124" stroke="${steelD}" stroke-width="1.2"/><path d="M40 112 Q60 118 80 112" stroke="#cfd3da" stroke-width="1.2" fill="none" opacity=".7"/>`;
+ if(ou===4)over=`<path d="M38 ${sh[3]+2} C 36 66, 46 62, 48 74 L 50 ${sh[3]} Z M82 ${sh[3]+2} C 84 66, 74 62, 72 74 L 70 ${sh[3]} Z" fill="${C}" stroke="${A}" stroke-width="1.2"/><path d="M60 ${sh[3]} L60 124" stroke="${A}" stroke-width="2"/><circle cx="60" cy="${sh[3]+8}" r="3" fill="${A}" stroke="#0006"/>`;
+ if(ou===5)over=`<path d="M${120-sh[2]-6} ${sh[3]-2} L${sh[0]+18} 124 L${sh[0]+26} 124 L${120-sh[2]+2} ${sh[3]+2} Z" fill="#2a1d14"/><g fill="#b9bec7">${[0,1,2,3].map(i=>`<circle cx="${120-sh[2]-6-i*((120-sh[2]-sh[0]-24)/4)}" cy="${sh[3]+4+i*8}" r="1.3"/>`).join('')}</g><path d="M${sh[2]-4} ${sh[3]+4} L${sh[2]-14} 62 M${sh[2]} ${sh[3]+2} L${sh[2]-6} 60" stroke="#3b2d22" stroke-width="3" stroke-linecap="round"/><path d="M${sh[2]-17} 64 l8 -2 M${sh[2]-9} 62 l7 -2" stroke="#b9bec7" stroke-width="2" stroke-linecap="round"/><path d="M48 ${sh[3]} L60 98 L72 ${sh[3]}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="2"/>`;
+ if(ou===6)over=`<path d="M${sh[0]+2} ${sh[1]+8} C 22 ${sh[3]-4}, 40 ${sh[3]-8}, 60 ${sh[3]-2} C 80 ${sh[3]-8}, 98 ${sh[3]-4}, ${118-sh[0]} ${sh[1]+8} C 108 ${sh[1]+16}, 96 ${sh[1]+4}, 86 ${sh[3]+12} C 78 ${sh[3]+4}, 70 ${sh[3]+14}, 60 ${sh[3]+8} C 50 ${sh[3]+14}, 42 ${sh[3]+4}, 34 ${sh[3]+12} C 24 ${sh[1]+4}, 12 ${sh[1]+16}, ${sh[0]+2} ${sh[1]+8} Z" fill="#8c7a63" stroke="#5e5040" stroke-width="1"/>`;
+ if(ou===7)over=`<path d="M48 ${sh[3]-2} C 52 ${sh[3]+8}, 68 ${sh[3]+8}, 72 ${sh[3]-2} L 70 ${sh[3]+6} C 64 ${sh[3]+12}, 56 ${sh[3]+12}, 50 ${sh[3]+6} Z" fill="#efe9dc"/><g stroke="${A}" stroke-width="2">${[0,1,2].map(i=>`<path d="M${30+i*6} ${sh[3]+10+i*4} l4 8 M${90-i*6} ${sh[3]+10+i*4} l-4 8"/>`).join('')}</g><path d="M60 ${sh[3]+10} L60 124" stroke="${A}" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+ if(ou===8)over=`<path d="M44 ${sh[3]} C 50 ${sh[3]+14}, 70 ${sh[3]+14}, 76 ${sh[3]}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3"/><path d="M50 ${sh[3]+8} L60 112 L70 ${sh[3]+8}" stroke="#c9b48a" stroke-width="1.3" fill="none"/><circle cx="60" cy="114" r="4" fill="none" stroke="${A}" stroke-width="2"/><path d="M60 110 L60 118 M56 114 L64 114" stroke="${A}" stroke-width="1.4"/>`;
+ /* kulak */
+ let ears='';if(el)ears=`<path d="M${L+2} 56 L${L-13} 38 L${L+1} 64 Z" fill="${S}"/><path d="M${R-2} 56 L${R+13} 38 L${R-1} 64 Z" fill="${S}"/><path d="M${L+1} 57 L${L-8} 44" stroke="${shade}" stroke-width="1"/><path d="M${R-1} 57 L${R+8} 44" stroke="${shade}" stroke-width="1"/>`;
+ else ears=`<ellipse cx="${L}" cy="58" rx="${dw?5:4}" ry="${dw?7:6.5}" fill="${S}"/><ellipse cx="${R}" cy="58" rx="${dw?5:4}" ry="${dw?7:6.5}" fill="${S}"/>`;
+ /* ön saç */
+ const cap=(y0,y1,jag)=>{const l=L-1,r=R+1;return jag?`<path d="M${l} ${y1} C ${l} ${y0-10}, ${r} ${y0-10}, ${r} ${y1} L ${r-4} ${y1-6} L ${r-9} ${y1-1} L ${r-14} ${y1-7} L ${r-19} ${y1-2} L 60 ${y1-8} L ${l+19} ${y1-2} L ${l+14} ${y1-7} L ${l+9} ${y1-1} L ${l+4} ${y1-6} Z" fill="${H}"/>`:`<path d="M${l} ${y1} C ${l} ${y0-10}, ${r} ${y0-10}, ${r} ${y1} C ${r-6} ${y1-12}, ${l+6} ${y1-12}, ${l} ${y1} Z" fill="${H}"/>`};
  let front='';
- if(!p.hd){if(hs===0||hs===4)front=cap(top,52,hs===4)+(hs===4?`<path d="M${60-w-2} 46 l-6 8 l8-3 M${60+w+2} 46 l6 8 l-8-3" stroke="${H}" stroke-width="4"/>`:'');
+ if(hd!==1&&hd!==4){if(hs===0||hs===4)front=cap(top,52,hs===4)+(hs===4?`<path d="M${L-2} 46 l-6 8 l8-3 M${R+2} 46 l6 8 l-8-3" stroke="${H}" stroke-width="4"/>`:'');
   else if(hs===1||hs===6)front=cap(top+2,hs===6?44:46,false);
   else if(hs===2||hs===7)front=cap(top+1,48,true);
-  else if(hs===3)front=cap(top,50,false)+`<g fill="${H}">${[0,1,2,3,4].map(i=>`<ellipse cx="${60+w+3-i}" cy="${66+i*8}" rx="4" ry="5"/>`).join('')}</g>`;
+  else if(hs===3)front=cap(top,50,false)+`<g fill="${H}">${[0,1,2,3,4].map(i=>`<ellipse cx="${R+3-i}" cy="${66+i*8}" rx="4" ry="5"/>`).join('')}</g>`;
   else if(hs===8)front=cap(top,50,false)+`<circle cx="60" cy="${top-6}" r="9" fill="${H}"/>`;
-  else if(hs===9)front=`<path d="M${60-w+2} 50 C ${60-w+2} ${top-8}, ${60+w-2} ${top-8}, ${60+w-2} 50" fill="${H}" opacity=".28"/><path d="M52 46 C 52 ${top-12}, 68 ${top-12}, 68 46 Z" fill="${H}"/>`;}
+  else if(hs===9)front=`<path d="M${L+2} 50 C ${L+2} ${top-8}, ${R-2} ${top-8}, ${R-2} 50" fill="${H}" opacity=".28"/><path d="M52 46 C 52 ${top-12}, 68 ${top-12}, 68 46 Z" fill="${H}"/>`;
+  else if(hs===10)front=cap(top+1,46,false)+`<rect x="${R-4}" y="40" width="6" height="5" rx="2" fill="${A}"/>`;
+  else if(hs===11)front=`<path d="M${L-2} 62 C ${L-6} ${top-10}, ${R+6} ${top-10}, ${R+2} 62 C ${R-2} 48, 66 ${top+6}, 56 44 C 50 50, ${L+4} 50, ${L-2} 62 Z" fill="${H}"/>`;
+  else if(hs===12)front=`<path d="M${L+2} 50 C ${L+2} ${top-8}, ${R-2} ${top-8}, ${R-2} 50" fill="${H}" opacity=".3"/><path d="M50 48 C 50 ${top-12}, 70 ${top-12}, 70 48 Z" fill="${H}"/><g fill="${H}">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${R+2}" cy="${50+i*8}" rx="3.5" ry="4.5"/>`).join('')}</g><circle cx="${R+2}" cy="98" r="2" fill="${A}"/>`;
+  else if(hs===13)front=`<g fill="${H}">${[-16,-10,-4,2,8,14].map((x,i)=>`<circle cx="${60+x}" cy="${top+3+(i%2)*3}" r="7"/>`).join('')}<circle cx="${L+1}" cy="${top+12}" r="6"/><circle cx="${R-1}" cy="${top+12}" r="6"/></g>`;
+  else if(hs===14)front=`<path d="M${L-1} 50 C ${L-1} ${top-11}, ${R+1} ${top-11}, ${R+1} 50 C ${R-3} 40, ${L+3} 40, ${L-1} 50 Z" fill="${H}"/><path d="M50 ${top-2} C 56 40, 64 40, 70 ${top-2}" stroke="rgba(255,255,255,.18)" stroke-width="1.2" fill="none"/>`;}
+ /* sakal */
  const bcol=H;let beard='';
- if(bd===1)beard=`<path d="M${60-w+2} 62 C ${60-w+4} 82, 50 ${jaw+1}, 60 ${jaw+1} C 70 ${jaw+1}, ${60+w-4} 82, ${60+w-2} 62 C 74 74, 46 74, ${60-w+2} 62 Z" fill="${bcol}" opacity=".35"/>`;
- if(bd===2)beard=`<path d="M${60-w+2} 62 C ${60-w+4} 84, 50 ${jaw+4}, 60 ${jaw+4} C 70 ${jaw+4}, ${60+w-4} 84, ${60+w-2} 62 C 72 74, 66 77, 60 77 C 54 77, 48 74, ${60-w+2} 62 Z" fill="${bcol}"/>`;
- if(bd>=3)beard=`<path d="M${60-w} 60 C ${60-w} 90, 48 ${bd===4?110:102}, 60 ${bd===4?112:104} C 72 ${bd===4?110:102}, ${60+w} 90, ${60+w} 60 C 72 76, 66 78, 60 78 C 54 78, 48 76, ${60-w} 60 Z" fill="${bcol}"/>`+(bd===4?`<path d="M54 92 L54 112 M66 92 L66 112" stroke="${shade}" stroke-width="2"/><circle cx="54" cy="104" r="2.2" fill="#c9ccd4"/><circle cx="66" cy="104" r="2.2" fill="#c9ccd4"/>`:'');
- const must=bd>=2?`<path d="M50 72 C 55 68, 65 68, 70 72 C 65 71, 55 71, 50 72 Z" fill="${bcol}"/>`:'';
- const eye=(x)=>race==='witcher'?`<ellipse cx="${x}" cy="58" rx="3.4" ry="2.1" fill="${E}"/><ellipse cx="${x}" cy="58" rx=".6" ry="1.8" fill="#111"/>`:`<ellipse cx="${x}" cy="58" rx="3.3" ry="2" fill="#f4f1ea"/><circle cx="${x}" cy="58" r="1.7" fill="${E}"/><circle cx="${x}" cy="58" r=".7" fill="#111"/>`;
- const brow=fem?1.2:1.8;
- const hood=p.hd?`<path d="M${60-w-9} 96 C ${60-w-14} 40, 60 20, 60 20 C 60 20, ${60+w+14} 40, ${60+w+9} 96 C ${60+w+2} 72, ${60+w+4} 46, 60 ${top-4} C ${60-w-4} 46, ${60-w-2} 72, ${60-w-9} 96 Z" fill="${C}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`:'';
- const med=race==='witcher'?`<path d="M50 84 L60 100 L70 84" stroke="#9aa0aa" stroke-width="1.2" fill="none"/><circle cx="60" cy="102" r="6" fill="#b9bec7" stroke="#6b6f78"/><path d="M56 100 l2 -3 l2 2 l2 -2 l2 3 l-2 4 h-4z" fill="#5d616a"/>`:'';
- return`<svg class="${cls||''}" viewBox="0 0 120 120" role="img" aria-label="Portre"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="58"/></clipPath><radialGradient id="${id}g" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${G}"/><stop offset="1" stop-color="#0d0d0f"/></radialGradient></defs>
- <g clip-path="url(#${id})"><rect width="120" height="120" fill="url(#${id}g)"/>${back}
- <path d="M10 124 C 14 96, 38 86, 60 86 C 82 86, 106 96, 110 124 Z" fill="${C}"/><path d="M48 86 L60 100 L72 86" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+ if(bd===1)beard=`<path d="M${L+2} 62 C ${L+4} 82, 50 ${jaw+1}, 60 ${jaw+1} C 70 ${jaw+1}, ${R-4} 82, ${R-2} 62 C 74 74, 46 74, ${L+2} 62 Z" fill="${bcol}" opacity=".35"/>`;
+ if(bd===2)beard=`<path d="M${L+2} 62 C ${L+4} 84, 50 ${jaw+4}, 60 ${jaw+4} C 70 ${jaw+4}, ${R-4} 84, ${R-2} 62 C 72 74, 66 77, 60 77 C 54 77, 48 74, ${L+2} 62 Z" fill="${bcol}"/>`;
+ if(bd===3||bd===4)beard=`<path d="M${L} 60 C ${L} 90, 48 ${bd===4?110:102}, 60 ${bd===4?112:104} C 72 ${bd===4?110:102}, ${R} 90, ${R} 60 C 72 76, 66 78, 60 78 C 54 78, 48 76, ${L} 60 Z" fill="${bcol}"/>`+(bd===4?`<path d="M54 92 L54 112 M66 92 L66 112" stroke="${shade}" stroke-width="2"/><circle cx="54" cy="104" r="2.2" fill="#c9ccd4"/><circle cx="66" cy="104" r="2.2" fill="#c9ccd4"/>`:'');
+ if(bd===6)beard=`<path d="M54 78 C 54 ${jaw+8}, 66 ${jaw+8}, 66 78 C 63 80, 57 80, 54 78 Z" fill="${bcol}"/>`;
+ const must=bd>=2?`<path d="M50 72 C 55 68, 65 68, 70 72 C 65 71, 55 71, 50 72 Z" fill="${bcol}"/>`+(bd===5?`<path d="M50 72 C 48 74, 47 78, 48 80 M70 72 C 72 74, 73 78, 72 80" stroke="${bcol}" stroke-width="2" fill="none"/>`:''):'';
+ /* gözler */
+ const es=p.es|0,ery=[2,1.3,2.5,1.7][es],erx=[3.3,3.6,3.6,3.3][es];
+ const eye=(x)=>{let o2=wi?`<ellipse cx="${x}" cy="58" rx="${erx+.1}" ry="${ery+.1}" fill="${E}"/><ellipse cx="${x}" cy="58" rx=".6" ry="${Math.max(1,ery-.2)}" fill="#111"/>`:`<ellipse cx="${x}" cy="58" rx="${erx}" ry="${ery}" fill="#f4f1ea"/><circle cx="${x}" cy="58" r="${Math.min(1.8,ery)}" fill="${E}"/><circle cx="${x}" cy="58" r=".7" fill="#111"/>`;
+  if(es===1)o2+=`<path d="M${x-erx-.5} ${58-ery+.2} Q${x} ${58-ery-1.4} ${x+erx+.8} ${58-ery-.3}" stroke="${line}" stroke-width="1" fill="none"/>`;
+  if(es===3)o2+=`<path d="M${x-erx} 57.4 Q${x} ${55.4} ${x+erx} 57.4 L${x+erx} 56 Q${x} 54.6 ${x-erx} 56 Z" fill="${S}"/><path d="M${x-erx} 57.4 Q${x} 55.4 ${x+erx} 57.4" stroke="${line}" stroke-width=".9" fill="none"/>`;
+  if(ag===2)o2+=`<path d="M${x-3} 61.5 Q${x} 63 ${x+3} 61.5" stroke="${shade}" stroke-width=".8" fill="none"/>`;return o2};
+ /* kaşlar */
+ const br=p.br|0,bcl=H==='#ece9e2'&&!wi?'#8a8580':H,bw=[fem?1.2:1.8,fem?2.2:3,.9,fem?1.3:1.8,fem?1.5:2.2][br];
+ let brows=br===3?`<path d="M47 53 Q51.5 47.5 56 52 M64 52 Q68.5 47.5 73 53" stroke="${bcl}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`:br===4?`<path d="M46.5 50.5 L56 53.5 M64 53.5 L73.5 50.5" stroke="${bcl}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`:`<path d="M47 52.5 q4.5 -${fem?2.5:2} 9 0 M64 52.5 q4.5 -${fem?2.5:2} 9 0" stroke="${bcl}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+ /* burun */
+ const nsP=['M60 59 L57.5 66.5 Q60 68 62.5 66.5','M60 58 Q65 62 61.8 66.8 Q60 68 57.5 66.5','M60 58 L58 62 L61 64 L58 66.5 Q60 68 62.5 66.5','M60.5 61 L58.6 65.8 Q60 66.8 61.6 65.8','M60 59 L56.5 66 Q60 69 63.5 66'][p.ns|0];
+ const nose=`<path d="${nsP}" stroke="${shade}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`+((p.ns|0)===4?`<circle cx="57.6" cy="66.4" r=".8" fill="${shade}"/><circle cx="62.4" cy="66.4" r=".8" fill="${shade}"/>`:'');
+ /* ağız */
+ const mc=fem?'#a0524a':'rgba(60,20,20,.6)',mw=fem?2:1.5;const mo=p.mo|0;
+ const mP=[`M${fem?54.5:54} 74 Q60 ${fem?77:76.5} ${fem?65.5:66} 74`,`M53.5 73.5 Q60 79 66.5 73.5`,`M54 75 Q61 76.5 66.5 72`,`M54 76 Q60 72.8 66 76`,`M54 75 L66 75`][mo];
+ const mouth=`<path d="${mP}" stroke="${mc}" stroke-width="${mw}" fill="none" stroke-linecap="round"/>`;
+ /* yaş çizgileri */
+ const ageL=ag>=1?`<path d="M54 68 Q52 71 53 74 M66 68 Q68 71 67 74" stroke="${shade}" stroke-width=".8" fill="none"/>`+(ag===2?`<path d="M50 44 Q60 42 70 44 M52 47 Q60 45.5 68 47" stroke="${shade}" stroke-width=".8" fill="none"/><path d="M${L+4} 56 l-3 -1 M${L+4} 59 l-3 1 M${R-4} 56 l3 -1 M${R-4} 59 l3 1" stroke="${shade}" stroke-width=".8"/>`:''):'';
+ /* işaretler */
+ const mk=p.mk|0;let marks='';
+ if(mk===1)marks=`<g fill="#8a4b2e" opacity=".55">${[[49,64],[52,66],[47,67],[51,62],[69,64],[72,66],[67,67],[71,62],[60,63]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r=".75"/>`).join('')}</g>`;
+ if(mk===2)marks=`<path d="M${L+1} 55 L${R-1} 55 L${R-2} 61 L${L+2} 61 Z" fill="#2f5f9b" opacity=".55"/><path d="M56 64 L54 74 M64 64 L66 74" stroke="#2f5f9b" stroke-width="1.6" opacity=".6"/>`;
+ if(mk===3)marks=`<path d="M${L+5} 46 q-2 6 1 10 q-3 5 0 10 q-2 4 1 8" stroke="#1d3a4a" stroke-width="1.2" fill="none" opacity=".75"/><circle cx="${L+6}" cy="77" r="1.2" fill="#1d3a4a" opacity=".75"/>`;
+ if(mk===4)marks=`<circle cx="67.5" cy="70.5" r="1" fill="#3a2016"/>`;
+ if(mk===5)marks=`<path d="M${L+3} 62 q6 -2 9 3 q-5 3 -9 -3 Z M64 44 q6 -3 9 1 q-4 3 -9 -1 Z" fill="#2a2420" opacity=".35"/>`;
+ /* yara */
+ const sc=p.sc|0;let scar='';
+ if(sc===1)scar=`<path d="M64 47 L72 67" stroke="#b5483f" stroke-width="1.6" stroke-linecap="round"/><path d="M66 52 l3 -1 M68 57 l3 -1 M70 62 l3 -1" stroke="#b5483f" stroke-width="1"/>`;
+ if(sc===2)scar=`<path d="M${L+3} 66 L56 61" stroke="#b5483f" stroke-width="1.6" stroke-linecap="round"/><path d="M${L+6} 63 l1 3 M${L+10} 62 l1 3" stroke="#b5483f" stroke-width=".9"/>`;
+ if(sc===3)scar=`<path d="M57 70 L59 79" stroke="#b5483f" stroke-width="1.4" stroke-linecap="round"/>`;
+ if(sc===4)scar=`<path d="M51 40 L66 48" stroke="#b5483f" stroke-width="1.6" stroke-linecap="round"/><path d="M55 41 l-1 3 M60 43.5 l-1 3" stroke="#b5483f" stroke-width=".9"/>`;
+ if(sc===5)scar=`<path d="M${R-2} 58 C ${R-2} 70, 70 76, 64 74 C 62 68, 64 62, ${R-2} 58 Z" fill="#c46a55" opacity=".55"/><path d="M${R-4} 62 q-3 4 -1 8" stroke="#8c3a2c" stroke-width=".8" fill="none" opacity=".6"/>`;
+ /* aksesuar */
+ const ac=p.ac|0;let acc='';
+ if(ac===1)acc=`<path d="M${L} 50 L${R} 54" stroke="#111" stroke-width="1.2"/><ellipse cx="68.5" cy="58" rx="5.2" ry="4.4" fill="#141416"/>`;
+ if(ac===2)acc=`<circle cx="${L-1}" cy="${el?66:65}" r="2.6" fill="none" stroke="${A==='#1b1b1d'?'#c9a646':A}" stroke-width="1.3"/>`;
+ if(ac===3)acc=`<path d="M${L-1} 46 C ${L+6} 40, ${R-6} 40, ${R+1} 46 L ${R+1} 50 C ${R-6} 44, ${L+6} 44, ${L-1} 50 Z" fill="${A}"/><path d="M${R} 48 l5 6 M${R} 48 l7 3" stroke="${A}" stroke-width="2"/>`;
+ if(ac===4)acc=`<path d="M${L} 45 C ${L+8} 39, ${R-8} 39, ${R} 45" stroke="#d4af37" stroke-width="1.3" fill="none"/><path d="M60 40.5 l2.5 3 l-2.5 3 l-2.5 -3 Z" fill="${A==='#c9a646'?'#3d7ac9':A}" stroke="#d4af37" stroke-width=".7"/>`;
+ if(ac===5)acc=`<path d="M48 ${sh[3]-2} Q60 ${sh[3]+14} 72 ${sh[3]-2}" stroke="${A==='#1b1b1d'?'#c9a646':A}" stroke-width="1" fill="none"/><circle cx="60" cy="${sh[3]+7}" r="2.6" fill="${A==='#1b1b1d'?'#c9a646':A}"/>`;
+ /* başlık */
+ let head='';
+ if(hd===1)head=`<path d="M${L-9} 96 C ${L-14} 40, 60 20, 60 20 C 60 20, ${R+14} 40, ${R+9} 96 C ${R+2} 72, ${R+4} 46, 60 ${top-4} C ${L-4} 46, ${L-2} 72, ${L-9} 96 Z" fill="${C}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`;
+ if(hd===2)head=`<path d="M${L-4} 44 C ${L-6} 26, ${R+8} 24, ${R+8} 38 C ${R+2} 44, ${L+8} 46, ${L-4} 44 Z" fill="${C}" stroke="rgba(0,0,0,.35)"/><path d="M${R+2} 34 C ${R+16} 22, ${R+22} 18, ${R+26} 10 C ${R+18} 20, ${R+12} 28, ${R+4} 36 Z" fill="${A}"/><rect x="${L-3}" y="41" width="${2*w+8}" height="3" rx="1.5" fill="rgba(0,0,0,.35)"/>`;
+ if(hd===3)head=`<ellipse cx="60" cy="44" rx="${w+20}" ry="7" fill="${C}" stroke="rgba(0,0,0,.4)"/><path d="M${L+2} 44 C ${L+2} 20, ${R-2} 20, ${R-2} 44 Z" fill="${C}" stroke="rgba(0,0,0,.4)"/><path d="M${L+2} 40 L${R-2} 40" stroke="${A}" stroke-width="3"/>`;
+ if(hd===4)head=`<path d="M${L-2} 54 C ${L-4} ${top-12}, ${R+4} ${top-12}, ${R+2} 54 L ${R+2} 50 C ${R-4} 44, ${L+4} 44, ${L-2} 50 Z" fill="#a3a8b2" stroke="${steelD}"/><path d="M60 ${top-9} L60 47" stroke="${steelD}" stroke-width="1"/><rect x="58.3" y="46" width="3.4" height="17" rx="1.2" fill="#a3a8b2" stroke="${steelD}" stroke-width=".7"/><path d="M${L-2} 50 C ${L+4} 44, ${R-4} 44, ${R+2} 50" stroke="${steelD}" stroke-width="1.3" fill="none"/>`;
+ /* madalyon */
+ const mdl=p.md|0,mdP=['M56 100 l2 -3 l2 2 l2 -2 l2 3 l-2 4 h-4z','M56 98 L64 98 L62 101 L64 104 L58 106 Z','M56 98 l2 3 l2 -1 l2 1 l2 -3 l-1 6 h-6z','M57 98 Q63 99 60 102 Q57 105 63 106','M57 99 a1.6 1.6 0 1 1 2 0 l1 1 l1 -1 a1.6 1.6 0 1 1 2 0 l-1 6 h-4z'][mdl];
+ const med=wi?`<path d="M50 ${sh[3]-2} L60 100 L70 ${sh[3]-2}" stroke="#9aa0aa" stroke-width="1.2" fill="none"/><circle cx="60" cy="102" r="6.5" fill="#b9bec7" stroke="#6b6f78"/><path d="${mdP}" fill="${mdl===3?'none':'#5d616a'}" stroke="${mdl===3?'#5d616a':'none'}" stroke-width="1.4"/>`:'';
+ const vb=o.vb||'0 0 120 120';
+ return`<svg class="${cls||''}" viewBox="${vb}"${o.x!=null?` x="${o.x}" y="${o.y}" width="${o.w}" height="${o.w}"`:''} role="img" aria-label="Portre"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="58"/></clipPath><radialGradient id="${id}g" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${G}"/><stop offset="1" stop-color="#0d0d0f"/></radialGradient></defs>
+ <g clip-path="url(#${id})"><rect width="120" height="120" fill="url(#${id}g)"/>${back}${cloth}${over}
  <rect x="${dw?49:52}" y="70" width="${dw?22:16}" height="20" rx="6" fill="${S}"/><rect x="${dw?49:52}" y="78" width="${dw?22:16}" height="6" fill="${shade}"/>
- ${ears}<path d="${face}" fill="${S}"/>${beard}
- ${eye(51.5)}${eye(68.5)}<path d="M47 ${52.5} q4.5 -${fem?2.5:2} 9 0 M64 52.5 q4.5 -${fem?2.5:2} 9 0" stroke="${H==='#ece9e2'&&race!=='witcher'?'#8a8580':H}" stroke-width="${brow}" fill="none" stroke-linecap="round"/>
- <path d="M60 59 L57.5 66.5 Q60 68 62.5 66.5" stroke="${shade}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
- <path d="M${fem?54.5:54} 74 Q60 ${fem?77:76.5} ${fem?65.5:66} 74" stroke="${fem?'#a0524a':'rgba(60,20,20,.6)'}" stroke-width="${fem?2:1.5}" fill="none" stroke-linecap="round"/>${must}
- ${p.sc?`<path d="M64 47 L72 67" stroke="#b5483f" stroke-width="1.6" stroke-linecap="round"/><path d="M66 52 l3 -1 M68 57 l3 -1 M70 62 l3 -1" stroke="#b5483f" stroke-width="1"/>`:''}
- ${front}${hood}${med}</g><circle cx="60" cy="60" r="58" fill="none" stroke="#c9ccd4" stroke-width="2.5"/><circle cx="60" cy="60" r="54" fill="none" stroke="#c9ccd433" stroke-width="1"/></svg>`}
+ ${hd===1?'':ears}<path d="${face}" fill="${S}"/>${ageL}${marks}${beard}
+ ${eye(51.5)}${eye(68.5)}${brows}${nose}${mouth}${must}${scar}
+ ${front}${acc}${head}${med}</g>${o.noFrame?'':`<circle cx="60" cy="60" r="58" fill="none" stroke="${FR}" stroke-width="2.5"/><circle cx="60" cy="60" r="54" fill="none" stroke="${FR}33" stroke-width="1"/>`}</svg>`}
 const raceKey=c=>{const r=String(c?.race||'').toLowerCase();return r.startsWith('elf')?'elf':r.startsWith('cüce')||r.startsWith('cuce')?'cuce':r.startsWith('witcher')?'witcher':'insan'};
 function avatar(c,cls){if(c?.img)return`<img class="${cls} av" src="${esc(c.img)}" alt="">`;if(c?.pt)return portraitSvg(c.pt,raceKey(c),c.sex,cls+' av');return`<span class="${cls}" style="background:${tokCol(c)}">${esc(ini(c.name))}</span>`}
 
@@ -1722,7 +1889,7 @@ const skNm=k=>(SKM[k]?.[1]||k).split(' (')[0];
 const STEPS=[['irk','Irk'],['koken','Köken'],['meslek','Meslek'],['stat','Statlar'],['beceri','Beceriler'],['ekip','Ekipman'],['gorunum','Görünüm'],['ozet','Özet']];
 const WFX={early:[{st:{SPD:-1}},{},{},{},{vig:-1},{sk:{swo:1}},{},{},{st:{REF:-1}},{sk:{wit:1}}],trial:[{st:{EMP:-1,BODY:-1}},{st:{EMP:-1}},{},{st:{EMP:1,DEX:1}}],school:[{},{vig:2},{},{},{}]};
 let B=null,bldCb=null;
-const newB=()=>({step:0,race:'',reg:'kuzey',home:-1,lp:{},prof:'',c5:[],langs:[],stMode:'pt',lvl:70,st:Object.fromEntries(STATS.map(k=>[k,k==='LUCK'?5:6])),pool:[],asg:{},pk:{},pu:{},gear:[],coin:null,name:'',sex:'e',age:'',col:'#7fb0a0',pt:randPt('insan','e'),img:'',story:'',seen:{}});
+const newB=()=>({step:0,race:'',reg:'kuzey',home:-1,lp:{},prof:'',c5:[],langs:[],stMode:'pt',lvl:70,st:Object.fromEntries(STATS.map(k=>[k,k==='LUCK'?5:6])),pool:[],asg:{},pk:{},pu:{},gear:[],coin:null,name:'',sex:'e',age:'',col:'#7fb0a0',pt:randPt('insan','e'),img:'',story:'',look:{},lt:'yuz',seen:{}});
 const homeEntry=()=>B.home>=0?W.HOMES[B.reg]?.list[B.home]:null;
 const homeLang=()=>{const h=homeEntry();return h?W.homeLang(B.reg,h[0]):(B.race==='cuce'?'Cüce dili':B.race==='elf'?'Kadim Dil':'Ortak Dil')};
 function fx(){const o={st:{},sk:{},vig:0};const add=f=>{if(!f)return;for(const k in f.st||{})o.st[k]=(o.st[k]||0)+f.st[k];for(const k in f.sk||{})o.sk[k]=(o.sk[k]||0)+f.sk[k];o.vig+=f.vig||0};
@@ -1886,27 +2053,40 @@ function rEkip(){const P=W.PROFS[B.prof];if(!P)return'<p class="mut">Önce mesle
  ${it.length?`<h4>Yaşam yolundan gelenler</h4><div class="chips">${it.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</div>`:''}</div>
  <div class="card coin"><div><h3>Başlangıç parası</h3><p class="mut">${P.coin} kron × 2d6${jackpot()?` · yaşam yolundan +${jackpot()} kron`:''}</p></div>
   <div class="row" style="align-items:center">${B.coin?`<span class="dice2">${B.coin.r.map(v=>`<span>${v}</span>`).join('')}</span><b class="big2">${coinTotal()} kron</b>`:''}<button class="${B.coin?'s':'p'}" data-b="coin">🎲 ${B.coin?'Yeniden at':'Parayı at'}</button></div></div>`}
-function rGorunum(){const p=B.pt,nm=W.NAMES[B.race==='witcher'?'witcher':B.race==='elf'?'elf':B.race==='cuce'?'cuce':B.home>=0&&homeEntry()[0]==='Skellige'?'skellige':B.reg==='nilf'?'nilf':'kuzey'];
- const sw=(lbl,key,arr)=>`<div><label>${lbl}</label><div class="swr">${arr.map((c,i)=>`<button data-b="pt" data-k="${key}" data-i="${i}" style="background:${c}" aria-label="${lbl} ${i+1}" aria-pressed="${(p[key]|0)===i}"></button>`).join('')}</div></div>`;
+const LOOKTABS=[['yuz','Yüz'],['sac','Saç ve sakal'],['iz','İzler ve takılar'],['kiy','Kıyafet'],['arka','Çerçeve']];
+function optGrid(lbl,key,list,zoom,filter){const p=B.pt,cur=key==='hs'?(p.hs|0):(+p[key]||0);
+ return`<div class="optw"><label>${lbl} <span class="mut">· ${esc(list[cur]||'')}</span></label><div class="optg">${list.map((n,i)=>filter&&!filter(i)?'':`<button data-b="pt" data-k="${key}" data-i="${i}" aria-pressed="${cur===i}" title="${esc(n)}">${portraitSvg(Object.assign({},p,{[key]:i}),B.race,B.sex,'',{vb:zoom||'0 0 120 120',noFrame:1})}<span>${esc(n)}</span></button>`).join('')}</div></div>`}
+function lookEditor(){const p=B.pt,wi=B.race==='witcher',fem=B.sex==='k',lt=B.lt||'yuz';
+ const sw=(lbl,key,arr)=>`<div class="optw"><label>${lbl}</label><div class="swr">${arr.map((c,i)=>`<button data-b="pt" data-k="${key}" data-i="${i}" style="background:${c}" aria-label="${lbl} ${i+1}" aria-pressed="${(p[key]|0)===i}"></button>`).join('')}</div></div>`;
+ const F='28 30 64 64',FE='34 40 52 34';let body='';
+ if(lt==='yuz')body=`<div class="g2">${sw('Ten rengi','sk',PSKIN)}${wi?'<div class="optw"><label>Göz</label><p class="note">Witcher gözleri: sarı, kedi gözü bebekler.</p></div>':sw('Göz rengi','ey',PEYE)}</div>${optGrid('Yüz şekli','fs',LOOKO.fs,F)}${optGrid('Göz şekli','es',LOOKO.es,FE)}${optGrid('Kaşlar','br',LOOKO.br,FE)}${optGrid('Burun','ns',LOOKO.ns,'40 48 40 30')}${optGrid('Ağız','mo',LOOKO.mo,'40 56 40 30')}${optGrid('Yaş','ag',LOOKO.ag,F)}`;
+ if(lt==='sac')body=`${sw('Saç rengi','hc',PHAIR)}${optGrid('Saç modeli','hs',LOOKO.hs,'14 14 92 92')}${fem?'':optGrid('Sakal ve bıyık','bd',LOOKO.bd,'24 40 72 72')}`;
+ if(lt==='iz')body=`${optGrid('Yara izi','sc',LOOKO.sc,F)}${optGrid('Yüz işareti','mk',LOOKO.mk,F)}${optGrid('Takı ve aksesuar','ac',LOOKO.ac,'14 24 92 92')}`;
+ if(lt==='kiy')body=`<div class="g2">${sw('Kıyafet rengi','cl',PCLOTH)}${sw('Süs rengi (düğme, şerit, tüy)','c2',PACC)}</div>${optGrid('Kıyafet','ou',LOOKO.ou)}${optGrid('Başlık','hd',LOOKO.hd,'10 4 100 100')}${optGrid('Beden yapısı','bu',LOOKO.bu)}${wi?optGrid('Witcher madalyonu','md',LOOKO.md,'40 80 40 40'):''}`;
+ if(lt==='arka')body=`${sw('Arka plan','bg',PBG)}${sw('Çerçeve','fr',PFRAME)}<p class="note">Çerçeve rengi karakter kâğıdında ve haritadaki jetonunda görünür.</p>`;
+ return`<div class="lookt seg" role="tablist">${LOOKTABS.map(t=>`<button role="tab" data-b="lt" data-k="${t[0]}" aria-selected="${lt===t[0]}" aria-pressed="${lt===t[0]}">${t[1]}</button>`).join('')}</div><div class="lookb">${body}</div>`}
+function rGorunum(){const p=B.pt,nm=W.NAMES[B.race==='witcher'?'witcher':B.race==='elf'?'elf':B.race==='cuce'?'cuce':B.home>=0&&homeEntry()?.[0]==='Skellige'?'skellige':B.reg==='nilf'?'nilf':'kuzey'],lk=B.look||{};
+ const lf=(k,l,ph,n)=>`<div><label for="lk_${k}">${l}</label><input id="lk_${k}" data-b="look.${k}" value="${esc(lk[k]||'')}" placeholder="${esc(ph)}" maxlength="${n||60}"></div>`;
  return`<div class="look"><div class="lookp"><div class="bigp">${B.img?`<img src="${esc(B.img)}" alt="Portre">`:portraitSvg(p,B.race,B.sex)}</div>
-  <div class="row" style="justify-content:center"><button class="s" data-b="ptrand">🎲 Rastgele yüz</button><label class="s btnl" for="bImg">Resim yükle</label>${B.img?'<button class="s" data-b="imgdel">Resmi kaldır</button>':''}</div><input type="file" id="bImg" accept="image/*" class="hide"></div>
+  <div class="row" style="justify-content:center"><button class="s" data-b="ptrand">🎲 Rastgele yüz</button><label class="s btnl" for="bImg">Resim yükle</label>${B.img?'<button class="s" data-b="imgdel">Resmi kaldır</button>':''}</div><input type="file" id="bImg" accept="image/*" class="hide">
+  <p class="note" style="text-align:center">${B.img?'Kendi resmini kullanıyorsun. Çizilmiş portreye dönmek için resmi kaldır.':'Her seçenek önizlemeli; tıkla, portre anında değişsin.'}</p></div>
  <div class="lookf"><div class="g2"><div style="grid-column:1/-1"><label for="bName">Ad</label><div class="row"><input id="bName" data-b="name" value="${esc(B.name)}" placeholder="Karakterinin adı" style="flex:1"><button class="s" data-b="nm" title="Rastgele ad">🎲 Ad öner</button></div></div>
   <div><label>Cinsiyet</label><div class="seg">${[['e','Erkek'],['k','Kadın'],['d','Diğer']].map(x=>`<button data-b="sex" data-k="${x[0]}" aria-pressed="${B.sex===x[0]}">${x[1]}</button>`).join('')}</div></div>
   <div><label for="bCol">Jeton rengi</label><input id="bCol" data-b="col" type="color" value="${esc(B.col)}" style="padding:2px;height:40px"></div></div>
-  ${B.img?'':`<div class="g2" style="margin-top:8px">${sw('Ten','sk',PSKIN)}${sw('Saç rengi','hc',PHAIR)}${B.race==='witcher'?'':sw('Göz','ey',PEYE)}${sw('Giysi','cl',PCLOTH)}${sw('Arka plan','bg',PBG)}
-   <div><label>Saç</label>${sel('pt.hs',W.STYLE.hair,p.hs|0)}</div>${B.sex!=='k'?`<div><label>Sakal</label>${sel('pt.bd',['Yok','Kirli sakal','Kısa sakal','Gür sakal','Örgülü sakal'],p.bd|0)}</div>`:''}
-   <div class="row" style="align-items:end;gap:14px"><label class="ck"><input type="checkbox" data-b="ptck" data-k="sc" ${p.sc?'checked':''}> Yara izi</label><label class="ck"><input type="checkbox" data-b="ptck" data-k="hd" ${p.hd?'checked':''}> Kapüşon</label></div></div>`}
+  ${B.img?'':`<div class="card lookc">${lookEditor()}</div>`}
+  <div class="card"><h3>Fiziksel tanım</h3><div class="g2">${lf('boy','Boy','ör. 1,82 m',20)}${lf('yapi','Yapı','ör. İnce ama kaslı',40)}${lf('isaret','Ayırt edici özellik','ör. Sol elinde iki parmak eksik')}${lf('tarz','Giyim tarzı','ör. Eski püskü yolculuk pelerini')}${lf('tavir','Tavır ve ses','ör. Kısık sesli, gözünü kırpmadan bakar')}${lf('koku','İlk izlenim','ör. Üstünde hep at ve duman kokusu')}</div></div>
   <label for="bStory" style="margin-top:10px">Hikâyen <span class="mut">(isteğe bağlı)</span></label><textarea id="bStory" data-b="story" rows="5" placeholder="Karakterin neden yollarda? Neyin peşinde, neden kaçıyor?">${esc(B.story)}</textarea>
-  <p class="note">Irkına ve memleketine göre ad örnekleri: ${nm.m.slice(0,4).concat(nm.f.slice(0,3)).join(', ')}…</p></div></div>`}
+  <p class="note">Irkına ve memleketine göre ad örnekleri: ${nm.m.slice(0,4).concat(nm.f.slice(0,3)).join(', ')}…</p>
+  ${B.only!=null?`<button class="p bigbtn" data-b="lookdone">Görünüşü kaydet</button>`:''}</div></div>`}
 function buildChar(){const fs=finalSt(),P=W.PROFS[B.prof],R=W.RACES[B.race],D=derived({st:fs});
  const picks=B.gear.map(i=>P.gear[i]).concat(P.fixed||[]);const wp=[],inv=[];
  picks.forEach(g=>{const w=W.WEAPONS.find(x=>x[0]===W.GEARMAP[g]),a=W.ARMOR.find(x=>x[0]===W.ARMORMAP[g]);
-  if(w)wp.push({n:w[0],d:w[1],k:w[2]});if(a)inv.push({n:a[0],q:1,t:'a',loc:a[1],sp:a[2],x:''});if(!w&&!a)inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:''});else if(w&&/×|ve 20/.test(g))inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:'mühimmat/adet'})});
+  if(w)wp.push({n:w[0],d:w[1],k:w[2],rel:+(W.WSTAT[w[0]]?.[2])||0});if(a)inv.push({n:a[0],q:1,t:'a',loc:a[1],sp:a[2],cur:a[2],x:''});if(!w&&!a)inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:''});else if(w&&/×|ve 20/.test(g))inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:'mühimmat/adet'})});
  lpItems().forEach(g=>inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:'yaşam yolu'}));
  const torso=Math.max(0,...inv.filter(i=>i.loc==='torso').map(i=>i.sp));
  const mag=B.prof==='witcher'?W.SIGNS.map(s=>({n:s[0],el:s[1],c:s[2],e:s[3]})):[];
  const c={name:B.name.trim(),race:R.n.split(' (')[0],prof:P.n,col:B.col,st:fs,sk:finalSkills(),wp,sp:torso+(R.nsp||0),vig:Math.max(0,P.vig+fx().vig),note:R.nsp?`Doğal SP ${R.nsp} (cüce derisi) dahil.`:'',
-  cond:[],img:B.img,pt:B.img?null:Object.assign({},B.pt),bio:lpLines(),inv,coin:coinTotal(),mag,story:B.story.trim(),home:homeEntry()?.[0]||'',age:+B.age||0,sex:B.sex,pk:pkgKeys().filter(k=>k[0]!=='?'),dsk:P.ds,luk:fs.LUCK,stam:D.sta,enc:R.enc||0};
+  cond:[],img:B.img,pt:B.img?null:Object.assign({},B.pt),bio:lpLines(),inv,coin:coinTotal(),mag,story:B.story.trim(),home:homeEntry()?.[0]||'',age:+B.age||0,sex:B.sex,pk:pkgKeys().filter(k=>k[0]!=='?'),dsk:P.ds,luk:fs.LUCK,stam:D.sta,enc:R.enc||0,look:Object.assign({},B.look)};
  return c}
 function rOzet(){const err=stepErr(7),fs=finalSt(),D=derived({st:fs}),P=W.PROFS[B.prof],R=W.RACES[B.race];
  if(err)return`<div class="card"><h3>Eksikler var</h3><p class="hl">${esc(err)}</p><p class="mut">Soldaki adımlardan kırmızı işaretli olanlara dön.</p></div>`;
@@ -1926,17 +2106,18 @@ function rSide(){const R=W.RACES[B.race],P=W.PROFS[B.prof],fs=finalSt(),D=derive
  <div class="sidechk">${STEPS.slice(0,7).map((s,i)=>{const e=stepErr(i),w=stepWarn(i);return`<div class="${e?'bad':w?'warn':'ok'}">${e?'○':'●'} ${s[1]}${e?`<span>${esc(e)}</span>`:w?`<span>${esc(w)}</span>`:''}</div>`}).join('')}</div>`}
 const RS={irk:rIrk,koken:rKoken,meslek:rMeslek,stat:rStat,beceri:rBeceri,ekip:rEkip,gorunum:rGorunum,ozet:rOzet};
 function bRender(keepScroll){const k=STEPS[B.step][0],body=$('#bldBody'),sy=body.scrollTop;
- $('#bldSteps').innerHTML=STEPS.map((s,i)=>{const e=i<7&&B.seen[i]&&stepErr(i);return`<button data-b="go" data-i="${i}" aria-current="${i===B.step?'step':'false'}" class="${e?'err':i<7&&B.seen[i]&&!stepErr(i)?'done':''}"><span>${i+1}</span>${s[1]}</button>`}).join('');
- body.innerHTML=`<h2 class="bh">${B.step+1}. ${STEPS[B.step][1]}</h2>`+RS[k]();$('#bldSide').innerHTML=rSide();
+ document.body.classList.toggle('lookonly',B.only!=null);
+ $('#bldSteps').innerHTML=B.only!=null?`<button aria-current="step" class="done"><span>✎</span>Görünüm</button>`:STEPS.map((s,i)=>{const e=i<7&&B.seen[i]&&stepErr(i);return`<button data-b="go" data-i="${i}" aria-current="${i===B.step?'step':'false'}" class="${e?'err':i<7&&B.seen[i]&&!stepErr(i)?'done':''}"><span>${i+1}</span>${s[1]}</button>`}).join('');
+ body.innerHTML=`<h2 class="bh">${B.only!=null?'':B.step+1+'. '}${STEPS[B.step][1]}</h2>`+RS[k]();$('#bldSide').innerHTML=rSide();
  $('#bPrev').disabled=B.step===0;$('#bNext').classList.toggle('hide',B.step===STEPS.length-1);
  const e=B.step<7?stepErr(B.step):'',w=B.step<7?stepWarn(B.step):'';$('#bMsg').textContent=e||w;$('#bMsg').className=e?'hl':'gd';
  if(keepScroll)body.scrollTop=sy;else body.scrollTop=0;
  const f=$('#bImg');if(f)f.onchange=()=>loadImg(f.files[0])}
 function loadImg(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const N=160,cv=document.createElement('canvas');cv.width=N;cv.height=N;const g=cv.getContext('2d');const s=Math.min(im.width,im.height);
  g.drawImage(im,(im.width-s)/2,(im.height-s)/2*0.6,s,s,0,0,N,N);let q=.8,u=cv.toDataURL('image/jpeg',q);while(u.length>40000&&q>.3){q-=.1;u=cv.toDataURL('image/jpeg',q)}B.img=u;bRender(true)};im.src=rd.result};rd.readAsDataURL(file)}
-function openBuilder(opts){B=newB();bldCb=opts.done;bldDoneLabel=opts.label||'Karakteri oluştur ve masaya otur';$('#bldTitle').textContent=opts.title||'Karakter yaratıcı';
+function openBuilder(opts){B=newB();if(opts.look){const c=opts.look;Object.assign(B,{only:6,step:6,race:raceKey(c),name:c.name||'',sex:c.sex||'e',col:c.col||'#7fb0a0',pt:Object.assign(randPt(raceKey(c),c.sex),ptNorm(c.pt||{})),img:c.img||'',story:c.story||'',look:Object.assign({},c.look||{})});if(!c.pt&&!c.img)B.pt=randPt(B.race,B.sex)}bldCb=opts.done;bldDoneLabel=opts.label||'Karakteri oluştur ve masaya otur';$('#bldTitle').textContent=opts.title||'Karakter yaratıcı';
  document.body.classList.add('building');bRender();setTimeout(()=>$('#bldSteps button')?.focus(),30)}
-function closeBuilder(){document.body.classList.remove('building');B=null}
+function closeBuilder(){document.body.classList.remove('building','lookonly');B=null}
 const bAct={
  go:t=>{B.seen[B.step]=1;B.step=+t.dataset.i},
  race:t=>{const k=t.dataset.k;if(B.race===k)return;B.race=k;B.pt=Object.assign(randPt(k,B.sex),{hs:B.pt.hs});
@@ -1955,8 +2136,9 @@ const bAct={
  'pu+':t=>{const k=t.dataset.k;if((B.pu[k]||0)<6&&puPool()-puUsed()>=cost(k,1))B.pu[k]=(B.pu[k]||0)+1},'pu-':t=>{const k=t.dataset.k;if(B.pu[k]>0){B.pu[k]--;if(!B.pu[k])delete B.pu[k]}},
  gear:t=>{const i=+t.dataset.i;if(B.gear.includes(i))B.gear=B.gear.filter(x=>x!==i);else if(B.gear.length<W.PROFS[B.prof].pick)B.gear.push(i)},
  coin:()=>{const a=d(6),b=d(6);B.coin={r:[a,b],v:(a+b)*W.PROFS[B.prof].coin}},
- pt:t=>{B.pt[t.dataset.k]=+t.dataset.i},ptrand:()=>{B.pt=randPt(B.race,B.sex)},imgdel:()=>{B.img=''},
- sex:t=>{B.sex=t.dataset.k;if(B.sex==='k')B.pt.bd=0},
+ pt:t=>{B.pt[t.dataset.k]=+t.dataset.i},lt:t=>{B.lt=t.dataset.k},
+ lookdone:()=>{if(!B.name.trim()){$('#bName')?.focus();return}const cb=bldCb,o={name:B.name.trim(),sex:B.sex,col:B.col,img:B.img,pt:B.img?null:Object.assign({},B.pt),look:Object.assign({},B.look),story:B.story.trim()};closeBuilder();cb&&cb(o)},imgdel:()=>{B.img=''},
+ sex:t=>{B.sex=t.dataset.k;if(B.sex==='k')B.pt.bd=0},ptrand:()=>{const k=B.pt;B.pt=Object.assign(randPt(B.race,B.sex),{md:k.md|0,fr:k.fr|0})},
  nm:()=>{const nm=W.NAMES[B.race==='witcher'?'witcher':B.race==='elf'?'elf':B.race==='cuce'?'cuce':homeEntry()?.[0]==='Skellige'?'skellige':B.reg==='nilf'?'nilf':'kuzey'];B.name=pick(B.sex==='k'?nm.f:B.sex==='e'?nm.m:nm.m.concat(nm.f))+' '+pick(nm.sur)},
  done:()=>{if(stepErr(7))return;const c=buildChar(),cb=bldCb;closeBuilder();cb&&cb(c)}
 };
@@ -1964,7 +2146,7 @@ $('#bld').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!
  const keep=!['go','done'].includes(t.dataset.b);f(t);if(B)bRender(keep);if(t.dataset.b==='go')$('#bldBody').focus()});
 $('#bld').addEventListener('change',e=>{const t=e.target;if(!B||!t.dataset.b)return;const k=t.dataset.b,v=t.value===''?null:+t.value;
  if(k==='home')B.home=v==null?-1:v;
- else if(k.startsWith('w.')){B.lp.w=B.lp.w||{taken:1,school:0,early:2,trial:2};B.lp.w[k.slice(2)]=v??0}
+ else if(k.startsWith('w.')){B.lp.w=B.lp.w||{taken:1,school:0,early:2,trial:2};B.lp.w[k.slice(2)]=v??0;if(k==='w.school')B.pt.md=v??0}
  else if(k==='famOk'){B.lp.famOk=v==null?null:v===0;if(B.lp.famOk===false&&B.lp.famFate==null)B.lp.famFate=0}
  else if(k==='parOk'){B.lp.parOk=v==null?null:v===0;if(B.lp.parOk===false&&B.lp.parFate==null){B.lp.parFate=0;B.lp.which='Baban'}}
  else if(['famFate','parFate','famStat','friend'].includes(k))B.lp[k]=v;
@@ -1975,10 +2157,10 @@ $('#bld').addEventListener('change',e=>{const t=e.target;if(!B||!t.dataset.b)ret
  else if(k==='col'){B.col=t.value;return}
  else if(k==='age'){B.age=t.value}
  else return;bRender(true)});
-$('#bld').addEventListener('input',e=>{const t=e.target;if(!B)return;if(t.dataset.b==='name'){B.name=t.value.slice(0,40);$('#bldSide .sidenm').textContent=B.name||'Adsız gezgin'}else if(t.dataset.b==='story')B.story=t.value.slice(0,3000);else if(t.dataset.b==='age')B.age=t.value});
+$('#bld').addEventListener('input',e=>{const t=e.target;if(!B)return;if(t.dataset.b==='name'){B.name=t.value.slice(0,40);$('#bldSide .sidenm').textContent=B.name||'Adsız gezgin'}else if(t.dataset.b==='story')B.story=t.value.slice(0,3000);else if(t.dataset.b?.startsWith('look.')){(B.look=B.look||{})[t.dataset.b.slice(5)]=t.value.slice(0,60)}else if(t.dataset.b==='age')B.age=t.value});
 $('#bPrev').onclick=()=>{if(B.step>0){B.seen[B.step]=1;B.step--;bRender()}};
 $('#bNext').onclick=()=>{B.seen[B.step]=1;if(B.step<STEPS.length-1){B.step++;bRender()}};
-$('#bClose').onclick=()=>{if(confirm('Karakter yaratıcıdan çıkılsın mı? Seçimlerin kaybolur.'))closeBuilder()};
+$('#bClose').onclick=()=>{if(confirm(B?.only!=null?'Değişiklikler kaydedilmeden kapatılsın mı?':'Karakter yaratıcıdan çıkılsın mı? Seçimlerin kaybolur.'))closeBuilder()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('building')){e.stopPropagation();$('#bClose').click()}},true);
 
 /* ================= KARAKTER KÂĞIDI ================= */
@@ -1999,25 +2181,18 @@ function csHeader(c,o){const D=derived(c)||{sta:0},wt=Math.floor(c.max/5),pct=Ma
   ${c.vig?`<div class="bx"><span>Vigor</span><b>${c.vig}</b><small class="mut">eşik</small></div>`:''}
  </div>
  <div class="cstats">${STATS.map(k=>`<button class="cst" data-cs="stat" data-k="${k}" title="${W.STATN[k][1]} · 1d10 + ${k}"><span>${W.STATN[k][0]}</span><b>${csStat(c,k)}</b><small>${k}</small></button>`).join('')}</div>`}
-const CSTABS=[['act','Eylemler'],['sk','Beceriler'],['inv','Envanter'],['mag','Büyü'],['bio','Geçmiş']];
+const CSTABS=[['act','Savaş'],['sk','Beceriler'],['inv','Envanter'],['mag','Büyü'],['bio','Geçmiş']];
 function csTabsHtml(cur,extra){return`<div class="cstabs" role="tablist">${CSTABS.concat(extra||[]).map(t=>`<button role="tab" data-cstab="${t[0]}" aria-selected="${cur===t[0]}">${t[1]}</button>`).join('')}</div>`}
-function csAct(c){const A=attacks(c),b=csStat(c,'BODY');
- return`<div class="cscard"><h3>Saldırılar</h3><table class="ctbl"><tr><th>Silah</th><th>Vuruş</th><th>Hasar</th><th class="hidem">Beceri</th></tr>
-  ${A.map((a,i)=>`<tr><td><b>${esc(a.n)}</b></td><td><button class="s p" data-cs="atk" data-i="${i}">+${a.stat+a.sv}</button></td><td><button class="s" data-cs="dmg" data-i="${i}">${esc(a.d)}</button></td><td class="mut hidem">${esc(a.x||'')}</td></tr>`).join('')}
-  <tr><td>Yumruk</td><td><button class="s p" data-cs="brawl">+${csStat(c,'REF')+skVal(c,'bra')}</button></td><td><button class="s" data-cs="dmgx" data-d="${punch(b)}" data-l="Yumruk">${punch(b)}</button></td><td class="mut hidem">Dövüş · sersemletici</td></tr>
-  <tr><td>Tekme</td><td><button class="s p" data-cs="brawl" data-l="Tekme">+${csStat(c,'REF')+skVal(c,'bra')-2}</button></td><td><button class="s" data-cs="dmgx" data-d="${kick(b)}" data-l="Tekme">${kick(b)}</button></td><td class="mut hidem">Dövüş, -2</td></tr></table>
-  <p class="note">Hedefin savunmasını 7+ farkla geçersen kritik yara. Yakın dövüş hasar bonusu (BODY): ${meleeB(b)}.</p></div>
- <div class="cscard"><h3>Savunma</h3><div class="row"><button class="s" data-cs="dodge">Kaçın · +${csStat(c,'REF')+skVal(c,'dod')}</button><button class="s" data-cs="rep">Yer değiştir · +${csStat(c,'DEX')+skVal(c,'ath')}</button>${A.length?`<button class="s" data-cs="block">Engelle · +${A[0].stat+A[0].sv}</button>`:''}<button class="s" data-cs="awa">Farkındalık · +${csStat(c,'INT')+skVal(c,'awa')}</button></div></div>`}
 function csSk(c,all){const pk=new Set(c.pk||[]);
  return`<div class="cscard"><div class="row" style="justify-content:space-between;align-items:center"><h3>Beceriler</h3><label class="ck"><input type="checkbox" data-cs-in="skall" ${all?'checked':''}> Tümünü göster</label></div>
  <div class="skcols">${STATS.filter(s=>s!=='LUCK').map(s=>{const ks=SK.filter(x=>x[2]===s&&(all?(!DEFS.has(x[0])||skVal(c,x[0])>0||x[0]===c.dsk):skVal(c,x[0])>0));if(!ks.length)return'';
   return`<div class="skg"><h4>${W.STATN[s][0]} <span class="mut">${s} ${csStat(c,s)}</span></h4>${ks.map(x=>{const v=skVal(c,x[0]);return`<button class="skrow ${x[0]===c.dsk?'def':''}" data-cs="skill" data-k="${x[0]}"><span>${pk.has(x[0])?'<i title="Meslek becerisi">★</i>':''}${esc(skNm(x[0]))}</span><span class="mut">${v}</span><b>+${csStat(c,s)+v}</b></button>`}).join('')}</div>`}).join('')}</div></div>`}
 function csInv(c){const inv=c.inv||[],arm=inv.filter(i=>i.t==='a'),it=inv.filter(i=>i.t!=='a');
  return`<div class="cscard coinrow"><h3>Kese</h3><div class="row" style="align-items:center"><button class="s" data-cs="coin" data-v="-10">−10</button><b class="big2">${c.coin||0} kron</b><button class="s" data-cs="coin" data-v="10">+10</button><input type="number" data-cs-in="coinamt" placeholder="±" aria-label="Kron miktarı" style="width:80px"><button class="s" data-cs="coinadd">Ekle</button></div></div>
- <div class="cscard"><h3>Silahlar</h3>${(c.wp||[]).map((w,i)=>`<div class="invr"><b>⚔ ${esc(w.n)}</b><span class="mut">${esc(w.d)} · ${esc(skNm(w.k))}</span><button class="s" data-cs="wpdel" data-i="${i}" aria-label="${esc(w.n)} çıkar">×</button></div>`).join('')||'<p class="mut">Silah yok.</p>'}
-  <div class="row" style="margin-top:6px"><select data-cs-in="wpadd" aria-label="Silah ekle"><option value="">Silah ekle…</option>${W.WEAPONS.map((w,i)=>`<option value="${i}">${esc(w[0])} · ${w[1]}</option>`).join('')}</select></div></div>
- <div class="cscard"><h3>Zırh</h3>${arm.map(a=>`<div class="invr"><b>🛡 ${esc(a.n)}</b><span class="mut">${LOCN[a.loc]||''} · SP ${a.sp}</span><button class="s" data-cs="invdel" data-i="${inv.indexOf(a)}" aria-label="${esc(a.n)} çıkar">×</button></div>`).join('')||'<p class="mut">Zırh yok.</p>'}
-  <div class="row" style="margin-top:6px"><select data-cs-in="aradd" aria-label="Zırh ekle"><option value="">Zırh ekle…</option>${W.ARMOR.map((a,i)=>`<option value="${i}">${esc(a[0])} · ${LOCN[a[1]]} SP ${a[2]}</option>`).join('')}</select></div><p class="note">Gövde zırhı eklenince kâğıttaki SP güncellenir.</p></div>
+ <div class="cscard"><h3>Silahlar</h3>${(c.wp||[]).map((w,i)=>`<div class="invr"><b>⚔ ${esc(w.n)}</b><span class="mut">${esc(w.d)} · ${esc(skNm(w.k))}${(x=>(x.t?' · '+x.t:'')+(x.wa?' · WA '+(x.wa>0?'+':'')+x.wa:'')+(x.rm?' · dayanıklılık '+x.rel+'/'+x.rm:'')+(x.fxs?' · '+x.fxs:''))(wInfo(w))}</span><button class="s" data-cs="wpdel" data-i="${i}" aria-label="${esc(w.n)} çıkar">×</button></div>`).join('')||'<p class="mut">Silah yok.</p>'}
+  <div class="row" style="margin-top:6px"><select data-cs-in="wpadd" aria-label="Silah ekle"><option value="">Silah ekle…</option>${[...new Set(W.WEAPONS.map(w=>w[2]))].map(k=>`<optgroup label="${esc(skNm(k))}">${W.WEAPONS.map((w,i)=>w[2]===k?`<option value="${i}">${esc(w[0])} · ${w[1]}</option>`:'').join('')}</optgroup>`).join('')}</select></div></div>
+ <div class="cscard"><h3>Zırh</h3>${arm.map(a=>`<div class="invr"><b>🛡 ${esc(a.n)}</b><span class="mut">${LOCN[a.loc]||''} · SP ${a.cur??a.sp}/${a.sp}${(x=>x?' · '+W.ARMCLS[x[3]]+(x[4]?' · '+x[4]:''):'')(W.ARMOR.find(r=>r[0]===a.n))}</span><button class="s" data-cs="invdel" data-i="${inv.indexOf(a)}" aria-label="${esc(a.n)} çıkar">×</button></div>`).join('')||'<p class="mut">Zırh yok.</p>'}
+  <div class="row" style="margin-top:6px"><select data-cs-in="aradd" aria-label="Zırh ekle"><option value="">Zırh ekle…</option>${['head','torso','legs','shield'].map(l=>`<optgroup label="${LOCN[l]}">${W.ARMOR.map((a,i)=>a[1]===l?`<option value="${i}">${esc(a[0])} · SP ${a[2]} · ${W.ARMCLS[a[3]]}</option>`:'').join('')}</optgroup>`).join('')}</select></div><p class="note">Her bölgede en güçlü zırh sayılır. Gövde zırhı kolları da korur. Aşınmayı Savaş sekmesinden takip et.</p></div>
  <div class="cscard"><h3>Eşyalar</h3>${it.map(a=>`<div class="invr"><b>${esc(a.n)}</b><span class="mut">${a.q>1?'×'+a.q+' ':''}${esc(a.x||'')}</span><span class="row"><button class="s" data-cs="q" data-i="${inv.indexOf(a)}" data-v="-1" aria-label="Azalt">−</button><button class="s" data-cs="q" data-i="${inv.indexOf(a)}" data-v="1" aria-label="Artır">+</button><button class="s" data-cs="invdel" data-i="${inv.indexOf(a)}" aria-label="${esc(a.n)} çıkar">×</button></span></div>`).join('')||'<p class="mut">Eşya yok.</p>'}
   <div class="row" style="margin-top:6px"><input data-cs-in="itname" placeholder="Yeni eşya (ör. Ip 20 m)" maxlength="40" style="flex:1"><button class="s" data-cs="itadd">Ekle</button></div></div>`}
 function csMag(c){const m=c.mag||[],base=csStat(c,'WILL')+skVal(c,'spe');
@@ -2026,14 +2201,120 @@ function csMag(c){const m=c.mag||[],base=csStat(c,'WILL')+skVal(c,'spe');
   <div class="row"><input type="number" min="1" max="20" value="1" data-cs-in="stacost" data-i="${i}" aria-label="${esc(s.n)} için harcanacak STA" style="width:70px"><button class="s p" data-cs="cast" data-i="${i}">Kullan</button><button class="s" data-cs="magdel" data-i="${i}" aria-label="${esc(s.n)} sil">×</button></div></div>`).join(''):`<p class="mut">${c.vig?'Henüz büyü eklemedin. Kitaptan seçtiğin büyüleri aşağıya ekle (s.101-123).':'Bu karakter büyü kullanmıyor.'}</p>`}
  <details style="margin-top:8px"><summary>Büyü ekle</summary><div class="g2"><input data-cs-in="mn" placeholder="Ad" maxlength="40"><input data-cs-in="mc" placeholder="STA bedeli" maxlength="12"><textarea data-cs-in="me" rows="2" placeholder="Etki" maxlength="300" style="grid-column:1/-1"></textarea></div><button class="s" data-cs="magadd" style="margin-top:6px">Ekle</button></details>
  <p class="note">Bir turda harcanan toplam STA Vigor eşiğini geçerse aşırı yüklenme hasarı alırsın (s.166).</p></div>`}
-function csBio(c){const b=c.bio||[];return`${b.length?`<div class="cscard"><h3>Yaşam yolu</h3><div class="biol">${b.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>`:''}
+function csBio(c){const b=c.bio||[],lk=c.look||{},LKN=[['boy','Boy'],['yapi','Yapı'],['isaret','Ayırt edici özellik'],['tarz','Giyim tarzı'],['tavir','Tavır ve ses'],['koku','İlk izlenim']];return`<div class="cscard lookcard"><div class="row" style="justify-content:space-between;align-items:center"><h3>Görünüş</h3><button class="s" data-cs="lookedit">✎ Görünüşü düzenle</button></div><div class="lookrow">${avatar(c,'lookav')}<div class="biol">${LKN.filter(x=>lk[x[0]]).map(x=>`<div><b>${x[1]}</b><span>${esc(lk[x[0]])}</span></div>`).join('')||'<p class="mut">Fiziksel tanım eklenmemiş. Düzenle düğmesiyle portreni ve tanımını değiştirebilirsin.</p>'}</div></div></div>${b.length?`<div class="cscard"><h3>Yaşam yolu</h3><div class="biol">${b.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>`:''}
  <div class="cscard"><h3>Hikâye</h3><textarea data-cs-in="story" rows="6" maxlength="3000" placeholder="Karakterinin hikâyesi…">${esc(c.story||'')}</textarea></div>
  <div class="cscard"><h3>Notlar</h3><textarea data-cs-in="note" rows="5" maxlength="2000" placeholder="Oturum notları, ipuçları, borçlar…">${esc(c.note||'')}</textarea></div>`}
 function csBody(c,tab,o){return tab==='sk'?csSk(c,o.all):tab==='inv'?csInv(c):tab==='mag'?csMag(c):tab==='bio'?csBio(c):tab==='act'?csAct(c):''}
+/* ================= SAVAŞ SEKMESİ ================= */
+const RANGED=new Set(['arc','cro','ath']);
+const LOCSEL=[['r','Rastgele',0],['head','Baş',-6],['torso','Gövde',-1],['arm','Kol',-3],['leg','Bacak',-2]];
+const RNGB=[['pb','Dibinden',5],['c','Yakın (¼)',0],['m','Orta (½)',-2],['l','Uzak',-4],['x','Aşırı (2×)',-6]];
+const CBT={};
+const curRound=()=>{try{return role==='pc'?(+pvData?.round||0):(+S?.round||0)}catch(e){return 0}};
+function cbtSt(c){const k=c.uid||c.id||'me',r=curRound();let s=CBT[k];if(!s)s=CBT[k]={round:r,def:0,adg:false,aim:0,w:0,sty:'n',loc:'r',rng:'c',mods:[],mod:0};if(s.round!==r){s.round=r;s.def=0;s.adg=false}return s}
+function wInfo(w){const st=W.WSTAT[w.n]||[],base=W.WEAPONS.find(x=>x[0]===w.n),fxs=w.fx!=null&&w.fx!==''?w.fx:(base?.[3]||'');
+ return{t:w.t||st[0]||'',wa:w.wa!=null?+w.wa:(+st[1]||0),rm:+st[2]||0,rel:w.rel!=null?+w.rel:(+st[2]||0),h:+st[3]||1,fxs,fx:W.wfx(fxs),ranged:RANGED.has(w.k),bow:w.k==='arc',xb:w.k==='cro'}}
+function effStat(c,k){let v=csStat(c,k);const wt=Math.floor(c.max/5),cd=c.cond||[];
+ if(c.hp<=0)v=Math.floor(v/3);else if(c.hp<wt&&['REF','DEX','INT','WILL'].includes(k))v=Math.floor(v/2);
+ if(cd.includes('Sarhoş')&&['REF','DEX','INT'].includes(k))v-=2;if(cd.includes('Donma')&&k==='REF')v-=1;if(cd.includes('Donma')&&k==='SPD')v-=3;return Math.max(0,v)}
+function autoMods(c){const o=[],cd=c.cond||[],wt=Math.floor(c.max/5);if(cd.includes('Yerde'))o.push(['Yerdesin',-2]);if(cd.includes('Kör'))o.push(['Kör',-3]);if(cd.includes('Sendeleme'))o.push(['Sendeledin',-2]);
+ return{list:o,sum:o.reduce((a,x)=>a+x[1],0),wt:c.hp>0&&c.hp<wt,ds:c.hp<=0}}
+function armorLocs(c){const nsp=raceKey(c)==='cuce'?2:0,o={};['head','torso','legs','shield'].forEach(l=>{const it=(c.inv||[]).filter(i=>i.t==='a'&&i.loc===l);const best=it.reduce((b,i)=>(i.cur??i.sp)>(b?(b.cur??b.sp):-1)?i:b,null);
+  o[l]={cur:(best?(best.cur??best.sp):0)+(l==='shield'?0:nsp),max:(best?best.sp:0)+(l==='shield'?0:nsp),item:best,has:!!best||(l!=='shield'&&nsp>0)}});return o}
+function cwList(c){return(c.cw||[]).map((w,i)=>{const r=W.CRITX[w.l]?.[w.i];return r?{i,l:w.l,s:w.s|0,r}:null}).filter(Boolean)}
+function weaponCards(c,s){const A=attacks(c),b=csStat(c,'BODY');const ws=(c.wp||[]).map((w,i)=>({i,n:w.n,d:w.d,k:w.k,inf:wInfo(w),A:A[i]}));
+ const uni=[{i:-1,n:'Yumruk',d:punch(b),k:'bra',inf:{t:'B',wa:0,rel:0,rm:0,fx:{},fxs:'Öldürücü değil',ranged:false}},{i:-2,n:'Tekme',d:kick(b),k:'bra',inf:{t:'B',wa:0,rel:0,rm:0,fx:{},fxs:'Öldürücü değil, −2',ranged:false}}];
+ return ws.concat(uni)}
+function atkCalc(c,s,wc){const sk=SKM[wc.k],stat=sk?sk[2]:'REF',inf=wc.inf,am=autoMods(c);const parts=[[stat,effStat(c,stat)],[skNm(wc.k),skVal(c,wc.k)]];
+ if(inf.wa)parts.push(['İsabet (WA)',inf.wa]);if(wc.i===-2)parts.push(['Tekme',-2]);
+ if(s.sty==='s')parts.push(['Güçlü vuruş',-3]);if(s.sty==='x')parts.push(['Ek saldırı',-3]);
+ const L=LOCSEL.find(x=>x[0]===s.loc);if(L&&L[2])parts.push([L[1]+' hedefi',L[2]]);
+ if(inf.ranged){const r=RNGB.find(x=>x[0]===s.rng);if(r&&r[2])parts.push([r[1]+' menzil',r[2]]);if(s.aim)parts.push([`Nişan (${s.aim} tur)`,s.aim])}
+ s.mods.forEach(k=>{const m=W.ATKMOD.find(x=>x[0]===k);if(m)parts.push([m[1],m[2]])});am.list.forEach(x=>parts.push(x));if(s.mod)parts.push(['Diğer',+s.mod]);
+ return{parts,tot:parts.reduce((a,x)=>a+(+x[1]||0),0)}}
+function csAct(c){if(c.atk)return csActNpc(c);const s=cbtSt(c),W2=weaponCards(c,s);if(s.w>=W2.length-2&&s.w>=0&&!(c.wp||[])[s.w])s.w=c.wp?.length?0:-1;
+ const wc=W2.find(x=>x.i===s.w)||W2[0],inf=wc.inf,calc=atkCalc(c,s,wc),am=autoMods(c),D=derived(c)||{sta:0,rec:0},sta=c.stam??D.sta,AL=armorLocs(c),CW=cwList(c);
+ if(inf.xb&&(s.sty==='f'||s.sty==='s'))s.sty='n';
+ const seg=(f,list,cur)=>`<div class="seg sm">${list.map(x=>`<button data-cs="cset" data-f="${f}" data-v="${x[0]}" aria-pressed="${String(cur)===String(x[0])}"${x[3]?` title="${esc(x[3])}"`:''}>${esc(x[1])}${x[2]?` <small>${x[2]>0?'+':''}${x[2]}</small>`:''}</button>`).join('')}</div>`;
+ const fxChips=x=>Object.keys(x.fx).filter(k=>k!=='rng').map(k=>`<span class="chip fx" title="${esc(W.WFXN[k]||'')}">${esc(k==='bleed'?'Kanama %'+x.fx.bleed:k==='stun'?'Sersemletme '+x.fx.stun:k==='silver'?'Gümüş +'+x.fx.silver:k==='focus'?'Odak '+x.fx.focus:(W.WFXN[k]||k).split(':')[0])}</span>`).join('');
+ const relBar=x=>x.rm?`<div class="relb" title="Dayanıklılık ${x.rel}/${x.rm}"><i style="width:${Math.max(0,Math.min(100,x.rel/x.rm*100))}%"></i></div>`:'';
+ const styles=[['n','Normal',0,'Tek saldırı'],['f',inf.bow?'Hızlı (yayda tek atış)':'Hızlı vuruş',0,'İki saldırı, cezasız'],['s','Güçlü vuruş',-3,'Tek saldırı, ×2 hasar'],['x','Ek saldırı',-3,'1 STA harcar']].filter(x=>!(inf.xb&&(x[0]==='f'||x[0]==='s')));
+ const turn=`<div class="cbar"><span class="chip">Tur ${curRound()||'—'}</span><span class="chip ${s.def>0?'hl2':''}" title="Turdaki ilk savunma bedava; sonrakiler 1 STA">Savunma bu tur: ${s.def}${s.def>0&&!s.adg?' · sonraki 1 STA':''}</span>${s.adg?'<span class="chip ok">Aktif kaçınmada</span>':''}<span class="chip">STA ${sta}/${D.sta}</span><span class="chip">Hareket ${effStat(c,'SPD')} m · Koşu ${effStat(c,'SPD')*3} m</span>
+  ${am.wt?'<span class="chip bad" title="REF, DEX, INT ve WILL yarıya iner">Yara eşiği altında</span>':''}${am.ds?'<span class="chip bad">Ölüm durumu: tüm statlar ⅓</span>':''}</div>`;
+ const atk=`<div class="cscard atkc"><div class="row" style="justify-content:space-between;align-items:center"><h3>Saldırı</h3><span class="mut">Turda bir hareket + bir eylem</span></div>
+  <div class="wcards">${W2.map(x=>`<button class="wcard ${x.i===wc.i?'on':''}" data-cs="cset" data-f="w" data-v="${x.i}" aria-pressed="${x.i===wc.i}"><b>${x.i>=0?'⚔ ':'✊ '}${esc(x.n)}</b><span class="wd">${esc(x.d)}${x.k!=='bra'&&!x.inf.ranged&&x.i>=0?` <small>+${meleeB(csStat(c,'BODY'))} BODY</small>`:''}</span><span class="mut">${esc(skNm(x.k))}${x.inf.t?' · '+esc(x.inf.t):''}${x.inf.wa?' · WA '+(x.inf.wa>0?'+':'')+x.inf.wa:''}${x.inf.fx.rng?' · '+esc(x.inf.fx.rng):''}</span>${relBar(x.inf)}<span class="chips">${fxChips(x.inf)}</span></button>`).join('')}</div>
+  <div class="acfg"><div><label>Saldırı türü</label>${seg('sty',styles,s.sty)}</div><div><label>Hedef bölge</label>${seg('loc',LOCSEL,s.loc)}</div>
+  ${inf.ranged?`<div><label>Menzil</label>${seg('rng',RNGB,s.rng)}</div><div><label>Nişan alma (tam tur, en çok 3)</label>${seg('aim',[[0,'Yok'],[1,'1 tur',1],[2,'2 tur',2],[3,'3 tur',3]],s.aim)}</div>`:''}</div>
+  <details class="mods"${s.mods.length||s.mod?' open':''}><summary>Durum değiştiricileri${s.mods.length?` (${s.mods.length})`:''}</summary><div class="chips">${W.ATKMOD.map(m=>`<button class="chip tg" data-cs="cmod" data-k="${m[0]}" aria-pressed="${s.mods.includes(m[0])}">${esc(m[1])} ${m[2]>0?'+':''}${m[2]}</button>`).join('')}</div>
+   <div class="row" style="margin-top:6px;align-items:center"><label for="cmodn" style="margin:0">Diğer</label><input id="cmodn" type="number" data-cs-in="cmodn" value="${s.mod||0}" style="width:80px"></div></details>
+  <div class="calc">${calc.parts.map(p=>`<span class="${p[1]<0?'neg':''}">${esc(p[0])} <b>${p[1]>=0&&p!==calc.parts[0]?'+':''}${p[1]}</b></span>`).join('<i>+</i>')}<span class="tot">= +${calc.tot}</span></div>
+  <div class="row bigacts"><button class="p big" data-cs="atkgo">⚔ ${s.sty==='f'&&!inf.bow?'İki kez saldır':'Saldır'} <small>1d10 + ${calc.tot}</small></button><button class="s big" data-cs="dmggo">🩸 Hasar at <small>${esc(wc.d)}${s.sty==='s'?' ×2':''}</small></button></div>
+  <p class="note">Savunmayı 7+ farkla geçersen kritik yara (Basit +3 · 10+ Karmaşık +5 · 13+ Zor +8 · 15+ Ölümcül +10). Hasar zırhtan sonra bölge çarpanıyla çarpılır: Baş ×3, Gövde ×1, Kol/Bacak ×½.</p></div>`;
+ const shield=AL.shield.has,mw=(c.wp||[]).map((w,i)=>({w,i,inf:wInfo(w)})).filter(x=>!x.inf.ranged);const bw=mw[0];
+ const defs=[['dod','Kaçın',effStat(c,'REF')+skVal(c,'dod'),'REF + Kaçınma','Saldırıdan sıyrıl.'],['rep','Yer değiştir',effStat(c,'DEX')+skVal(c,'ath'),'DEX + Atletizm','Kaçın ve SPD/2 metre hareket et.']];
+ if(bw)defs.push(['blk','Silahla blokla',effStat(c,'REF')+skVal(c,bw.w.k),`REF + ${skNm(bw.w.k)}`,`${bw.w.n} 1 dayanıklılık kaybeder.`],['par','Savuştur',effStat(c,'REF')+skVal(c,bw.w.k)-3,`REF + ${skNm(bw.w.k)} − 3`,'Silah hasar almaz, rakip sendeler. Yay/arbalete karşı olmaz.']);
+ if(shield)defs.push(['shb','Kalkanla blokla',effStat(c,'REF')+skVal(c,'mel'),'REF + Yakın dövüş',`Okları da durdurur; kalkan 1 SP kaybeder (${AL.shield.cur}/${AL.shield.max}).`]);
+ defs.push(['arm','Kolla blokla',effStat(c,'REF')+skVal(c,'bra'),'REF + Dövüş','Başarırsan hasarı kolun alır (zırh işler).']);
+ const def=`<div class="cscard"><div class="row" style="justify-content:space-between;align-items:center"><h3>Savunma</h3><button class="s ${s.adg?'p':''}" data-cs="adg" aria-pressed="${s.adg}" title="Eylemini harcarsın: yakın dövüşte sana saldıranlar −2 alır, savunmaların STA harcamaz">🛡 Aktif kaçınma</button></div>
+  <div class="dgrid2">${defs.map(x=>`<button class="defb" data-cs="def" data-k="${x[0]}"><b>${x[1]}</b><span class="dv">+${x[2]+am.sum}</span><small>${esc(x[3])}</small><small class="mut">${esc(x[4])}</small></button>`).join('')}</div>
+  <p class="note">Turdaki ilk savunman bedava; sonraki her savunma 1 STA. Sersem iken savunamazsın, saldıranın DC 10'u geçmesi yeter.</p></div>`;
+ const doll=`<div class="cscard"><h3>Zırh</h3><div class="dollw"><svg class="doll" viewBox="0 0 100 170" aria-hidden="true">${[['head','<circle cx="50" cy="20" r="14"/>'],['torso','<path d="M30 38 H70 L76 92 H24 Z"/><path d="M28 40 L14 90 L22 92 L34 52 Z M72 40 L86 90 L78 92 L66 52 Z"/>'],['legs','<path d="M26 94 H49 L46 160 H32 Z M51 94 H74 L68 160 H54 Z"/>']].map(([l,g])=>{const a=AL[l],f=!a.has?'#2a2a2e':a.cur<=0?'#5a1e1b':a.cur<a.max?'#8a6a2a':'#5d6b7a';return`<g fill="${f}" stroke="#0008">${g}</g>`}).join('')}
+   ${shield?`<path d="M84 100 C 98 104, 98 124, 88 136 C 78 124, 76 108, 84 100 Z" fill="${AL.shield.cur>0?'#6b5a3a':'#5a1e1b'}" stroke="#0008"/>`:''}</svg>
+   <div class="alist">${[['head','Baş','×3'],['torso','Gövde ve kollar','×1 · kol ×½'],['legs','Bacaklar','×½'],['shield','Kalkan','']].filter(x=>x[0]!=='shield'||shield).map(([l,n,m])=>{const a=AL[l];return`<div class="arow"><div><b>${n}</b><small class="mut">${a.item?esc(a.item.n):a.has?'Doğal zırh':'Zırhsız'}${m?' · hasar '+m:''}</small></div><span class="spv ${a.cur<a.max?'hl':''}">${a.cur}<small>/${a.max}</small></span>${a.item?`<button class="s" data-cs="abl" data-k="${l}" aria-label="${n} zırhı 1 aşındı">−1</button><button class="s" data-cs="fix" data-k="${l}" aria-label="${n} zırhını onar">↺</button>`:''}</div>`}).join('')}</div></div>
+  <p class="note">Zırhı delen her darbe o bölgedeki zırhı 1 aşındırır; 0'da kırılır. Zırh ekleme ve çıkarma Envanter sekmesinde.</p></div>`;
+ const eff=(c.cond||[]).length?`<div class="cscard"><h3>Durum etkileri</h3>${c.cond.map(k=>{const e=W.EFFX[k];if(!e)return'';const ro=e[2];return`<div class="effr"><div><b>${esc(k)}</b><p>${esc(e[0])}</p><small class="mut">Bitirmek için: ${esc(e[1])}</small></div><div class="row">${ro==='stun'?`<button class="s" data-cs="stun">Stun save</button>`:ro?`<button class="s" data-cs="effroll" data-k="${esc(k)}">${esc(ro[0])} DC ${ro[3]}</button>`:''}<button class="s" data-cs="effend" data-k="${esc(k)}" title="Etkiyi kaldır">Bitti</button></div></div>`}).join('')}</div>`:'';
+ const crit=`<div class="cscard"><div class="row" style="justify-content:space-between;align-items:center"><h3>Kritik yaralar</h3>${CW.length?`<span class="chip bad">${CW.length}</span>`:''}</div>
+  ${CW.length?CW.map(w=>`<div class="cwr lv${w.l}"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><div><span class="chip lvc">${W.CRITLV[w.l]}</span> <b>${esc(w.r[1])}</b> <small class="mut">${({head:'Baş',torso:'Gövde',arm:'Kol',leg:'Bacak'})[w.r[2]]}</small></div><button class="s" data-cs="cwdel" data-i="${w.i}" aria-label="${esc(w.r[1])} sil">×</button></div>
+   <div class="seg sm">${['Taze','Stabilize','Tedavi edildi'].map((n,j)=>`<button data-cs="cws" data-i="${w.i}" data-v="${j}" aria-pressed="${w.s===j}">${n}</button>`).join('')}</div><p>${esc(w.r[3+w.s])}</p>
+   ${w.s===0&&!(w.l===3&&w.r[0]===12)?`<button class="s" data-cs="cwstab" data-i="${w.i}">İlk yardımla stabilize et · DC ${W.CRITSTAB[w.l]}</button>`:''}</div>`).join(''):'<p class="mut">Kritik yara yok. Savunmayı 7+ farkla kaçırırsan DM buraya ekler.</p>'}
+  <details style="margin-top:6px"><summary>Elle kritik yara ekle</summary><div class="row" style="margin-top:6px"><select data-cs-in="cwadd" aria-label="Kritik yara seç"><option value="">Seç…</option>${W.CRITX.map((L,l)=>`<optgroup label="${W.CRITLV[l]}">${L.map((r,i)=>`<option value="${l}.${i}">${esc(r[1])}</option>`).join('')}</optgroup>`).join('')}</select></div></details>
+  <p class="note">Stabilize etmek yarayı iyileştirmez; iyileşme ancak bir Doktorun İyileştiren Eller'i ile başlar.</p></div>`;
+ const man=`<details class="cscard"><summary><h3 style="display:inline">Özel manevralar</h3></summary><div class="manl">${W.MANV.map((m,i)=>{const sk=m[2]||(bw?bw.w.k:'bra'),v=effStat(c,m[1])+skVal(c,sk)+m[3]+am.sum;return`<div class="manr"><div><b>${esc(m[0])}</b><small class="mut">${esc(m[1])} + ${esc(skNm(sk))}${m[3]?' '+m[3]:''}</small><p>${esc(m[4])}</p></div><button class="s" data-cs="man" data-i="${i}">+${v}</button></div>`}).join('')}</div></details>`;
+ return turn+atk+def+eff+crit+doll+man}
+function csActNpc(c){const A=attacks(c);return`<div class="cscard"><h3>Saldırılar</h3><table class="ctbl"><tr><th>Silah</th><th>Vuruş</th><th>Hasar</th></tr>${A.map((a,i)=>`<tr><td><b>${esc(a.n)}</b></td><td><button class="s p" data-cs="atk" data-i="${i}">+${a.stat+a.sv}</button></td><td><button class="s" data-cs="dmg" data-i="${i}">${esc(a.d)}</button></td></tr>`).join('')}</table></div>`}
+/* savaş eylemleri: csBind içinden çağrılır; true dönerse işlendi */
+function cbtAct(k,t,c,o,root){const s=cbtSt(c),D=derived(c)||{sta:0,rec:0},am=autoMods(c);const W2=weaponCards(c,s),wc=W2.find(x=>x.i===s.w)||W2[0],inf=wc.inf;
+ const rer=()=>o.rer?o.rer():o.tab('act');const spend=n=>{c.stam=Math.max(0,(c.stam??D.sta)-n)};
+ switch(k){
+  case'cset':{const f=t.dataset.f,v=t.dataset.v;s[f]=['w','aim'].includes(f)?+v:v;if(f==='w'){const ni=(W2.find(x=>x.i===+v)||{}).inf;if(ni&&!ni.ranged)s.aim=0}rer();return true}
+  case'cmod':{const m=t.dataset.k;s.mods=s.mods.includes(m)?s.mods.filter(x=>x!==m):s.mods.concat(m);rer();return true}
+  case'atkgo':{const calc=atkCalc(c,s,wc),L=LOCSEL.find(x=>x[0]===s.loc),sty={n:'',f:'hızlı',s:'güçlü',x:'ek saldırı'}[s.sty];const lbl=`${wc.n}${sty?' · '+sty:''}${s.loc!=='r'?' · '+L[1]:''}`;
+   if(s.sty==='x'){spend(1);o.changed(c,false)}
+   if(s.sty==='f'&&!inf.bow){o.roll(c,lbl+' (1/2)',calc.tot);setTimeout(()=>o.roll(c,lbl+' (2/2)',calc.tot),900)}else o.roll(c,lbl,calc.tot);
+   if(inf.ranged&&s.aim){s.aim=0}rer();return true}
+  case'dmggo':{const p=parseDice(wc.d);if(!p)return true;let v=p.t;const steps=[`${wc.d}: ${p.rs.join('+')}${p.b?(p.b>0?'+':'')+p.b:''}`];
+   const mb=wc.i>=0&&!inf.ranged&&wc.k!=='bra'?parseInt(meleeB(csStat(c,'BODY')))||0:0;if(mb){v+=mb;steps.push(`BODY ${mb>0?'+':''}${mb}`)}
+   if(s.sty==='s'){v*=2;steps.push('güçlü ×2')}
+   let loc;if(s.loc==='r'){loc=locRoll(false);steps.push(`yer zarı ${loc.r}`)}else{const m={head:['Baş',3],torso:['Gövde',1],arm:['Kol',.5],leg:['Bacak',.5]}[s.loc];loc={name:m[0],mult:m[1]}}
+   const notes=[`${loc.name} ×${loc.mult===.5?'½':loc.mult}`];const fx=inf.fx;
+   if(fx.bleed){const r=d(100);notes.push(r<=fx.bleed?`KANAMA (d100 ${r} ≤ ${fx.bleed})`:`kanama yok (d100 ${r})`)}
+   if(fx.stun&&/Baş|Kafa|Gövde/.test(loc.name))notes.push(`hedef Stun save ${fx.stun}`);
+   if(fx.ap)notes.push('zırh yarı sayılır');if(fx.abl){const a=Math.max(1,Math.floor(d(6)/2));notes.push(`zırhı delerse SP −${a}`)}
+   if(fx.silver){const q=parseDice(fx.silver);if(q)notes.push(`canavara +${q.t} gümüş`)}
+   if(wc.i<0)notes.push('öldürücü değil');
+   o.dmg(c,`${wc.n} hasarı`,null,{v,dice:steps.join(' → '),s:notes.join(' · ')});return true}
+  case'adg':s.adg=!s.adg;if(s.adg)o.log?.(c,'aktif kaçınmaya geçti (yakın saldırılar −2)');rer();return true;
+  case'def':{const kk=t.dataset.k;const ws=(c.wp||[]).map((w,i)=>({w,i,inf:wInfo(w)})).filter(x=>!x.inf.ranged),bw=ws[0],AL=armorLocs(c);
+   const map={dod:['Kaçınma',effStat(c,'REF')+skVal(c,'dod')],rep:['Yer değiştirme',effStat(c,'DEX')+skVal(c,'ath')],blk:['Blok ('+(bw?.w.n||'')+')',bw?effStat(c,'REF')+skVal(c,bw.w.k):0],par:['Savuşturma',bw?effStat(c,'REF')+skVal(c,bw.w.k)-3:0],shb:['Kalkanla blok',effStat(c,'REF')+skVal(c,'mel')],arm:['Kolla blok',effStat(c,'REF')+skVal(c,'bra')]};
+   const m=map[kk];if(!m)return true;s.def++;let extra='';if(s.def>1&&!s.adg){spend(1);extra=' (−1 STA)'}
+   if(kk==='blk'&&bw){const r=wInfo(bw.w);if(r.rm){bw.w.rel=Math.max(0,r.rel-1)}}
+   if(kk==='shb'&&AL.shield.item){const it=AL.shield.item;it.cur=Math.max(0,(it.cur??it.sp)-1)}
+   o.roll(c,m[0]+extra,m[1]+am.sum);o.changed(c,true);return true}
+  case'abl':case'fix':{const it=armorLocs(c)[t.dataset.k]?.item;if(!it)return true;it.cur=k==='abl'?Math.max(0,(it.cur??it.sp)-1):it.sp;armorSync(c);o.changed(c,true);return true}
+  case'cws':{const w=c.cw?.[+t.dataset.i];if(w){w.s=+t.dataset.v;o.changed(c,true)}return true}
+  case'cwdel':c.cw.splice(+t.dataset.i,1);o.changed(c,true);return true;
+  case'cwstab':{const w=c.cw?.[+t.dataset.i];if(!w)return true;const dc=W.CRITSTAB[w.l];o.roll(c,`İlk yardım (${W.CRITX[w.l][w.i][1]})`,effStat(c,'INT')+skVal(c,'fir'),v=>v>=dc?`Stabilize edildi (DC ${dc})`:`Başarısız (DC ${dc})`);return true}
+  case'effroll':{const e=W.EFFX[t.dataset.k]?.[2];if(!e||e==='stun')return true;o.roll(c,`${e[0]} (${t.dataset.k})`,effStat(c,e[1])+skVal(c,e[2]),v=>v>=e[3]?`${t.dataset.k} sona erdi (DC ${e[3]})`:`Başarısız (DC ${e[3]})`);return true}
+  case'effend':c.cond=(c.cond||[]).filter(x=>x!==t.dataset.k);o.changed(c,true);return true;
+  case'man':{const m=W.MANV[+t.dataset.i];const ws=(c.wp||[]).filter(w=>!RANGED.has(w.k)),sk=m[2]||(ws[0]?.k||'bra');o.roll(c,m[0],effStat(c,m[1])+skVal(c,sk)+m[3]+am.sum);return true}
+ }return false}
+
 /* tek bir olay bağlayıcı: oyuncu ve DM kâğıdı aynı kodu kullanır */
 function csBind(root,getC,o){
  root.addEventListener('click',e=>{const tb=e.target.closest('[data-cstab]');if(tb){o.tab(tb.dataset.cstab);return}
   const t=e.target.closest('[data-cs]');const c=getC();if(!t||!c)return;const k=t.dataset.cs,v=+t.dataset.v||0,i=+t.dataset.i,amt=()=>+(root.querySelector('[data-cs-in=amt]')?.value)||0;const D=derived(c)||{sta:0,rec:0};let re=true;
+  if(cbtAct(k,t,c,o,root))return;
+  if(k==='lookedit'){openBuilder({look:c,title:'Görünüşü düzenle',done:x=>{Object.assign(c,x);o.changed(c,true)}});return}
   const A=attacks(c);
   switch(k){
    case'hp':c.hp=Math.min(c.max,c.hp+v);if(c.hp>0)c.ds=0;break;
@@ -2067,19 +2348,21 @@ function csBind(root,getC,o){
   o.changed(c,re)});
  root.addEventListener('change',e=>{const t=e.target,c=getC();if(!c||!t.dataset.csIn)return;const k=t.dataset.csIn;
   if(k==='skall'){o.all(t.checked);return}
-  if(k==='wpadd'&&t.value!==''){const w=W.WEAPONS[+t.value];(c.wp=c.wp||[]).push({n:w[0],d:w[1],k:w[2]});o.changed(c,true)}
-  if(k==='aradd'&&t.value!==''){const a=W.ARMOR[+t.value];(c.inv=c.inv||[]).push({n:a[0],q:1,t:'a',loc:a[1],sp:a[2],x:''});armorSync(c);o.changed(c,true)}});
+  if(k==='cmodn'){cbtSt(c).mod=+t.value||0;o.rer?o.rer():o.tab('act');return}
+  if(k==='cwadd'&&t.value){const [l,i]=t.value.split('.').map(Number);(c.cw=c.cw||[]).push({l,i,s:0});o.changed(c,true);return}
+  if(k==='wpadd'&&t.value!==''){const w=W.WEAPONS[+t.value];(c.wp=c.wp||[]).push({n:w[0],d:w[1],k:w[2],rel:+(W.WSTAT[w[0]]?.[2])||0});o.changed(c,true)}
+  if(k==='aradd'&&t.value!==''){const a=W.ARMOR[+t.value];(c.inv=c.inv||[]).push({n:a[0],q:1,t:'a',loc:a[1],sp:a[2],cur:a[2],x:''});armorSync(c);o.changed(c,true)}});
  root.addEventListener('input',e=>{const t=e.target,c=getC();if(!c)return;if(t.dataset.csIn==='story'){c.story=t.value.slice(0,3000);o.changed(c,false)}if(t.dataset.csIn==='note'){c.note=t.value.slice(0,2000);o.changed(c,false)}});
  root.addEventListener('focusout',()=>setTimeout(()=>{if(!root.contains(document.activeElement))o.blur?.()},0));
 }
-function armorSync(c){const t=(c.inv||[]).filter(i=>i.t==='a'&&i.loc==='torso');const nsp=raceKey(c)==='cuce'?2:0;c.sp=(t.length?Math.max(...t.map(i=>i.sp)):0)+nsp}
+function armorSync(c){c.sp=armorLocs(c).torso.cur}
 
 /*BLD-END*/
 boot();
 if(isPV()){try{bc?.postMessage('hi')}catch(e){}}
 
 /* ================= MASA: ÇOK OYUNCULU ================= */
-const SYNCF=['name','race','prof','col','st','sk','wp','sp','vig','note','hp','max','stun','ref','cond','ds','img','pt','bio','inv','coin','mag','story','home','age','sex','pk','dsk','luk','stam','enc'];
+const SYNCF=['name','race','prof','col','st','sk','wp','sp','vig','note','hp','max','stun','ref','cond','ds','img','pt','bio','inv','coin','mag','story','home','age','sex','pk','dsk','luk','stam','enc','cw','look'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const pickF=c=>{const o={};SYNCF.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});return clone(o)};
 const lastSync={},seenRoll={},charDocs={};
@@ -2088,17 +2371,17 @@ function cleanChar(d){const o={},num=(v,a=0,b=999)=>Math.max(a,Math.min(b,Math.r
  o.col=/^#[0-9a-f]{6}$/i.test(d.col||'')?d.col:'#c9ccd4';
  o.st={};STATS.forEach(k=>o.st[k]=num(d.st?.[k]??5,0,20));
  o.sk=(Array.isArray(d.sk)?d.sk:[]).slice(0,40).map(r=>({k:SKM[r?.k]?r.k:'awa',v:num(r?.v,0,20)}));
- o.wp=(Array.isArray(d.wp)?d.wp:[]).slice(0,10).map(w=>({n:str(w?.n,30),d:str(w?.d,12),k:SKM[w?.k]?w.k:'swo'}));
+ o.wp=(Array.isArray(d.wp)?d.wp:[]).slice(0,10).map(w=>{const x={n:str(w?.n,30),d:str(w?.d,12),k:SKM[w?.k]?w.k:'swo'};if(w?.rel!=null)x.rel=num(w.rel,0,50);if(w?.fx)x.fx=str(w.fx,80);return x});
  o.sp=num(d.sp,0,50);o.vig=num(d.vig,0,30);o.max=num(d.max,1,300);o.hp=num(d.hp,-300,300);o.stun=num(d.stun,1,10);o.ref=num(d.ref,0,20);o.ds=num(d.ds,0,20);
  o.cond=(Array.isArray(d.cond)?d.cond:[]).filter(k=>CONDS.includes(k));
  o.img=typeof d.img==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.img)&&d.img.length<60000?d.img:'';
- o.pt=d.pt&&typeof d.pt==='object'?Object.fromEntries(['sk','hc','hs','bd','ey','cl','bg'].map(k=>[k,num(d.pt[k],0,12)]).concat([['sc',!!d.pt.sc],['hd',!!d.pt.hd]])):null;
+ o.pt=d.pt&&typeof d.pt==='object'?Object.fromEntries(['sk','hc','hs','bd','ey','cl','bg','sc','hd','fs','br','es','ns','mo','ag','mk','ac','ou','c2','bu','md','fr'].map(k=>[k,num(d.pt[k],0,20)])):null;
  o.bio=(Array.isArray(d.bio)?d.bio:[]).slice(0,40).map(b=>[str(b?.[0],80),str(b?.[1],700)]);
- o.inv=(Array.isArray(d.inv)?d.inv:[]).slice(0,80).map(i=>({n:str(i?.n,40),q:num(i?.q??1,0,999),t:i?.t==='a'?'a':'i',loc:['head','torso','legs','shield'].includes(i?.loc)?i.loc:'',sp:num(i?.sp,0,50),x:str(i?.x,60)}));
+ o.inv=(Array.isArray(d.inv)?d.inv:[]).slice(0,80).map(i=>{const x={n:str(i?.n,40),q:num(i?.q??1,0,999),t:i?.t==='a'?'a':'i',loc:['head','torso','legs','shield'].includes(i?.loc)?i.loc:'',sp:num(i?.sp,0,50),x:str(i?.x,60)};if(x.t==='a'&&i?.cur!=null)x.cur=num(i.cur,0,x.sp);return x});
  o.coin=num(d.coin,0,1e6);o.story=str(d.story,3000);o.home=str(d.home,40);o.age=num(d.age,0,999);o.sex=['e','k','d'].includes(d.sex)?d.sex:'';
  o.mag=(Array.isArray(d.mag)?d.mag:[]).slice(0,30).map(m=>({n:str(m?.n,40),el:str(m?.el,20),c:str(m?.c,12),e:str(m?.e,320)}));
  o.pk=(Array.isArray(d.pk)?d.pk:[]).filter(k=>SKM[k]).slice(0,20);o.dsk=SKM[d.dsk]?d.dsk:'';
- o.luk=d.luk==null?null:num(d.luk,0,30);o.stam=d.stam==null?null:num(d.stam,-50,300);o.enc=num(d.enc,0,100);
+ o.cw=(Array.isArray(d.cw)?d.cw:[]).slice(0,20).map(w=>({l:num(w?.l,0,3),i:num(w?.i,0,5),s:num(w?.s,0,2)}));o.look=Object.fromEntries(['boy','yapi','isaret','tarz','tavir','koku'].filter(k=>d.look?.[k]).map(k=>[k,str(d.look[k],60)]));o.luk=d.luk==null?null:num(d.luk,0,30);o.stam=d.stam==null?null:num(d.stam,-50,300);o.enc=num(d.enc,0,100);
  return o}
 /* yazma kuyruğu: belge başına tek yazma */
 const wq={};
@@ -2183,12 +2466,12 @@ function sendRoll(r){const o={l:r.l,v:r.v,r:r.r||0,k:r.k||'',s:r.s||'',n:Date.no
  if(me){const base=pvData||BLANK;pvData=Object.assign({},base,{last:{l:`${me.name}: ${o.l}`,v:o.v,k:o.k,s:o.s,r:o.r,n:o.n}});renderPV(pvData)}}
 function pRoll(lbl,base,judge){const a=d10x(),tot=a.kind==='fum'?Math.max(0,base+a.v):base+a.v,dice=a.kind==='crit'?a.r.join('+'):a.kind==='fum'?'1, −'+a.r.slice(1).join('−'):String(a.r[0]);
  const r={l:lbl,v:tot,r:a.r[0],k:a.kind,s:judge?judge(tot):'',dice};showMyRoll(r,base);sendRoll(r)}
-function pDmg(lbl,expr){const p=parseDice(expr);if(!p){$('#myRoll').innerHTML='<span class="hl">Zarı "2d6+2" biçiminde yaz.</span>';return}
+function pDmg(lbl,expr,pre){if(pre){const r={l:lbl,v:pre.v,r:0,k:'',s:pre.s||'',dice:pre.dice};showMyRoll(r);sendRoll(r);return}const p=parseDice(expr);if(!p){$('#myRoll').innerHTML='<span class="hl">Zarı "2d6+2" biçiminde yaz.</span>';return}
  const r={l:lbl,v:p.t,r:0,k:'',s:'',dice:`${expr}: ${p.rs.join('+')}${p.b?(p.b>0?'+':'')+p.b:''}`};showMyRoll(r);sendRoll(r)}
 function saveRoll(kind){const r1=d(10);let need=me.stun,s;
  if(kind==='death'){need=me.stun-(me.ds||0);me.ds=(me.ds||0)+1;s=r1<need?'Bu tur hayatta':'Öldü'}else{s=r1<need?'Başarılı':'Başarısız: sersemledin';if(r1>=need&&!me.cond.includes('Sersem'))me.cond=[...me.cond,'Sersem'];if(r1<need)me.cond=me.cond.filter(k=>k!=='Sersem')}
  const r={l:kind==='death'?'Death save':'Stun save',v:r1,r:r1,k:'',s:`${s} (gereken < ${need})`,dice:String(r1)};showMyRoll(r);sendRoll(r);writeMe();renderMeStat()}
-csBind($('#meStat'),()=>me,{roll:(c,l,b)=>pRoll(l,b),dmg:(c,l,x)=>pDmg(l,x),save:(c,k)=>saveRoll(k),
+csBind($('#meStat'),()=>me,{roll:(c,l,b,j)=>pRoll(l,b,j),dmg:(c,l,x,pre)=>pDmg(l,x,pre),save:(c,k)=>saveRoll(k),rer:()=>renderMeStat(true),log:(c,m)=>{},
  changed:(c,re)=>{writeMe();if(re)renderMeStat(true)},tab:t=>{meTab=t;renderMeStat(true)},all:v=>{meAll=v;renderMeStat(true)},blur:()=>{if(mePend)renderMeStat()}});
 $('#meWide').onclick=()=>{const on=!document.body.classList.contains('sheetwide');document.body.classList.toggle('sheetwide',on);$('#meWide').setAttribute('aria-pressed',on)};
 $('#frGo').onclick=()=>pRoll($('#frL').value.trim()||'Atış',+$('#frB').value||0);
