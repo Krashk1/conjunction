@@ -171,7 +171,7 @@ body.gate-wait #splash{display:grid!important}
 .peer img{width:22px;height:22px;border-radius:50%}
 .peer.dmp{border-color:var(--red)}
 #me{display:none}
-body.player #pvWrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);min-height:100%}
+body.player #pvWrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);min-height:100%}
 body.player #me{display:block;border-left:1px solid var(--line);background:#141417;padding:14px;max-height:100vh;overflow:auto;position:sticky;top:0}
 @media(max-width:900px){body.player #pvWrap{grid-template-columns:minmax(0,1fr)}body.player #me{max-height:none;position:static;border-left:0;border-top:1px solid var(--line)}}
 body.player #pv .hero{height:clamp(200px,36vh,420px)}
@@ -220,6 +220,163 @@ body.player #pv .hero{height:clamp(200px,36vh,420px)}
 @keyframes snow{to{background-position:30px 280px,-20px 175px}}
 @keyframes fog{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 @keyframes flash{0%,91%,95%,100%{opacity:0}92%{opacity:.55}94%{opacity:.15}}
+/*BCSS-START*/
+/* ---- karakter yaratıcı ---- */
+#bld{display:none}
+body.building #bld{display:grid;grid-template-rows:auto 1fr auto;position:fixed;inset:0;z-index:60;background:radial-gradient(1100px 500px at 50% -15%,#3a1715 0,transparent 60%),var(--bg)}
+body.building{overflow:hidden}
+.bldh{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d0d0fcc;flex-wrap:wrap}
+.bldh h1{font-size:20px;margin:0}
+.bldh .med{width:34px;height:34px}
+#bldSteps{display:flex;gap:4px;flex:1;flex-wrap:wrap;justify-content:center}
+#bldSteps button{min-height:34px;padding:4px 10px;border-radius:999px;font-size:13px;display:flex;align-items:center;gap:6px;background:transparent}
+#bldSteps button span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);font-size:11px;font-weight:700}
+#bldSteps button[aria-current=step]{border-color:var(--red);background:#3a1715;color:#fff}
+#bldSteps button[aria-current=step] span{background:var(--red)}
+#bldSteps button.done span{background:#2f4a27;color:#cfe8c4}
+#bldSteps button.err span{background:#5a1f1b;color:#ffb4ad}
+.bldm{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0}
+#bldBody{overflow:auto;padding:18px clamp(14px,3vw,36px) 40px;outline:none}
+#bldBody>*{max-width:980px;margin-left:auto;margin-right:auto}
+#bldSide{border-left:1px solid var(--line);padding:16px;overflow:auto;background:#141417;text-align:center}
+.bldf{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);background:#0d0d0fcc}
+.bldf #bMsg{flex:1;text-align:center;font-size:14px}
+.bldf button{min-width:120px}
+.bh{font-size:26px;margin:0 auto 8px}
+.lead{color:var(--mut);font-size:15px;margin:0 auto 14px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.bcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 10px;min-height:150px;border-radius:14px;background:linear-gradient(180deg,#232328,#18181c);border:1px solid var(--line);color:var(--ink);position:relative;transition:transform .12s,border-color .12s}
+.bcard:hover{transform:translateY(-2px);border-color:var(--sil)}
+.bcard.on{border-color:var(--ac,var(--red));box-shadow:0 0 0 2px var(--ac,var(--red)) inset,0 8px 24px #0006;background:linear-gradient(180deg,#2e1b1a,#18181c)}
+.bcard b{font-family:Cinzel,Georgia,serif;font-size:17px}
+.bcard .mut{font-size:12.5px}
+.bcard.lock{opacity:.4}
+.bcard .lockm{font-size:11px;color:var(--red2)}
+.bico{width:52px;height:52px;color:var(--ac,var(--sil))}
+.bcard.on .bico{color:var(--ac,var(--red2))}
+.bdet{margin-top:14px;border-color:#5a2a27}
+.perks{display:grid;gap:8px;margin-top:8px}
+.perk{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:#0f0f12;border-left:3px solid var(--gold)}
+.perk.def{border-left-color:var(--red)}
+.perk span{color:var(--mut);font-size:14px}
+.quote{font-style:italic;color:var(--gold);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip.hl2{border-color:var(--red);color:#ffd2ce}
+.btbl{border-collapse:collapse;width:100%;font-size:14px}
+.btbl th,.btbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sd-ok{color:#9fd18a}.sd-mid{color:var(--gold)}.sd-bad{color:#ff8a80}
+.tblw{overflow:auto}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:36px;background:transparent}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:#3a1715;color:#fff}
+.lprow{padding:10px 0;border-bottom:1px dashed var(--line)}
+.lprow:last-child{border-bottom:0}
+.lph{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lpi select{flex:1 1 220px;min-width:0}
+.lpt{margin:6px 0 0;color:#d8d4cc;font-size:14.5px}
+.dieb{min-width:40px;font-size:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.evs{display:grid;gap:8px;margin:8px 0}
+.ev{padding:10px 12px;border-radius:10px;background:#0f0f12;border-left:3px solid var(--sil)}
+.ev p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.evh{display:flex;align-items:center;gap:8px}
+.ev-f{border-left-color:var(--ok)}.ev-m{border-left-color:var(--red2)}.ev-a{border-left-color:var(--blue)}.ev-e{border-left-color:#d6b4ff}.ev-r{border-left-color:#f08bb0}
+.pickrow{margin-top:10px;padding:10px;border-radius:10px;background:#0f0f12}
+.pts{font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pan2);font-variant-numeric:tabular-nums}
+.pts.ok{background:#2f4a27;color:#cfe8c4}.pts.bad{background:#5a1f1b;color:#ffb4ad}
+.pool{display:flex;gap:6px}.pv{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#0f0f12;border:1px solid var(--line);font-weight:700}.pv.used{opacity:.35}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stc{background:linear-gradient(180deg,#232328,#18181c);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;display:grid;gap:4px}
+.stt{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}.stt b{color:var(--gold);letter-spacing:.06em}
+.stv{font-family:Cinzel,Georgia,serif;font-size:40px;line-height:1}
+.stm{font-size:11.5px;font-weight:700}.stm.up{color:#9fd18a}.stm.dn{color:#ff8a80}
+.stc .note{font-size:11.5px;margin:0}
+.pm{display:flex;align-items:center;justify-content:center;gap:8px}.pm span{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.pm button{min-width:34px;min-height:32px;padding:0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.dgrid div,.ministats div{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:10px;background:#0f0f12}
+.dgrid span,.ministats span{font-size:11.5px;color:var(--mut)}.dgrid b{font-size:18px}
+.sklist{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.skb{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;align-items:center;gap:10px;padding:4px 8px;border-radius:10px;background:#0f0f12}
+.skb.def{border:1px solid #5a2a27;background:#1c1212}
+.skb.ph{grid-template-columns:1fr auto;opacity:.6}
+.skn{display:grid}.skn b{font-weight:600}.skn .mut{font-size:12px}
+.skt{text-align:right;display:flex;gap:6px;justify-content:flex-end;align-items:center}.skt b{font-size:16px;color:var(--gold)}
+#bldBody h4{margin:14px 0 6px;color:var(--sil);font-family:Cinzel,Georgia,serif}
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.gi{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;min-height:56px}
+.gi.on{border-color:var(--red);background:#3a1715;color:#fff}
+.gi:disabled{opacity:.45}
+.coin{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.dice2{display:flex;gap:4px}.dice2 span{width:30px;height:30px;border-radius:7px;background:#ebe8e2;color:#111;display:grid;place-items:center;font-weight:800}
+.big2{font-family:Cinzel,Georgia,serif;font-size:24px;color:var(--gold)}
+.look{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.lookp{display:grid;gap:10px;align-content:start}
+.bigp svg,.bigp img{width:100%;aspect-ratio:1;border-radius:50%;display:block;filter:drop-shadow(0 8px 24px #000a)}
+.swr{display:flex;flex-wrap:wrap;gap:8px}.swr button{flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:0;padding:0;border-radius:50%;border:2px solid #0008}
+.swr button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.btnl{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-height:34px;cursor:pointer;background:var(--pan2);font-size:14px;color:var(--ink);margin:0}
+.ck{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer}.ck input{width:18px;height:18px;min-height:0;flex:0 0 18px;padding:0;accent-color:#c23b2e}
+textarea{width:100%;background:#0f0f12;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+.sidep svg,.sidep img{width:150px;height:150px;border-radius:50%;margin:0 auto 8px;display:block}
+.sidenm{font-family:Cinzel,Georgia,serif;font-size:18px;display:block}
+.ministats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.ministats b{font-size:17px}
+.sidechk{text-align:left;display:grid;gap:6px;margin-top:12px;font-size:13.5px}
+.sidechk div{display:grid}.sidechk span{font-size:12px;color:var(--mut);padding-left:16px}
+.sidechk .ok{color:#9fd18a}.sidechk .bad{color:#ff8a80}.sidechk .warn{color:var(--gold)}
+.sumc .sumav{width:96px;height:96px;border-radius:50%;flex:none}
+.sumc .ministats{grid-template-columns:repeat(9,1fr)}
+.biol{display:grid;gap:8px}.biol div{display:grid;gap:2px}.biol span{color:var(--mut);font-size:14px}
+.bigbtn{width:100%;min-height:56px;font-size:18px;margin-top:14px}
+@media(max-width:900px){.bldm{grid-template-columns:1fr}#bldSide{display:none}.look{grid-template-columns:1fr}.lookp{max-width:260px;margin:0 auto}.sumc .ministats{grid-template-columns:repeat(3,1fr)}#bldSteps button{font-size:0;padding:4px 6px}#bldSteps button span{font-size:11px}#bldSteps button[aria-current=step]{font-size:13px}.bldf button{min-width:0}.g2{grid-template-columns:1fr}}
+/* ---- karakter kâğıdı ---- */
+.csh{display:flex;gap:14px;align-items:center}
+.csav{width:84px;height:84px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 6px 18px #000a}
+.csid h2{font-size:24px;margin:0}.csid h2::before{display:none}
+.csbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:12px 0}
+.bx{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;background:linear-gradient(180deg,#232328,#18181c);border:1px solid var(--line);text-align:center}
+.bx>span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.bx>b{font-family:Cinzel,Georgia,serif;font-size:28px;line-height:1}.bx>b small{font-size:13px;color:var(--mut);font-family:inherit;margin-left:3px}
+.bx button{min-height:28px;padding:2px 8px;font-size:12.5px}
+.hpbx{grid-column:span 2;border-color:#5a2a27}
+.hpbx .bar{width:100%;margin:2px 0}
+.hpbx.wt>b{color:var(--gold)}.hpbx.dead>b{color:var(--red2)}
+.hpc{gap:4px;justify-content:center;flex-wrap:nowrap}.hpc input{width:60px;min-height:28px;padding:2px 6px}
+.cstats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.cst{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;background:#0f0f12;min-height:0;gap:0}
+.cst span{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cst b{font-family:Cinzel,Georgia,serif;font-size:22px;line-height:1.1}.cst small{font-size:10px;color:var(--gold);letter-spacing:.06em}
+.cst:hover{border-color:var(--red)}
+.cstabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow:auto}
+.cstabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;min-height:40px;padding:6px 12px;white-space:nowrap}
+.cstabs button[aria-selected=true]{border-bottom-color:var(--red);color:#fff;background:transparent}
+.cscard{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.cscard h3{margin:0 0 8px}
+.ctbl{width:100%;border-collapse:collapse;font-size:14px}.ctbl th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:4px}.ctbl td{padding:5px 4px;border-top:1px solid var(--line)}
+.ctbl button{min-height:30px;padding:2px 10px;min-width:56px}
+.skcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.skg h4{margin:0 0 4px;font-family:Cinzel,Georgia,serif;font-size:14px;color:var(--sil)}
+.skrow{display:grid;grid-template-columns:minmax(0,1fr) 22px 40px;align-items:center;width:100%;text-align:left;min-height:32px;padding:3px 8px;border-radius:8px;background:#0f0f12;border:1px solid transparent;margin-bottom:3px;gap:6px}
+.skrow:hover{border-color:var(--red)}.skrow b{text-align:right;color:var(--gold)}.skrow i{color:var(--gold);font-style:normal;margin-right:4px}
+.skrow.def{background:#1c1212;border-color:#5a2a27}
+.invr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.invr:first-of-type{border-top:0}
+.spell{padding:10px;border-radius:10px;background:#0f0f12;margin-bottom:8px}.spell p{margin:4px 0 6px;color:var(--mut);font-size:14px}
+img.sig.av,svg.sig.av{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.createcta{text-align:center;display:grid;gap:8px;justify-items:center}
+.createcta .med{width:72px;height:72px}
+.rolltoast{position:sticky;bottom:0;z-index:3;margin-top:10px;box-shadow:0 -8px 24px #000a}
+#csModal{display:none}
+body.csopen #csModal{display:grid;position:fixed;inset:0;z-index:55;background:#000b;place-items:center;padding:16px}
+.csm{width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+body.sheetwide.player #pvWrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+@media(max-width:700px){.cstats{grid-template-columns:repeat(5,minmax(0,1fr))}.hidem{display:none}.csav{width:64px;height:64px}}
+
+/*BCSS-END*/
 </style>
 <script src="mqtt.min.js"></script>
 <script src="net.js"></script>
@@ -273,6 +430,12 @@ body.player #pv .hero{height:clamp(200px,36vh,420px)}
   </div>
  </div>
 </section>
+<section id="bld" role="dialog" aria-modal="true" aria-labelledby="bldTitle">
+ <header class="bldh"><svg class="med" style="width:34px;height:34px" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#232328" stroke="#c9ccd4" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c9ccd455" stroke-width="1"/><path d="M14 22l10 6 8-12 8 12 10-6-6 22-12 8-12-8z" fill="#c9ccd4"/><path d="M26 44l6 4 6-4-2 4h-8z" fill="#8a8d96"/><circle cx="25" cy="33" r="2.6" fill="#e5534b"/><circle cx="39" cy="33" r="2.6" fill="#e5534b"/></svg><h1 id="bldTitle">Karakter yaratıcı</h1><nav id="bldSteps" aria-label="Adımlar"></nav><button class="s" id="bClose" aria-label="Karakter yaratıcıyı kapat">✕</button></header>
+ <div class="bldm"><main id="bldBody" tabindex="-1"></main><aside id="bldSide" aria-label="Özet"></aside></div>
+ <footer class="bldf"><button id="bPrev">← Geri</button><span id="bMsg" role="status"></span><button class="p" id="bNext">İleri →</button></footer>
+</section>
+<section id="csModal" role="dialog" aria-modal="true" aria-label="Karakter kâğıdı"><div class="csm"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><span class="mut">Karakter kâğıdı</span><button class="s" id="csClose">Kapat ✕</button></div><div id="csmBody"></div><div id="csRoll" class="res rolltoast hide"></div></div></section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15z"/><path d="M5 13l6 6M3 21l3-3"/></symbol>
  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
@@ -368,7 +531,7 @@ body.player #pv .hero{height:clamp(200px,36vh,420px)}
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <h2 style="margin:0">Karakter kâğıtları</h2>
-        <button class="p" id="newPc">Yeni oyuncu karakteri</button>
+        <button class="p" id="newWiz">Karakter yaratıcı</button><button id="newPc">Boş karakter kâğıdı</button>
       </div>
       <p class="note">Statları ve yetenekleri gir: HP, Stamina, Stun ve Resolve kendiliğinden hesaplanır ve savaş listesine yansır. Yeteneğin yanındaki "At" düğmesi 1d10 + stat + yetenek atar. Silahlar savaş listesinde saldırı düğmesi olarak çıkar.</p>
       <div id="sheets"></div>
@@ -655,25 +818,27 @@ body.player #pv .hero{height:clamp(200px,36vh,420px)}
   <div class="ord" id="pOrd"></div>
 </div>
 <aside id="me" aria-label="Karakterim">
-  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Karakterim</h2><span class="row" style="align-items:center"><span class="mut" id="meConn"></span><button class="s" id="toLobby2">Lobi</button></span></div>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Karakterim</h2><span class="row" style="align-items:center"><span class="mut" id="meConn"></span><button class="s" id="meWide" aria-pressed="false" title="Karakter kâğıdını genişlet">⤢ Geniş</button><button class="s" id="toLobby2">Lobi</button></span></div>
   <div class="peers" id="plPeers" style="margin-bottom:10px"></div>
   <div id="meNote"></div>
   <div id="meCreate" class="hide">
-    <div class="card">
+    <div class="card createcta"><svg class="med" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#232328" stroke="#c9ccd4" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c9ccd455" stroke-width="1"/><path d="M14 22l10 6 8-12 8 12 10-6-6 22-12 8-12-8z" fill="#c9ccd4"/><path d="M26 44l6 4 6-4-2 4h-8z" fill="#8a8d96"/><circle cx="25" cy="33" r="2.6" fill="#e5534b"/><circle cx="39" cy="33" r="2.6" fill="#e5534b"/></svg>
       <h3>Karakterini oluştur</h3>
-      <p class="note">Önce temel bilgileri gir. Statları, yetenekleri ve silahları sonra kâğıttan doldurursun.</p>
-      <div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <p class="mut" style="margin:0">Kitaptaki yedi adım sırayla: ırk, memleket ve yaşam yolu, meslek, statlar, beceriler, ekipman ve portre. Zar atarak ya da seçerek ilerlersin.</p>
+      <button class="p bigbtn" id="ncWiz">Karakter yaratıcıyı aç</button>
+      <details style="width:100%;text-align:left"><summary>Hızlı oluştur (statları sonra kâğıttan gir)</summary>
+      <div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px">
         <div style="grid-column:1/-1"><label for="ncName">Ad</label><input id="ncName" placeholder="ör. Vesemir'in öğrencisi"></div>
         <div><label for="ncRace">Irk</label><select id="ncRace"><option>İnsan</option><option>Elf</option><option>Cüce</option><option>Witcher</option></select></div>
         <div><label for="ncProf">Meslek</label><select id="ncProf"><option>Witcher</option><option>Ozan</option><option>Zanaatkâr</option><option>Suçlu</option><option>Doktor</option><option>Büyücü</option><option>Asker</option><option>Rahip</option><option>Tüccar</option></select></div>
         <div><label for="ncCol">Jeton rengi</label><input id="ncCol" type="color" value="#7fb0a0" style="padding:2px;height:40px"></div>
       </div>
-      <div class="row" style="margin-top:10px"><button class="p" id="ncGo" style="flex:1">Masaya otur</button></div>
+      <div class="row" style="margin-top:10px"><button id="ncGo" style="flex:1">Hızlı oluştur ve masaya otur</button></div></details>
     </div>
   </div>
   <div id="meMain" class="hide">
     <div id="meStat"></div>
-    <div class="card" style="margin-top:10px">
+    <div class="card" id="meFree" style="margin-top:10px">
       <h3>Serbest zar</h3>
       <div class="g" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
         <div><label for="frL">Ne atıyorsun?</label><input id="frL" placeholder="Farkındalık"></div>
@@ -681,13 +846,151 @@ body.player #pv .hero{height:clamp(200px,36vh,420px)}
       </div>
       <div class="row" style="margin-top:6px"><button class="p" id="frGo" style="flex:1">1d10 + taban</button></div>
       <div class="row" style="margin-top:6px"><div style="flex:1"><label for="frD">Zar ifadesi</label><input id="frD" value="2d6+2"></div><button id="frDGo">At</button></div>
-      <div class="res" id="myRoll"><span class="mut">Attığın zarlar DM'e ve herkesin ekranına gider.</span></div>
     </div>
     <div id="mySheet" style="margin-top:10px"></div>
+    <div class="res rolltoast" id="myRoll"><span class="mut">Attığın zarlar DM'e ve herkesin ekranına gider.</span></div>
   </div>
 </aside>
 </div>
 
+<!--WD-START-->
+<script>
+/* Witcher TRPG karakter yaratma verisi (Türkçe özet). Kaynak: The Witcher TRPG temel kitap, s.20-50, 71-80, 114, 237-239. */
+window.WD=(()=>{
+const R=(t,o)=>Object.assign({t},o||{});
+const RACES={
+ insan:{n:'İnsan',sub:'Kıtanın hâkim halkı',col:'#c9a36a',
+  perks:[['Güvenilir','İnsanlara karşı Karizma, Baştan çıkarma ve İkna atışlarına +1.'],['Yaratıcılık','Çıkarım (Deduction) becerisine kalıcı +1.'],['Körü körüne inatçı','Oturum başına 3 kez, başarısız Cesaret ya da Baskıya direnç atışını yeniden at; yüksek olanı al.']],
+  sk:{ded:1},st:{},lore:'Çeşitli, dirençli ve korkularına kolay kapılan bir halk. Kuzey\'de eşit sayılırlar; elfler ve cüceler onlara mesafelidir.'},
+ elf:{n:'Elf (Aen Seidhe)',sub:'Kadim ve uzun ömürlü',col:'#7fb0a0',
+  perks:[['Sanatsal','Güzel sanatlar becerisine kalıcı +1.'],['Nişancı','Okçuluğa kalıcı +2. Yay germek ve ok takmak eylem harcamaz.'],['Doğayla uyum','Hayvanlar elfi rahatsız etmez; kışkırtılmadıkça saldırmaz. Arazide doğal olarak bulunan yaygın bitkileri kendiliğinden bulur.']],
+  sk:{art:1,arc:2},st:{},lore:'Beyaz gemilerle gelen, doğayla bağı güçlü halk. Kuzey\'de nefret görürler; Scoia\'tael yüzünden her elfe şüpheyle bakılır.'},
+ cuce:{n:'Cüce',sub:'Dağların sağlam evlatları',col:'#d9b25f',
+  perks:[['Sağlam','Doğal 2 SP deri; silahla ya da aşınmayla düşmez.'],['Güçlü','Fizik becerisine +1, taşıma kapasitesine +25.'],['Zanaatkâr gözü','Ticaret becerisine kalıcı +1; cüceyi kandırmak zordur.']],
+  sk:{phy:1,bus:1},st:{},nsp:2,enc:25,lore:'Mahakam\'ın demircileri, tüccarları ve savaşçıları. Kuzey\'de hoş görülürler ama son zamanlarda onlar da hedef.'},
+ witcher:{n:'Witcher',sub:'Mutasyonla yaratılmış avcı',col:'#e0b84c',
+  perks:[['Keskin duyular','Loş ışıkta ceza yok, Farkındalığa kalıcı +1, koku ile iz sürebilir.'],['Körelmiş duygular','Gözdağına karşı Cesaret atışı yapmaz; EMP -4 (en az 1). EMP 6\'nın üstüne çıkamaz.'],['Dirençli mutasyon','Hastalıklara bağışık; mutajen kullanabilir.'],['Şimşek refleksler','REF ve DEX kalıcı +1; 10\'u geçebilir.']],
+  sk:{awa:1},st:{REF:1,DEX:1,EMP:-4},onlyProf:'witcher',lore:'Çocukken alınıp Otların Sınavı\'ndan geçirilen mutantlar. Kedi gözleri ve soğuk tavırlarıyla her yerde korkulur ve nefret edilir.'}
+};
+const STANDING={cols:['İnsan','Elf','Cüce','Witcher'],rows:[['Kuzey',['Eşit','Nefret','Hoş görülen','Nefret ve korku']],['Nilfgaard',['Eşit','Eşit','Eşit','Nefret ve korku']],['Skellige',['Eşit','Hoş görülen','Hoş görülen','Hoş görülen']],['Dol Blathanna',['Nefret','Eşit','Eşit','Hoş görülen']],['Mahakam',['Hoş görülen','Eşit','Eşit','Hoş görülen']]],
+ note:'Hoş görülen: Baştan çıkarma, Karizma, İkna ve Liderliğe -1. Nefret: aynılarına -2. Korku: Gözdağına +1, Karizmaya -1. Kendi ırkından olanlar seni eşit görür.'};
+const HOMES={
+ kuzey:{n:'Kuzey Krallıkları',lang:'Ortak Dil',list:[['Redania','edu'],['Kaedwen','end'],['Temeria','cha'],['Aedirn','cra'],['Lyria ve Rivia','rco'],['Kovir ve Poviss','bus'],['Skellige','cou'],['Cidaris','sai'],['Verden','wil'],['Cintra','hum']]},
+ nilf:{n:'Nilfgaard',lang:'Kadim Dil',list:[['Nilfgaard\'ın kalbi','dec'],['Vicovaro','edu'],['Angren','wil'],['Nazair','bra'],['Mettina','rid'],['Mag Turga','end'],['Gheso','ste'],['Ebbing','ded'],['Maecht','cha'],['Gemmera','int'],['Etolia','cou']]},
+ yasli:{n:'Yaşlı Topraklar',lang:'',list:[['Dol Blathanna','soc'],['Mahakam','cra']],nonHuman:true}
+};
+const homeLang=(reg,h)=>h==='Mahakam'?'Cüce dili':h==='Skellige'||h==='Dol Blathanna'||reg==='nilf'?'Kadim Dil':'Ortak Dil';
+const FAMFATE={
+ kuzey:['Ailen savaşlar yüzünden dağıldı; çoğunun nerede olduğunu bilmiyorsun.','Ailen bir suçtan ya da uydurma bir suçlamayla hapse atıldı; kaçabilen tek kişi sendin.','Aile evin lanetlendi: ya ekin bitmiyor ya da koridorlarda hayaletler dolaşıyor. Orada kalmak tehlikeli hale geldi.','Savaşlar ailenin geçim kaynağını yok etti; ailen hayatta kalmak için suça döndü.','Ailen kumar ya da iyilikler yüzünden büyük bir borca girdi. Paraya umutsuzca ihtiyacın var.','Ailen başka bir aileyle kan davasına düştü. Neden başladığını belki sen bile hatırlamıyorsun.','Bir şey yapıp ya da yapmadığı için ailen memleketinde nefret edilen biri oldu; kimse onlarla iş görmek istemiyor.','Bir gün her şeyiniz bir haydut çetesi tarafından elinizden alındı. Ailen katledildi; tamamen yalnız kaldın.','Ailenin, açığa çıkarsa hepinizi mahvedecek karanlık bir sırrı var. Sırrı sen ya da DM belirler.','Ailen birbirinden nefret eder hale geldi. Kardeşlerinden ancak kısa bir selam alabiliyorsun.'],
+ nilf:['Ailen İmparatorluğa karşı suçlardan ya da uydurma suçlamalarla zorla çalıştırılmaya mahkûm edildi. Bir tek sen kaçtın.','Ailen Korath Çölü\'ne sürgün edildi; çocukluğunun çoğu o ölümcül çorak arazide hayatta kalmakla geçti.','Ailen ya kan davası güden ya da sadece kan isteyen başıboş bir büyücü tarafından öldürüldü. Yalnızsın.','Ailen bir gün ortadan kayboldu; nereye gittiklerini bilmiyorsun.','Ailen İmparatorluğa ihanetten idam edildi. Bu kaderden kaçabilen tek kişi sendin.','Ailenin unvanı elinden alındı. Evinizden çıkarıldınız ve yoksul halkın arasında hayatta kalmaya çalıştınız.','Büyü yeteneğini bir Kuzeyli büyücü gibi utanmazca sergileyen bir akraban aile adını lekeledi.','İmparatorluğun gözünde aileni rezil ettin. Yaptığın ya da yapmadığın bir şey hem kendi adını hem aileni mahvetti.','Ailenin, açığa çıkarsa adlarını sonsuza dek yok edecek karanlık bir sırrı var. Bu sırrı canın pahasına korumalısın.','Ailen suikaste kurban gitti. Birinin planının önündeydiler ya da daha güçlü birine ulaşmak için kullanıldılar.'],
+ yasli:['Ailen insan yanlısı olarak damgalandı; memleketlerinde pek sevilmiyorlar.','Ailen farklı görüşleri yüzünden dışlandı; kimse seninle ya da ailenle görüşmek istemiyor.','Ailen Kuzey Savaşları\'nda öldü; ya savaştılar ya da yolun ortasında kalan kayıplardı.','Ailen yüzyıllardır süren bir kan davasının içinde. Neden başladığını hatırlamasan da durum vahim.','Ailenin unvanı elinden alındı. Evinizden çıkarıldınız ve hayatta kalmaya çalıştınız.','Ailen sen küçükken yiyecek bulmak ve belki insanlardan intikam almak için insan yerleşimlerine baskın yapmaya başladı.','Aile evin perili. Büyük ihtimalle insanlarla savaşta orada çok sayıda ölüm yaşandığı için.','Bir kardeşin aileye kattığı insan bir gelin ya da damat aileni böldü; kimi onu seviyor, kimi nefret ediyor.','Ailen Scoia\'tael sanılarak insanlar tarafından öldürüldü; yargılanmadan katledildiler ya da asıldılar.','Ailen kötü şöhretli bir hainin soyundan geliyor. Bu leke diğer yaşlı ırklarla ilişkilerini zehirliyor.']
+};
+const PARFATE={
+ kuzey:['Ebeveynlerinden biri ya da ikisi Kuzey Savaşları\'nda öldü.','Ebeveynlerin seni vahşi doğada kendi başının çaresine bakmaya bıraktı. Belki seni besleyemediler.','Bir ebeveynin bir büyücünün ya da birinin yoğun nefretinin laneti yüzünden öldü.','Ebeveynlerin seni para ya da bir mal veya hizmet karşılığında sattı.','Ebeveynlerinden biri bir çeteye katıldı. Çeteyi sık görürdün, bazen onlarla çalışmaya zorlandın.','Ebeveynlerin canavarlar tarafından öldürüldü. Hangi canavar olduğuna sen karar verirsin.','Ebeveynlerin haksız yere idam edildi; ya günah keçisi oldular ya da yanlış yerdeydiler.','Ebeveynlerin bir salgında öldü. Yapılabilecek tek şey gidişlerini kolaylaştırmaktı.','Ebeveynlerin Nilfgaard\'a iltica etti; ya bilgi karşılığı anlaşma yaptılar ya da sınırı geçip kaçtılar.','Ebeveynlerin soylular tarafından kaçırıldı. Muhtemelen annen bir lordun ya da oğlunun dikkatini çekti.'],
+ nilf:['Baban Kuzey Savaşları\'ndan birinde öldü; ya askerdi ya da zorla askere alındı.','Ebeveynlerin zehirlendi; bir rakibin işi ya da onları yoldan çekmek için.','Gizli polis ebeveynlerini "sorgu" için götürdü. Bir hafta sonra cesetleri şehir sokaklarında asılı bulundu.','Ebeveynlerin başıboş bir büyücü tarafından öldürüldü; büyük ihtimalle onu İmparatorluğa ihbar etmeye çalıştılar.','Ebeveynlerin yasadışı büyüden hapse atıldı. Belki gerçekten suçluydular, belki tuzaktı.','Ebeveynlerin Korath Çölü\'ne sürgün edildi. Büyük bir suç işlemiş olabilirler ama onları öldürmek sorun çıkarırdı.','Ebeveynlerin, onlarla kan davası olan bir büyücü tarafından lanetlendi.','Ebeveynlerin bir gün seni bırakıp gitti. Nedenini belki hiç bilmiyorsun.','Ebeveynlerin köleleştirildi; ya İmparatorluğa karşı suç işlediler ya da bir rakip onlara tuzak kurdu.','Ebeveynlerin Kuzey\'e çift taraflı ajan olarak gönderildi. Nerede olduklarını bilmiyorsun; İmparator\'a hizmet ediyorlar.'],
+ yasli:['Ebeveynlerin Scoia\'tael olmakla suçlandı; çevrendekiler onlara yan gözle bakıyor.','Ebeveynlerin kendi halkını insanlara sattı; memleketinde istenmiyorlar.','Ebeveynlerin, geçmişin şanına dönüş umudu kalmayınca çaresizlikten canına kıydı.','Yolculuk sırasında ebeveynlerin insan ırkçılığına kurban gitti; bir pogromda öldüler, cesetleri kazıklarda sergilendi.','Ebeveynlerin ırklarının eski şanını geri kazanma takıntısına kapıldı ve bu dava için her şeyi feda ediyorlar.','Ebeveynlerin memleketinden sürgün edildi; suçtan farklı görüşe kadar pek çok neden olabilir.','Ebeveynlerin lanetlendi. Lanetin ne olduğunu sen ya da DM belirler.','Ebeveynlerin, hayatta kalabilmen için seni başka bir aileye verdi; sana bakamıyorlardı.','Ebeveynlerin, hayatlarını mahveden insanlardan intikam almak için Scoia\'tael\'e katıldı.','Ebeveynlerin bir "kazada" öldü. Büyük ihtimalle güçlü bir düşman sonunda onlardan kurtulmanın yolunu buldu.']
+};
+const WHICHPARENT=r=>r<=4?'Baban':r<=8?'Annen':'İkisi de';
+const FAMSTAT={// [ad, açıklama, eşya]
+ kuzey:[['Aristokrasi','Hizmetkârların arasında, soylu bir malikânede büyüdün; hep görgülü ve etkileyici olman beklendi.','Soyluluk belgesi (+2 itibar)'],['Bir büyücü evlat edindi','Küçük yaşta bir büyücüye verildin. Rahat yaşadın ama hep meşgul olan koruyucunu nadiren gördün.','Bir vakayiname (+1 Eğitim)'],['Şövalyeler','Bir malikânede düzgün bir hanımefendi ya da beyefendi olmayı öğrendin. Kaderin doğduğunda belliydi.','Kişisel arma (+1 itibar)'],['Tüccar ailesi','Bağırış, pazarlık ve paranın arasında büyüdün.','2 tanıdık'],['Zanaatkâr ailesi','Bir zanaat atölyesinde, durmayan üretim sesleri arasında büyüdün.','3 yaygın diyagram/formül'],['Sanatçı ailesi','Bir gösteri topluluğuyla büyüdün; ya gezdiniz ya da bir tiyatroda sahneye çıktınız.','1 enstrüman ve 1 dost'],['Sanatçı ailesi','Bir gösteri topluluğuyla büyüdün; ya gezdiniz ya da bir tiyatroda sahneye çıktınız.','1 enstrüman ve 1 dost'],['Köylü ailesi','Kırsalda bir çiftlikte büyüdün. Pek bir şeyin yoktu; hayat basit ama tehlikeliydi.','Uğurlu bir nesne (+1 Şans)'],['Köylü ailesi','Kırsalda bir çiftlikte büyüdün. Pek bir şeyin yoktu; hayat basit ama tehlikeliydi.','Uğurlu bir nesne (+1 Şans)'],['Köylü ailesi','Kırsalda bir çiftlikte büyüdün. Pek bir şeyin yoktu; hayat basit ama tehlikeliydi.','Uğurlu bir nesne (+1 Şans)']],
+ nilf:[['Aristokrasi','Bir malikânede saray dünyasına hazırlanarak büyüdün. Lüks sadece bir teşvikti.','Soyluluk belgesi (+2 itibar)'],['Yüksek ruhban','Büyük Güneş kilisesinin ruhbanları arasında, dindar büyüdün.','Kutsal sembol (+1 Cesaret)'],['Şövalyeler','Görevinin İmparator\'a olduğunu ve tüm lüksünün gelecekteki hizmetinin ödülü olduğunu bilerek büyüdün.','Kişisel arma (+1 itibar)'],['Zanaatkâr ailesi','Bir zanaatkâr dükkânında dünyaya satılacak ürünler yapmayı öğrendin; kalitenin değerini bilirsin.','3 yaygın diyagram/formül'],['Tüccar ailesi','İmparatorluğun dört bir yanında mal satarak büyüdün; dünyanın egzotik mallarını gördün.','2 tanıdık'],['Hizmetçi doğdun','Zorla çalıştırılan bir ailede, basit odalarda doğdun. Çok az şeyin vardı.','Eğitimli bir kuş ya da yılan'],['Hizmetçi doğdun','Zorla çalıştırılan bir ailede, basit odalarda doğdun. Çok az şeyin vardı.','Eğitimli bir kuş ya da yılan'],['Köylü ailesi','İmparatorluğun binlerce çiftliğinden birinde büyüdün. Az şeyin vardı ama hayat basitti.','Uğurlu bir nesne (+1 Şans)'],['Köylü ailesi','İmparatorluğun binlerce çiftliğinden birinde büyüdün. Az şeyin vardı ama hayat basitti.','Uğurlu bir nesne (+1 Şans)'],['Köylü ailesi','İmparatorluğun binlerce çiftliğinden birinde büyüdün. Az şeyin vardı ama hayat basitti.','Uğurlu bir nesne (+1 Şans)']],
+ yasli:[['Aristokrasi','Bir sarayda büyüdün ve sürekli geçmişin şanı hatırlatıldı. O mirasa layık olman bekleniyordu.','Soyluluk belgesi (+2 itibar)'],['Soylu savaşçı','Soylu bir savaşçının çocuğu olarak ailenin şanına yükselmen ve mirasını lekelememen beklendi.','Kişisel arma (+1 itibar)'],['Tüccarlar','Gezgin tüccarlar arasında büyüdün. Hayat zordu ama yaşlı ırkların el işleri hep değerlidir.','2 tanıdık'],['Yazıcı ailesi','Yazıcıların çocuğu olarak yaşlı halkların tarihini kaydetmeye ve korumaya çalıştın.','Bir vakayiname (+1 Eğitim)'],['Sanatçılar','Şarkılar söyleyip oyunlar sahneleyerek büyüdün; sahne arkasında çalıştın, enstrüman tamir ettin.','1 enstrüman ve 1 dost'],['Zanaatkâr ailesi','İlham için kadim sarayları ziyaret eden, her gün saatlerce projeler üzerinde çalışan bir ailede büyüdün.','3 yaygın diyagram/formül'],['Zanaatkâr ailesi','İlham için kadim sarayları ziyaret eden, her gün saatlerce projeler üzerinde çalışan bir ailede büyüdün.','3 yaygın diyagram/formül'],['Alt tabaka ailesi','Başkalarının malikânelerine bakan ya da şehirde küçük işler yapan bir ailede büyüdün.','Uğurlu bir nesne (+1 Şans)'],['Alt tabaka ailesi','Başkalarının malikânelerine bakan ya da şehirde küçük işler yapan bir ailede büyüdün.','Uğurlu bir nesne (+1 Şans)'],['Alt tabaka ailesi','Başkalarının malikânelerine bakan ya da şehirde küçük işler yapan bir ailede büyüdün.','Uğurlu bir nesne (+1 Şans)']]
+};
+const FRIEND={
+ kuzey:[['Bir kilise','Yerel dinin etkisiyle büyüdün; günde saatlerce kilisedeydin.','Kutsal bir kitap'],['Bir zanaatkâr','Sana sanatı ve ustalığı takdir etmeyi öğretti.','Kendi yaptığın bir nesne'],['Bir kont','Bir kont ya da kontes sana kendine hâkim olmayı öğretti.','Gümüş bir yüzük'],['Bir büyücü','Sana büyüden korkmamayı ve her şeyi sorgulamayı öğretti.','Küçük bir kolye'],['Bir cadı','Bir köy cadısı sana bilginin önemini öğretti.','Kara büyü bebeği'],['Lanetli biri','Lanetli biri sana başkalarını sert yargılamamayı öğretti.','Oyulmuş bir totem'],['Bir sanatçı','Sana gösteriyle ilgili çok şey öğretti.','Bir afiş ya da bilet'],['Bir tüccar','Sana kurnaz ve akıllı olmayı öğretti.','Kazandığın bir sikke'],['Bir suçlu','Sana kendi başının çaresine bakmayı öğretti.','Bir maske'],['Bir asker','Sana kendini savunmayı öğretti.','Bir savaş ganimeti']],
+ nilf:[['Büyük Güneş tarikatı','En büyük etkin kiliseydi; yıllarca ilahiler ve ayinler öğrendin.','Tören maskesi'],['Bir dışlanmış','Toplumun dışladığı biri sana toplumu hep sorgulamayı öğretti.','Parlak renkli bir rozet'],['Bir kont','Bir kont sana liderlik etmeyi ve düzen kurmayı öğretti.','Gümüş bir kolye'],['Bir büyücü','Sana düzenin ve dikkatin önemini öğretti.','Bir amblem'],['Bir müfettiş','İmparatorluk dedektifiyle çok zaman geçirdin; birlikte gizem çözdünüz.','Büyüteç'],['Bir büyücü avcısı','Sana büyüye ve büyücülere karşı temkinli olmayı öğretti.','Dimeritiumlu bir yüzük'],['Bir asker','Bir asker sana tehlike ve heyecan dolu hikâyeler anlattı.','Bir savaş ganimeti'],['Bir zanaatkâr','Sana beceriyi ve kesinliği takdir etmeyi öğretti.','Kendi yaptığın bir süs'],['Düşünen bir canavar','Akıllı bir canavar sana her canavarın kötü olmadığını öğretti.','Tuhaf bir totem'],['Bir sanatçı','Sana kendini ifade etmeyi öğretti.','Bir hayrandan hatıra']],
+ yasli:[['Bir insan','Bir insan sana ırkçılığın bazen yersiz olduğunu öğretti.','Saman bir bebek'],['Bir zanaatkâr','Sana yaşlı halkların büyük sanatını takdir etmeyi öğretti.','Kendi yaptığın küçük bir nesne'],['Soylu bir savaşçı','Bir Savaş Dansçısı ya da Mahakam muhafızı sana onuru öğretti.','Bir savaş hatırası'],['Yüksek doğumlu biri','Sana gururu ve nasıl davranılacağını öğretti.','Mühür yüzüğü'],['Bir sanatçı','Sana mutluluğun ve güzelliğin önemini öğretti.','Bir afiş ya da bilet'],['Bir akıncı','Sana ihtiyacın olanı almaya hakkın olduğunu öğretti.','Bir heybe'],['Bir bilge','Sana yaşlı halkların tarihinin önemini öğretti.','Masal kitabı'],['Bir suçlu','Sana kendi kurallarına uymayı öğretti.','Bir maske'],['Bir avcı','Sana vahşi doğada hayatta kalmayı öğretti.','Bir av ganimeti'],['Ova çiftçisi','Sana mutlu yaşamayı öğretti.','Çiftçi küreği']]
+};
+const SIB={gender:r=>r%2?'Erkek':'Kız',age:r=>r<=5?'Küçük':r<=9?'Büyük':'İkiz',
+ feel:['Ölmeni istiyor','Sana tahammül edemiyor','Seni kıskanıyor','Sana karşı bir şey hissetmiyor','Sana karşı bir şey hissetmiyor','Sana karşı bir şey hissetmiyor','Sana karşı bir şey hissetmiyor','Seni seviyor','Seni örnek alıyor','Sana karşı sahiplenici'],
+ pers:['Utangaç','Saldırgan','Nazik','Tuhaf','Düşünceli','Konuşkan','Romantik','Sert','Karamsar','Olgunlaşmamış'],
+ count:(race,reg,r)=>race==='elf'?(r<=2?1:r>=9?2:0):(race==='cuce'||reg==='nilf')?(r<=5?r:0):(r<=8?r:0)};
+const FORTUNE=[['Büyük ikramiye','Büyük bir şans eseri 1d10×100 kron kazandın.','coin'],['Bir öğretmen buldun','Bir öğretmenle çalıştın: bir INT becerisine +1 ya da yeni bir INT becerisine +2.'],['Bir soylu sana borçlu','Yaptığın bir şey yüzünden bir soylu sana 1 iyilik borçlu.'],['Bir dövüş hocası buldun','Bir askerle çalıştın: bir savaş becerisine +1 ya da yeni bir savaş becerisine +2.'],['Bir witcher sana borçlu','Bir witcherla karşılaştın ve ondan bir iyilik koparmayı başardın.'],['Haydutlarla düştün kalktın','Bir haydut çetesine karıştın. Ayda bir onlardan 1 iyilik isteyebilirsin.'],['Vahşi bir hayvan evcilleştirdin','Vahşi doğada bir hayvanı evcilleştirdin: 1-7 vahşi köpek, 8-10 kurt.','pet'],['Bir büyücü sana borçlu','Yardım ettiğin güçlü bir büyücüden 1 iyilik kazandın.'],['Bir rahip kutsadı','Bir kutsal sembol aldın; o inançtan olanlara gösterince Karizmaya +2.'],['Şövalye ilan edildin','Rastgele bir krallıkta yiğitliğin için şövalye ilan edildin. Orada +2 itibar.']];
+const MISFORTUNE=[['Borç','1d10×100 kron borca battın.','debt'],['Hapis','Yaptığın bir şey (ya da sahte bir suçlama) yüzünden 1d10 ay hapis yattın.','months'],['Bağımlılık','Bir bağımlılık edindin; ne olduğunu sen seçersin.'],['Sevdiğin biri öldü','Bir sevgilin, dostun ya da akraban öldü: 1-5 kaza, 6-8 canavarlar, 9-10 haydutlar.','killed'],['Sahte suçlama','Seni şununla suçladılar: 1-3 hırsızlık, 4-5 korkaklık ya da ihanet, 6-8 cinayet, 9 tecavüz, 10 yasadışı büyücülük.','accuse'],['Kanun peşinde','Seni arayanlar: 1-3 birkaç muhafız, 4-6 bütün bir kasaba, 7-8 büyük bir şehir, 9-10 bütün bir krallık.','hunted'],['İhanet','1-3 şantaja uğruyorsun, 4-7 bir sırrın açığa çıktı, 8-10 çok yakın biri sana ihanet etti.','betray'],['Kaza','1-4 yüzün bozuldu (sosyal durumun "korku" olur), 5-6 1d10 ay iyileştin, 7-8 o yılın 1d10 ayını hatırlamıyorsun, 9-10 kâbuslar görüyorsun.','accident'],['Zihinsel ya da bedensel çöküş','1-3 zehirlendin, kalıcı -5 HP; 4-7 kaygı nöbetleri; 8-10 ciddi bir psikoz.','mind'],['Lanetlendin','Lanetlendin. Ayrıntılar için kitapta s.230.']];
+const SUB={killed:['kazada öldü','kazada öldü','kazada öldü','kazada öldü','kazada öldü','canavarlar öldürdü','canavarlar öldürdü','canavarlar öldürdü','haydutlar öldürdü','haydutlar öldürdü'],
+ accuse:['hırsızlık','hırsızlık','hırsızlık','korkaklık ya da ihanet','korkaklık ya da ihanet','cinayet','cinayet','cinayet','tecavüz','yasadışı büyücülük'],
+ hunted:['birkaç muhafız','birkaç muhafız','birkaç muhafız','bütün bir kasaba','bütün bir kasaba','bütün bir kasaba','büyük bir şehir','büyük bir şehir','bütün bir krallık','bütün bir krallık'],
+ betray:['şantaja uğruyorsun','şantaja uğruyorsun','şantaja uğruyorsun','bir sırrın açığa çıktı','bir sırrın açığa çıktı','bir sırrın açığa çıktı','bir sırrın açığa çıktı','çok yakın biri sana ihanet etti','çok yakın biri sana ihanet etti','çok yakın biri sana ihanet etti'],
+ accident:['yüzün bozuldu (sosyal durum: korku)','yüzün bozuldu (sosyal durum: korku)','yüzün bozuldu (sosyal durum: korku)','yüzün bozuldu (sosyal durum: korku)','aylarca iyileştin','aylarca iyileştin','birkaç ayın hafızandan silindi','birkaç ayın hafızandan silindi','korkunç kâbuslar görüyorsun','korkunç kâbuslar görüyorsun'],
+ mind:['zehirlendin: kalıcı -5 HP','zehirlendin: kalıcı -5 HP','zehirlendin: kalıcı -5 HP','kaygı nöbetleri (stresli anlarda 5 turda bir Stun save)','kaygı nöbetleri (stresli anlarda 5 turda bir Stun save)','kaygı nöbetleri (stresli anlarda 5 turda bir Stun save)','kaygı nöbetleri (stresli anlarda 5 turda bir Stun save)','ciddi bir psikoz: sesler duyuyorsun','ciddi bir psikoz: sesler duyuyorsun','ciddi bir psikoz: sesler duyuyorsun'],
+ pet:['vahşi bir köpek','vahşi bir köpek','vahşi bir köpek','vahşi bir köpek','vahşi bir köpek','vahşi bir köpek','vahşi bir köpek','bir kurt','bir kurt','bir kurt']};
+const ALLY={pos:['Bir ödül avcısı','Bir büyücü','Bir akıl hocası','Bir çocukluk arkadaşı','Bir zanaatkâr','Eski bir düşman','Bir dük ya da düşes','Bir rahip','Bir asker','Bir ozan'],
+ met:['onu bir şeyden kurtardın','bir meyhanede tanıştınız','o seni bir şeyden kurtardı','o seni bir iş için tuttu','birlikte bir yerde mahsur kaldınız','birlikte çalışmaya mecbur kaldınız','sen onu bir iş için tuttun','sarhoşken tanışıp anlaştınız','yolculukta tanıştınız','omuz omuza savaştınız'],
+ close:['Tanıdık','Tanıdık','Tanıdık','Tanıdık','Arkadaş','Arkadaş','Yakın arkadaş','Yakın arkadaş','Ayrılmaz','Yeminle bağlı'],
+ where:['Kuzey Krallıkları','Kuzey Krallıkları','Kuzey Krallıkları','Nilfgaard İmparatorluğu','Nilfgaard İmparatorluğu','Nilfgaard İmparatorluğu','Yaşlı Topraklar','Yaşlı Topraklar','Yaşlı Topraklar','Sınırların ötesi']};
+const ENEMY={pos:['Eski bir dost','Eski bir sevgili','Bir akraba','Çocukluk düşmanı','Bir tarikatçı','Bir ozan','Bir asker','Bir haydut','Bir dük ya da düşes','Bir büyücü'],
+ cause:['saldırı','sevilen birinin kaybı','büyük bir aşağılanma','bir lanet','yasadışı büyücülük suçlaması','romantik bir ret','korkunç bir yara','şantaj','bozulan planlar','bir canavar saldırısı'],
+ power:['Toplumsal güç','Toplumsal güç','Bilgi','Bilgi','Fiziksel güç','Fiziksel güç','Adamları var','Adamları var','Büyü','Büyü'],
+ esc:['Çoğunlukla unutuldu','Çoğunlukla unutuldu','Sırtından bıçaklamayı planlıyor','Sırtından bıçaklamayı planlıyor','Karşılaşınca saldırır','Karşılaşınca saldırır','İntikam için peşinde','İntikam için peşinde','Kan istiyor','Kan istiyor']};
+const ROMANCE={kind:r=>r===1?'mutlu':r<=4?'trajedi':r<=6?'sorunlu':'sefahat',
+ trajedi:['Sevgilin bir süre önce haydutlara esir düştü ve hâlâ onların elinde.','Sevgilin bir gün esrarengiz biçimde ortadan kayboldu.','Sevgilin belki işlemediği suçlardan hapse atıldı ya da sürgün edildi.','Sevgilin güçlü bir lanet yüzünden senden koparıldı.','Aranıza bir şey girdi ve sevgilini öldürmek zorunda kaldın.','Sevgilin canına kıydı; nedenini bilmiyor olabilirsin.','Sevgilin bir soylu tarafından kaçırılıp cariye yapıldı.','Bir rakip araya girip sevgilinin gönlünü çaldı.','Sevgilin canavarlar tarafından öldürüldü.','Sevgilin bir büyücü, witcher ya da düşünen bir canavar; bu aşk baştan mahkûm.'],
+ sorunlu:['Sevgilinin ailesi ya da dostları senden nefret ediyor, ilişkinizi onaylamıyor.','Sevgilin geçimini fahişelikten sağlıyor ve bırakmayı reddediyor.','Sevgilin küçük bir lanetin altında: paranoya ya da korkunç kâbuslar.','Sevgilin başkalarıyla yattı ve sen öğrenince de bırakmadı.','Sevgilin delice kıskanç; yanında olası bir rakibe tahammül edemiyor.','Sürekli kavga ediyorsunuz; hep bağırışla bitiyor.','Mesleki rakipsiniz; sık sık birbirinizin müşterisini çalıyorsunuz.','Biriniz insan, diğeriniz değil; bu hayatınızı zorlaştırıyor.','Sevgilin zaten evli; eşini bırakmaya istekli olabilir de olmayabilir de.','Dostların ya da ailen sevgilinden nefret ediyor, ilişkinizi onaylamıyor.'],
+ mutlu:'Mutlu bir aşk yaşadın; başka türde bir romantik olay gelene kadar birliktesiniz.',
+ sefahat:'O yıllar sefahat içinde geçti: genelevler, gelip geçici ilişkiler ve belki ardında bıraktığın gayrimeşru çocuklar.'};
+const STYLE={cloth:['Üniforma','Gösterişli giysiler','Yolculuk giysileri','Yırtık pırtık giysiler','Kullanışlı giysiler','Geleneksel giysiler','Açık saçık giysiler','Kalın giysiler','Tuhaf giysiler','Şatafatlı giysiler'],
+ pers:['Ketum','Asi','Şiddet yanlısı','İdealist','Dalgın düşünür','Sert','Aldatıcı','Dostça','Kibirli','Gergin'],
+ hair:['Uzun ve salık','Kısa kesilmiş','Kendi kestiği kısa saç','Örgülü','Uzun ve dağınık','Kel','Düzgün kısa','Pejmürde ve karışık','Karmaşık bir saç modeli','Yanları kazınmış'],
+ aff:['Ganimetler','Yüzükler ve takılar','Ufak süs eşyaları','Dövmeler','Savaş boyası','Gölgeli bir pelerin','Parlak bandanalar','Göz bandı','Kürkler','Nişanlar ve armalar']};
+const VALUES={person:['Bir ebeveyn','Bir kardeş','Bir sevgili','Bir dost','Kendin','Bir evcil hayvan','Bir akıl hocası','Tanınmış biri','Kişisel bir kahraman','Hiç kimse'],
+ value:['Para','Onur','Verilen söz','Zevk ve sefa','Bilgi','İntikam','Güç','Sevgi','Hayatta kalmak','Dostluk'],
+ feel:['İnsanlar kullanılacak araçlardır','Bizimkiler iyidir, gerisi canı cehenneme','İnsanlara asla güvenilmez','İnsanlar kendilerini kanıtlamalı','Tarafsız','Tarafsız','İnsanlar harikadır','Herkes ölümü hak ediyor','İnsanlar zevk düşkünü domuzlardır','Her hayat değerlidir']};
+const WITCHER={taken:[['Bebeklikte','1-2 yaşında alındın; öncesine dair anın yok.','(Otların Sınavı -2)'],['Erken çocuklukta','4-6 yaşında alındın; sana tutunacak birkaç anı kaldı.',''],['Geç çocuklukta','8-11 yaşında alındın; anıların Otların Sınavı\'nda sana güç verdi.','(Otların Sınavı +2)']],
+ takenRoll:r=>r<=2?0:r<=8?1:2,
+ school:[['Kurt Okulu','Kaer Morhen, Mavi Dağlar. Dengeli eğitim; güçlü vuruşlarda ceza yok.'],['Grifon Okulu','Kaer y Seren, Ejderha Dağları. Çok sayıda rakiple savaş ve büyü; Vigor eşiğine +2.'],['Kedi Okulu','Dyn Marw kervanı. Her işi alan gezgin witcherlar; tılsım ve büyüleme girişimlerine bağışık.'],['Engerek Okulu','Gorthwr Gwaed, Tir Tochair Dağları. İkiz kılıç ve suikast; iki silah kullanırken ceza yok.'],['Ayı Okulu','Haern Cadwch, Amell Dağları. Ağır zırhla hareket; toplam zırh cezasına -2.']],
+ schoolRoll:r=>Math.floor((r-1)/2),
+ early:[['Eldivende yaralandın','Okul parkurunda bacağın kırıldı; hâlâ hafif sertlik var. (-1 SPD)'],['Çalınan bilgi','Kütüphaneye gizlice girip gizli bir witcher diyagramını kopyaladın. (+1 witcher diyagramı)'],['Bir rakip edindin','Başka bir öğrenciyle rekabetin mutasyonlardan sonra bile sürüyor. (1 witcher düşman)'],['Kolay mutasyonlar','Küçük mutasyonlara iyi uyum sağladın. (Otların Sınavı +2)'],['Büyü geri tepti','Başarısız bir işaret bedenine zarar verdi. (Vigor eşiği -1)'],['Sınıfının en iyisi','Sınıfının en iyi kılıç ustalarındandın. (+1 Kılıç)'],['Mutajenlere kötü tepki','Mantarlara ve bileşiklere alerjik tepki verdin. (Otların Sınavı -2)'],['Bir dost edindin','Eğitimin ilk yıllarında sıkı bir dost edindin. (1 witcher dost)'],['Sarkaçta yaralandın','Sarkaç direklerinden düşüp kemiklerini kırdın. (-1 REF)'],['Kapsamlı araştırma','Boş vaktinde canavarları inceledin. (+1 Witcher eğitimi)']],
+ trials:[['Neredeyse ölümcül','Sınav bedenini ve zihnini kalıcı olarak hasara uğrattı. (-1 EMP, -1 BODY)'],['Zor kabul edildi','Sınav kötü geçti; zihinsel yaraların kaldı. (-1 EMP)'],['Kabul edilebilir mutasyonlar','Korkunç acıların anısından başka bir şey kalmadı.'],['Ek mutasyonlar','Bedenin sınava çok iyi uyum sağladı. (+1 EMP, +1 DEX)']],
+ trialRoll:r=>r===1?0:r<=3?1:r<=9?2:3};
+const COMBAT=['bra','mel','smb','sta','swo','arc','cro'];
+const PROFS={
+ ozan:{n:'Ozan',en:'Bard',ds:'bsk',dsd:'Sokak gösterisi (EMP): Bir kasaba meydanında bir saat gösteri yapıp atış yaparsın; sonuç topladığın kron miktarıdır. Eksi sonuç gelirse para kazanamazsın, üstüne gün boyu o kasabada Karizmaya -2 alırsın.',vig:0,magic:'',coin:120,
+  sk:['cha','dec','prf','LANG1','hum','per','str','art','sed','soc'],pick:5,gear:['Zar pokeri tahtası','Gwent destesi','El aynası','Bir enstrüman','İçki matarası','Hançer','Parfüm','Kemer kesesi','Jartiyer kını','Kilitli günlük'],
+  q:'"Ben bir şairim hanımefendi. Dünya dışı güzelliğinizi övmeye geldim."',d:'Hikâye anlatıcısı, casus ya da manipülatör. Söz ustası, söylenti avcısı, kapı açıcı.'},
+ zanaatkar:{n:'Zanaatkâr',en:'Craftsman',ds:'pat',dsd:'Yama (CRA): Kırık bir kalkanı, zırhı ya da silahı bir turda geçici olarak onarırsın (DC = eşyanın zanaat DC\'si -3). Zırh/kalkan SP\'sinin yarısına, silah dayanıklılığının yarısına döner. Ocakta onarılana kadar silah yarı hasar verir.',vig:0,magic:'',coin:120,
+  sk:['cra','bus','ath','end','phy','str','art','alc','edu','per'],pick:5,gear:['Seyyar demirci ocağı','Tüccar aletleri','Demir uzun kılıç','Dövme aletleri','Simya seti','Kum saati','Küçük sandık','Topuz','50 kronluk malzeme','Kilit'],
+  q:'"Bırak bu çöpü! Sana tanrıları öldürecek bir kılıç döveceğim."',d:'Demirci, simyacı, okçu ustası. Yol üstünde kırılanı onaran, bomba ve iksir üreten kişi.'},
+ suclu:{n:'Suçlu',en:'Criminal',ds:'ppa',dsd:'Tetikte paranoya (INT): Bir tuzağa ya da pusuya 10 m yaklaşınca hemen atış yaparsın. Başaramasan bile bir şeylerin ters gittiğini sezersin.',vig:0,magic:'',coin:100,
+  sk:['sle','pic','str','frg','dec','ste','int','smb','ath','awa'],pick:5,gear:['Hileli zar','Odaklı fener','Gizli cep','Hırsız aletleri','Yen kını','Stiletto','Pirinç muşta','Fırlatma bıçağı ×5','Kloroform','Heybe'],
+  q:'"Benim işaretim müstakbel imparatoriçemizin yüzünde. En gurur duyduğum işim."',d:'Hırsız, kaçakçı, sahtekâr ya da kiralık katil. Kilitli kapıların ve karanlık sokakların insanı.'},
+ doktor:{n:'Doktor',en:'Doctor',ds:'hea',dsd:'Şifalı eller (CRA): Kritik yaraları iyileştirebilen tek kişi doktordur. Yaranın ağırlığına göre belirli sayıda başarılı atış gerekir. İlk yardım işleri için de kullanılır.',vig:0,magic:'',coin:150,
+  sk:['rco','cha','soc','cou','hum','wil','bus','ded','smb','alc'],pick:5,gear:['Pıhtılaştırıcı toz ×10','Sterilize sıvı ×10','Uyuşturucu ot ×10','Cerrah seti','Yazı takımı','Kum saati','Mum ×10','Battaniye','Büyük çadır','Hançer'],
+  q:'"Catriona vebasıyla savaşmak için Vizima\'daki Aziz Lebioda hastanesine gidiyorum."',d:'Cerrah, şifacı, bitki ustası. Ölümün kapısından adam geri çeviren; gerekirse nereyi keseceğini de bilen.'},
+ buyucu:{n:'Büyücü',en:'Mage',ds:'mtr',dsd:'Büyü eğitimi (INT): Büyülü bir olgu, bilinmeyen bir büyü ya da büyü kuramı sorusuyla karşılaşınca atış yaparsın; başarıda onunla ilgili her şeyi öğrenirsin. Büyülü varlıkları ve lanetleri sezmek için de kullanılır.',vig:5,magic:'5 acemi büyü, 1 ritüel, 1 lanet',coin:200,races:['insan','elf'],
+  sk:['hum','spe','hex','rma','sta','edu','rit','soc','sed','gro'],pick:5,gear:['Kum saati','Makyaj seti','Kemer kesesi','Yazı takımı','El aynası','Hançer','Asa','Jartiyer kını','Günlük','100 kronluk malzeme'],
+  q:'"Büyü kaostur, sanattır ve bilimdir. Lanettir, nimettir ve ilerlemedir."',d:'Aretuza ya da Ban Ard mezunu kaos ustası. Saray entrikalarının ve elementlerin efendisi.'},
+ asker:{n:'Asker',en:'Man at Arms',ds:'tan',dsd:'Çelik gibi (BODY): HP 0 ya da altına düştüğünde DC = eksi HP × 2 olan bir atışla savaşmaya devam edersin; başarıda Yara eşiğindeymiş gibi savaşırsın. Her yeni hasarda yeniden atış gerekir.',vig:0,magic:'',coin:150,
+  sk:['COMBAT5','wil','cou','phy','int','dod'],pick:5,gear:['Kord','Mızrak','Savaş baltası','Fırlatma bıçağı ×5','Heybe','Zincir başlık','Brigandin','Zırhlı pantolon','Arbalet ve 20 cıvata','Çelik kalkan (buckler)'],
+  q:'"Askerler taktik düşünür. Ne zaman vuracaklarını, ne zaman çekileceklerini bilirler."',d:'Paralı asker, muhafız, gazi. Savaşı yaşayan, korkudan önce plan yapan.'},
+ tuccar:{n:'Tüccar',en:'Merchant',ds:'wel',dsd:'Çok gezmiş (INT): Bir eşya, kültür ya da bölge hakkında bir şey bilmek istediğinde atış yaparsın; başarıda oradan son geçişini hatırlayıp cevabı bilirsin.',vig:0,magic:'',coin:180,
+  sk:['cha','smb','edu','LANG2','str','bus','per','hum','gam','rco'],pick:3,gear:['Yazı takımı','Tüccar aletleri','Büyük çadır','Günlük','Arbalet ve 20 cıvata','Hançer','Araba','1000 kronluk mal yüklü katır ve araba'],
+  q:'"Koleksiyonuma can atan bir alıcım var; sadece üç kart eksik."',d:'Bağlantıların, bilginin ve paranın insanı. Herkesi tanıyan, her şeyin fiyatını bilen.'},
+ rahip:{n:'Rahip',en:'Priest',ds:'ini',dsd:'Tanrıların inisiyesi (EMP): Aynı inancın kiliselerinde atış yaparak ücretsiz konaklama, iyileştirme ve başka hizmetler alırsın. Aynı inançtan kişilerle de işe yarar.',vig:2,magic:'2 dua (invocation), 2 ritüel, 2 lanet',coin:75,races:['insan','elf'],
+  sk:['rit','lea','cou','hum','hex','fir','cha','wil','tea','spe'],pick:5,gear:['Kutsal sembol','Sterilize sıvı ×5','Simya seti','Cerrah seti','Kum saati','Hançer','Asa','Pıhtılaştırıcı toz ×5','Uyuşturucu ot ×5','100 kronluk malzeme'],
+  q:'"Biz dengeyle, her şeyin dengesiyle ilgileniriz; sadece derelerdeki alabalıklarla değil."',d:'Ebedi Ateş rahibi, druid ya da Melitele rahibesi. İnancın ve gücün aracısı.'},
+ witcher:{n:'Witcher',en:'Witcher',ds:'wit',dsd:'Witcher eğitimi (INT): Zorlu arazide ya da düşmanca ortamda cezaları Witcher eğitimi değerinin yarısı kadar azaltırsın (en az 1). Canavar bilgisi gereken her durumda da kullanılır.',vig:2,magic:'Tüm temel işaretler (Aard, Igni, Yrden, Quen, Axii)',coin:50,races:['witcher'],
+  sk:['awa','ded','spe','alc','dod','wil','swo','ath','ste','rid'],pick:2,gear:['Simya seti','At','Fırlatma bıçağı ×5','El arbaleti','Çift dokuma gambeson'],fixed:['Witcher madalyonu','Witcher çelik kılıcı','Witcher gümüş kılıcı','İksir formülü ×2','Yağ formülü ×2','Dekoksiyon formülü'],
+  q:'"Bu dünyanın bir kahramana ihtiyacı yok. Bir profesyonele ihtiyacı var."',d:'Canavar avcısı. Kılıç, işaretler ve iksirlerle yaşayan, herkesin ihtiyaç duyup kimsenin sevmediği.'}
+};
+// silah ve zırh kataloğu: [ad, hasar, beceri, not]
+const WEAPONS=[['Hançer','1d6+2','smb',''],['Stiletto','1d6','smb','Gizlenebilir'],['Poniard','2d6+2','smb','Kanama %25'],['Jambiya','2d6','smb','Zırh delici, kanama %25'],['Demir uzun kılıç','2d6+2','swo',''],['Arming kılıcı','2d6+4','swo',''],['Gleddyf','3d6+2','swo',''],['Avcı palası','3d6','swo',''],['Krigsverd','4d6+4','swo',''],['Esboda','5d6','swo',''],['Kord','5d6','swo','Kanama %25'],['Witcher çelik kılıcı','4d6+2','swo','Zırh delici, iki el'],['Witcher gümüş kılıcı','1d6+2','swo','Gümüş: canavarlara +3d6'],['El baltası','2d6+1','mel',''],['Savaş baltası','5d6','mel',''],['Topuz','5d6','mel',''],['Pirinç muşta','1d6','bra','Yumruğa eklenir'],['Asa','1d6+2','sta','Uzun menzil, odak (1)'],['Mızrak','3d6','sta','Uzun menzil, iki el'],['Teber (pole axe)','4d6+2','sta','Uzun menzil'],['Fırlatma bıçağı','1d6','ath','Menzil BODY×4 m'],['Kısa yay','3d6+3','arc','100 m'],['Uzun yay','4d6','arc','200 m'],['El arbaleti','2d6+2','cro','50 m, yavaş dolum'],['Arbalet','4d6+2','cro','100 m, yavaş dolum']];
+const ARMOR=[['Gambeson','torso',3],['Aedirn gambesonu','torso',5],['Çift dokuma gambeson','torso',8],['Brigandin','torso',12],['Lyria deri ceketi','torso',16],['Plaka zırh','torso',20],['Verden okçu başlığı','head',3],['Çift dokuma başlık','head',5],['Zincir başlık','head',12],['Zırhlı başlık','head',14],['Süvari pantolonu','legs',3],['Dolgulu pantolon','legs',5],['Çift dokuma pantolon','legs',8],['Zırhlı pantolon','legs',12],['Deri kalkan','shield',4],['Çelik kalkan (buckler)','shield',6],['Temerya kalkanı','shield',8]];
+const GEARMAP={'Hançer':'Hançer','Stiletto':'Stiletto','Demir uzun kılıç':'Demir uzun kılıç','Topuz':'Topuz','Kord':'Kord','Mızrak':'Mızrak','Savaş baltası':'Savaş baltası','Asa':'Asa','El arbaleti':'El arbaleti','Arbalet ve 20 cıvata':'Arbalet','Fırlatma bıçağı ×5':'Fırlatma bıçağı','Pirinç muşta':'Pirinç muşta','Witcher çelik kılıcı':'Witcher çelik kılıcı','Witcher gümüş kılıcı':'Witcher gümüş kılıcı'};
+const ARMORMAP={'Zincir başlık':'Zincir başlık','Brigandin':'Brigandin','Zırhlı pantolon':'Zırhlı pantolon','Çelik kalkan (buckler)':'Çelik kalkan (buckler)','Çift dokuma gambeson':'Çift dokuma gambeson'};
+const SIGNS=[['Aard','Hava','Değişken','2 m koni. Telekinetik dalga sendeletir; %10 + harcanan her STA için %10 yere devirme şansı. Savunma: Kaçınma ya da büyülü kalkan.'],['Igni','Ateş','Değişken','2 m koni. Harcanan her STA için 1d6 hasar; %50 tutuşturma. Savunma: Kaçınma, engelleme ya da büyülü kalkan.'],['Yrden','Karma','Değişken','3 m yarıçaplı daire, 5 tur. İçine girenin SPD ve REF\'i harcanan STA kadar düşer; maddesiz varlıklar maddeleşir.'],['Quen','Toprak','Değişken','Kendine. Harcanan her STA için kaçınamadığın ya da engelleyemediğin bir saldırıyı durduran kalkan.'],['Axii','Su','Değişken','8 m. Hedef -1 ile Stun save yapana kadar sersemler; 1\'in üstündeki her 2 STA için zorluk +1. Savunma: Büyüye direnç. İkna yerine de kullanılabilir.']];
+const LEVELS=[[60,'Sıradan'],[70,'Yetenekli'],[75,'Kahraman'],[80,'Efsane']];
+const STATN={INT:['Zekâ','Bulmaca, bilim, çıkarım'],REF:['Refleks','Dövüş, kaçınma, hızlı tepki'],DEX:['Beceri','Menzilli saldırı, denge, el-göz uyumu'],BODY:['Beden','Güç ve dayanıklılık'],SPD:['Hız','Ne kadar hızlı hareket ettiğin'],EMP:['Empati','Duygular, baştan çıkarma, ikna'],CRA:['Zanaat','Alet, makine, tuzak, hassas işler'],WILL:['İrade','Gözdağı, büyü, zihinsel dayanıklılık'],LUCK:['Şans','Her oturum dolan şans havuzu']};
+const LANGS=[['lcs','Ortak Dil'],['les','Kadim Dil'],['ldw','Cüce dili']];
+const NAMES={kuzey:{m:['Sigurd','Olsen','Adalbert','Aplegatt','Barclay','Jacques','Bertram','Ervyll','Raymund','Godfrey','Ludwig','Vernon'],f:['Agnes','Brynhild','Carthia','Ilse','Malena','Ottilie','Rosa','Sabrina','Triss','Vanda','Wenda','Yolanda'],sur:['Kerack\'lı','Aldersburg\'lu','Maribor\'lu','Vizima\'lı','Oxenfurt\'lu','Gors Velen\'li','Ellander\'li','Novigrad\'lı']},
+ nilf:{m:['Emyr','Liam','Cahir','Stefan','Vattier','Morvran','Ardal','Ceallach','Peregrin','Leuvaarden'],f:['Cantarella','Rience','Assire','Fringilla','Lydia','Albrich','Renuald','Mona','Eleyas','Vivienne'],sur:['var Emreis','aep Ceallach','var Anahid','aep Dahy','var Attre','de Rideaux']},
+ elf:{m:['Yaevinn','Iorveth','Aelirenn','Filavandrel','Ge\'els','Shiadhal','Nithral','Aglais','Riordain','Coinneach'],f:['Aelwen','Laila','Carys','Deryn','Ida','Francesca','Toruviel','Braenn','Eithné','Muirne'],sur:['aep Aelirenn','Dahy','Faoiltiarna','Glyn','Tir ná Lia\'lı']},
+ cuce:{m:['Zoltan','Yarpen','Brouver','Rodolf','Golan','Rhundurin','Barclay','Addario','Munro','Caleb'],f:['Hilde','Eibhlin','Sigrun','Bertha','Ingrid','Rhosyn','Gisela','Fiadh'],sur:['Chivay','Zigrin','Hoog','Kazmer','Bruys','Vivaldi','Bibervelt','Dhun']},
+ skellige:{m:['Ragnar','Aksel','Hakon','Olaf','Hjalmar','Crach','Svanrige','Madman'],f:['Brynhild','Cerys','Holger','Ingrid','Freya','Birna','Sigrdrifa'],sur:['an Craite','Tuirseach','Dimun','Drummond','Heymaey','Brokvar']},
+ witcher:{m:['Eskel','Lambert','Coën','Aiden','Brehen','Gezras','Ivar','Kiyan','Arnaghad','Vesemir','Erland','Auckes'],f:['Ciri','Vesna','Kaya','Mirra','Rhiannon','Jesca'],sur:['Rivia\'lı','Kaer Morhen\'li','Gulet\'li','Lyria\'lı','Kovir\'li','Ysgith\'li']}};
+return {RACES,STANDING,HOMES,homeLang,FAMFATE,PARFATE,WHICHPARENT,FAMSTAT,FRIEND,SIB,FORTUNE,MISFORTUNE,SUB,ALLY,ENEMY,ROMANCE,STYLE,VALUES,WITCHER,COMBAT,PROFS,WEAPONS,ARMOR,GEARMAP,ARMORMAP,SIGNS,LEVELS,STATN,LANGS,NAMES};
+})();
+
+</script>
+<!--WD-END-->
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -700,12 +1003,12 @@ const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+M
 /* ================= VERİ ================= */
 const STATS=['INT','REF','DEX','BODY','SPD','EMP','CRA','WILL','LUCK'];
 const SK=[
- ['awa','Farkındalık (Awareness)','INT'],['bus','Ticaret (Business)','INT'],['ded','Çıkarım (Deduction)','INT'],['edu','Eğitim (Education)','INT'],['lan','Dil (Language)','INT'],['mon','Canavar bilgisi (Monster Lore)','INT'],['soc','Görgü (Social Etiquette)','INT'],['str','Sokak bilgisi (Streetwise)','INT'],['tac','Taktik (Tactics)','INT'],['wil','Doğada hayatta kalma (Wilderness)','INT'],['wit','Witcher eğitimi','INT'],
+ ['awa','Farkındalık (Awareness)','INT'],['bus','Ticaret (Business)','INT'],['ded','Çıkarım (Deduction)','INT'],['edu','Eğitim (Education)','INT'],['lan','Dil (Language)','INT'],['mon','Canavar bilgisi (Monster Lore)','INT'],['soc','Görgü (Social Etiquette)','INT'],['str','Sokak bilgisi (Streetwise)','INT'],['tac','Taktik (Tactics)','INT'],['wil','Doğada hayatta kalma (Wilderness)','INT'],['tea','Öğretme (Teaching)','INT'],['lcs','Ortak Dil (Common Speech)','INT'],['les','Kadim Dil (Elder Speech)','INT'],['ldw','Cüce dili (Dwarven)','INT'],['wit','Witcher eğitimi (Witcher Training)','INT'],['ppa','Tetikte paranoya (Practiced Paranoia)','INT'],['mtr','Büyü eğitimi (Magic Training)','INT'],['wel','Çok gezmiş (Well Traveled)','INT'],
  ['bra','Dövüş (Brawling)','REF'],['dod','Kaçınma (Dodge/Escape)','REF'],['mel','Yakın dövüş (Melee)','REF'],['rid','Binicilik (Riding)','REF'],['sai','Denizcilik (Sailing)','REF'],['smb','Küçük bıçaklar (Small Blades)','REF'],['sta','Asa/mızrak (Staff/Spear)','REF'],['swo','Kılıç (Swordsmanship)','REF'],
  ['arc','Okçuluk (Archery)','DEX'],['ath','Atletizm (Athletics)','DEX'],['cro','Arbalet (Crossbow)','DEX'],['sle','El çabukluğu (Sleight of Hand)','DEX'],['ste','Gizlilik (Stealth)','DEX'],
- ['phy','Fizik (Physique)','BODY'],['end','Dayanıklılık (Endurance)','BODY'],
- ['cha','Karizma (Charisma)','EMP'],['dec','Aldatma (Deceit)','EMP'],['art','Güzel sanatlar (Fine Arts)','EMP'],['gam','Kumar (Gambling)','EMP'],['gro','Bakım ve stil (Grooming)','EMP'],['hum','İnsan sezgisi (Human Perception)','EMP'],['lea','Liderlik (Leadership)','EMP'],['per','İkna (Persuasion)','EMP'],['prf','Gösteri (Performance)','EMP'],['sed','Baştan çıkarma (Seduction)','EMP'],
- ['alc','Simya (Alchemy)','CRA'],['cra','Zanaat (Crafting)','CRA'],['dis','Kılık değiştirme (Disguise)','CRA'],['fir','İlk yardım (First Aid)','CRA'],['frg','Sahtecilik (Forgery)','CRA'],['pic','Kilit açma (Pick Lock)','CRA'],['trp','Tuzak (Trap Crafting)','CRA'],
+ ['phy','Fizik (Physique)','BODY'],['end','Dayanıklılık (Endurance)','BODY'],['tan','Çelik gibi (Tough as Nails)','BODY'],
+ ['cha','Karizma (Charisma)','EMP'],['dec','Aldatma (Deceit)','EMP'],['art','Güzel sanatlar (Fine Arts)','EMP'],['gam','Kumar (Gambling)','EMP'],['gro','Bakım ve stil (Grooming)','EMP'],['hum','İnsan sezgisi (Human Perception)','EMP'],['lea','Liderlik (Leadership)','EMP'],['per','İkna (Persuasion)','EMP'],['prf','Gösteri (Performance)','EMP'],['sed','Baştan çıkarma (Seduction)','EMP'],['bsk','Sokak gösterisi (Busking)','EMP'],['ini','Tanrıların inisiyesi (Initiate of the Gods)','EMP'],
+ ['alc','Simya (Alchemy)','CRA'],['cra','Zanaat (Crafting)','CRA'],['dis','Kılık değiştirme (Disguise)','CRA'],['fir','İlk yardım (First Aid)','CRA'],['frg','Sahtecilik (Forgery)','CRA'],['pic','Kilit açma (Pick Lock)','CRA'],['trp','Tuzak (Trap Crafting)','CRA'],['pat','Yama (Patch Job)','CRA'],['hea','Şifalı eller (Healing Hands)','CRA'],
  ['cou','Cesaret (Courage)','WILL'],['hex','Lanet örme (Hex Weaving)','WILL'],['int','Gözdağı (Intimidation)','WILL'],['spe','Büyü (Spell Casting)','WILL'],['rma','Büyüye direnç (Resist Magic)','WILL'],['rco','Baskıya direnç (Resist Coercion)','WILL'],['rit','Ritüel (Ritual Crafting)','WILL']
 ];
 const SKM=Object.fromEntries(SK.map(s=>[s[0],s]));
@@ -977,7 +1280,7 @@ function renderCbt(){
   const A=attacks(c);
   return `<div class="cb ${cur&&cur.id===c.id?'cur':''}" data-id="${c.id}">
    <div class="ini" title="İnisiyatif">${c.init||'–'}</div>
-   <div><div class="nm"><span class="sig" style="background:${tokCol(c)}">${esc(ini(c.name))}</span>${esc(c.name)}${c.hid?' <span class="chip">gizli</span>':''}${c.side==='ally'?' <span class="chip">dost</span>':''}</div>
+   <div><div class="nm">${avatar(c,'sig')}${esc(c.name)}${c.hid?' <span class="chip">gizli</span>':''}${c.side==='ally'?' <span class="chip">dost</span>':''}</div>
     <div class="mut">REF ${c.ref} · Savunma ${defOf(c)} · SP ${c.sp} · Stun ${c.stun} · ${esc(st)}${c.hp<=0?` · Death save cezası -${c.ds}`:''}</div>${c.note?`<div class="mut">${esc(c.note)}</div>`:''}</div>
    <div class="hp"><input type="number" aria-label="${esc(c.name)} HP" data-a="hp" value="${c.hp}"><span class="mut">/ ${c.max}</span></div>
    <div class="bar ${cls}"><i style="width:${pct}%"></i></div>
@@ -1175,11 +1478,26 @@ function sheetHtml(c,pl){const D=derived(c);return`<div class="sheet" data-id="$
  <h3 style="margin-top:10px">Silahlar</h3>
  ${(c.wp||[]).map((w,i)=>`<div class="wpr" data-wp="${i}"><input data-wn value="${esc(w.n)}" aria-label="Silah adı"><input data-wd value="${esc(w.d)}" aria-label="Hasar"><select data-wk aria-label="Yetenek">${skOpts(w.k)}</select><button class="s" data-delwp="${i}" aria-label="Silahı sil">×</button></div>`).join('')}
  <button class="s" data-addwp>+ Silah</button>
- <div class="row" style="margin-top:10px;justify-content:space-between"><span class="mut">${pl?'':(c.uid?'🔗 Oyuncuya bağlı · ':'')+(c.x!=null?'Haritada':'Haritada değil')+' · '}Savunma ${defOf(c)}</span><button class="s" data-delpc>${pl?'Karakterimi sil':'Karakteri sil'}</button></div>
+ <div class="row" style="margin-top:10px;justify-content:space-between">${pl?'':'<button class="s p" data-open>Kâğıdı aç</button>'}<span class="mut">${pl?'':(c.uid?'🔗 Oyuncuya bağlı · ':'')+(c.x!=null?'Haritada':'Haritada değil')+' · '}Savunma ${defOf(c)}</span><button class="s" data-delpc>${pl?'Karakterimi sil':'Karakteri sil'}</button></div>
 </div>`}
 function derHtml(c,D){if(!D)return'';return`<span>HP <b>${D.hp}</b></span><span>STA <b>${D.sta}</b></span><span>REC <b>${D.rec}</b></span><span>Stun <b>${D.stun}</b></span><span>Yara eşiği <b>${Math.floor(D.hp/5)}</b></span><span>Resolve <b>${D.res}</b></span><span>Koşu <b>${D.run} m</b></span><span>Sıçrama <b>${D.leap} m</b></span><span>Taşıma <b>${D.enc}</b></span>`}
 function renderChars(){const P=S.cbt.filter(c=>c.side==='pc');$('#sheets').innerHTML=P.map(sheetHtml).join('')||'<p class="mut">Henüz oyuncu karakteri yok. "Yeni oyuncu karakteri"ne bas.</p>'}
 function syncDerived(c){const D=derived(c);if(!D)return;const was=c.max;c.max=D.hp;if(c.hp===was||c.hp>c.max)c.hp=c.max;c.stun=D.stun;c.ref=+c.st.REF||0}
+$('#newWiz').onclick=()=>openBuilder({title:'Karakter yaratıcı (DM)',label:'Karakteri oluştur ve listeye ekle',done:raw=>{const c=pcSheet(Object.assign(cleanChar(raw),{id:S.nid++}));syncDerived(c);c.hp=c.max;S.cbt.push(c);placeTokens(false);log(`${c.name} karakter yaratıcıyla oluşturuldu`);renderAll();save()}});
+var csId=null,csTab="act",csAll=false;
+function openCsModal(id){csId=id;csTab='act';document.body.classList.add('csopen');renderCsModal();$('#csClose').focus()}
+function renderCsModal(){const c=S.cbt.find(x=>x.id===csId);if(!c){document.body.classList.remove('csopen');return}$('#csmBody').innerHTML=csHeader(c)+csTabsHtml(csTab)+`<div class="cspanel">${csBody(c,csTab,{all:csAll})}</div>`}
+function dmCsRoll(c,lbl,base){const a=d10x(),tot=a.kind==='fum'?Math.max(0,base+a.v):base+a.v;const r=$('#csRoll');r.classList.remove('hide');
+ r.innerHTML=`<div class="myroll"><svg class="d10" id="csD10" viewBox="0 0 100 100"></svg><div><div class="big">${tot}</div><div>${esc(c.name)}: ${esc(lbl)} · zar ${a.r.join(a.kind==='fum'?' −':'+')} + ${base}</div>${a.kind==='crit'?'<div class="gd">10 patladı!</div>':a.kind==='fum'?'<div class="hl">Fumble!</div>':''}</div></div>`;spinDie($('#csD10'),a.r[0],a.kind,500);
+ log(`${c.name}: ${lbl} = ${tot}${a.kind==='crit'?' (patladı)':a.kind==='fum'?' (fumble)':''}`);pushFeed({l:`${c.name}: ${lbl}`,v:tot,k:a.kind});save()}
+csBind($('#csmBody'),()=>S.cbt.find(x=>x.id===csId),{roll:dmCsRoll,dmg:(c,l,x)=>{const p=parseDice(x);if(!p)return;const r=$('#csRoll');r.classList.remove('hide');r.innerHTML=`<div class="myroll"><div class="big">${p.t}</div><div>${esc(c.name)}: ${esc(l)} · ${esc(x)}</div></div>`;log(`${c.name}: ${l} = ${p.t}`);save()},
+ save:(c,k)=>{const r1=d(10),need=k==='death'?c.stun-(c.ds||0):c.stun;if(k==='death')c.ds=(c.ds||0)+1;const ok=r1<need,txt=k==='death'?(ok?'Bu tur hayatta':'Öldü'):(ok?'Başarılı':'Başarısız: sersemledi');
+  if(k==='stun'){c.cond=ok?c.cond.filter(x=>x!=='Sersem'):[...new Set([...c.cond,'Sersem'])]}const r=$('#csRoll');r.classList.remove('hide');
+  r.innerHTML=`<div class="myroll"><div class="big">${r1}</div><div>${esc(c.name)}: ${k==='death'?'Death':'Stun'} save · gereken < ${need}</div><div class="${ok?'gd':'hl'}">${txt}</div></div>`;log(`${c.name}: ${k==='death'?'Death':'Stun'} save ${r1} → ${txt}`);renderAll();save()},
+ changed:(c,re)=>{renderAll();save();if(re)renderCsModal()},tab:t=>{csTab=t;renderCsModal()},all:v=>{csAll=v;renderCsModal()},log:(c,m)=>log(`${c.name} ${m}`)});
+$('#csClose').onclick=()=>{document.body.classList.remove('csopen');csId=null};
+$('#csModal').addEventListener('click',e=>{if(e.target.id==='csModal')$('#csClose').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('csopen'))$('#csClose').click()});
 $('#newPc').onclick=()=>{const c=pcSheet({id:S.nid++,name:uniqName('Yeni karakter'),race:'',prof:'',st:{INT:5,REF:5,DEX:5,BODY:5,SPD:5,EMP:5,CRA:5,WILL:5,LUCK:5},sk:[{k:'dod',v:2},{k:'awa',v:2}],wp:[],sp:0,hp:25,max:25,stun:5,ref:5,note:''});
  syncDerived(c);S.cbt.push(c);placeTokens(false);renderAll();save();const el=$(`.sheet[data-id="${c.id}"] [data-f=name]`);el?.focus();el?.select()};
 function bindSheet(root,getC,o){
@@ -1199,13 +1517,15 @@ function bindSheet(root,getC,o){
   if(t.hasAttribute('data-addsk'))c.sk.push({k:'awa',v:1});
   if(t.dataset.delwp!=null)c.wp.splice(+t.dataset.delwp,1);
   if(t.hasAttribute('data-addwp'))c.wp.push({n:'Kılıç',d:'2d6+2',k:'swo'});
+  if(t.hasAttribute('data-open')){o.open?.(c);return}
   if(t.hasAttribute('data-delpc')){if(t.dataset.arm!=='1'){const old=t.textContent;t.dataset.arm='1';t.textContent='Emin misin? Tekrar bas';setTimeout(()=>{t.dataset.arm='';t.textContent=old},3000);return}o.del(c);return}
   o.after(c,true)});
 }
 bindSheet($('#sheets'),box=>S.cbt.find(x=>x.id==box.dataset.id),{
  after:(c,re)=>{if(re)renderChars();renderCbt();save()},
  roll:(c,n,st,sv)=>{setMode(S.mode==='op'?'dc':S.mode);$('#rLbl').value=`${c.name}: ${n}`;$('#rSt').value=st;$('#rSk').value=sv;$('#rMod').value=0;$('#roll').click()},
- del:c=>{if(c.uid){S.gone=[...(S.gone||[]),c.uid]}S.cbt=S.cbt.filter(x=>x!==c);if(S.turn>=S.cbt.length)S.turn=S.cbt.length-1;renderAll();save()}});
+ del:c=>{if(c.uid){S.gone=[...(S.gone||[]),c.uid]}S.cbt=S.cbt.filter(x=>x!==c);if(S.turn>=S.cbt.length)S.turn=S.cbt.length-1;renderAll();save()},
+ open:c=>openCsModal(c.id)});
 
 /* ================= BESTİYER ================= */
 let bCat='';
@@ -1342,24 +1662,444 @@ window.addEventListener('hashchange',route);
 if(bc)bc.onmessage=e=>{if(role==='pc')return;if(isPV()){if(e.data&&e.data!=='hi'){pvData=e.data;renderPV(pvData)}}else if(e.data==='hi')send()};
 window.addEventListener('storage',e=>{if(e.key!==KEY||!isPV()||role==='pc')return;try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.cbt)){S=norm(o);pvData=pub();renderPV(pvData)}}catch(_){}});
 
-function renderAll(){renderCbt();renderEnv();if(!$('[data-p=harita]').classList.contains('hide'))renderMap();if(!$('[data-p=kar]').classList.contains('hide'))renderChars();if(!$('[data-p=sozlu]').classList.contains('hide'))renderVC()}
+function renderAll(){renderCbt();renderEnv();if(csId!=null){const ae=document.activeElement;if(!($('#csmBody').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))renderCsModal()}if(!$('[data-p=harita]').classList.contains('hide'))renderMap();if(!$('[data-p=kar]').classList.contains('hide'))renderChars();if(!$('[data-p=sozlu]').classList.contains('hide'))renderVC()}
 function boot(){setMode(S.mode||'dc');placeTokens(false);renderAll();renderLog();renderMapBtn();route()}
+/*BLD-START*/
+/* ================= PORTRE ================= */
+const PSKIN=['#f1d3b8','#e2b48f','#c68a62','#9a6544','#6e4630','#e6d8c8'];
+const PHAIR=['#ece9e2','#1b1714','#4a3121','#7a4f2a','#b07a3a','#d8b46a','#8c2f24','#6b6b70'];
+const PEYE=['#5b7fa6','#4d7a3e','#6b4a2e','#8a8d96','#2f2b28'];
+const PCLOTH=['#3a1715','#26313f','#2f3a26','#4a3a26','#3b2f45','#2a2a2e','#5b4630'];
+const PBG=['#3a1715','#1f2d3a','#26331f','#3a2f17','#2d2236','#1c1c20'];
+let ptSeq=0;
+function randPt(race,sex){const r=n=>Math.floor(Math.random()*n);
+ return{sk:race==='elf'?pick([0,5,1]):r(5),hc:race==='witcher'?pick([0,0,7,1]):r(PHAIR.length),hs:r(10),bd:sex==='k'?0:race==='cuce'?pick([3,4]):pick([0,0,1,2,3]),ey:r(PEYE.length),sc:race==='witcher'?Math.random()<.6:Math.random()<.15,hd:Math.random()<.15,cl:r(PCLOTH.length),bg:r(PBG.length)}}
+function portraitSvg(p,race,sex,cls){p=p||{};const id='pt'+(++ptSeq);const S=PSKIN[p.sk|0]||PSKIN[0],H=PHAIR[p.hc|0]||PHAIR[2],E=race==='witcher'?'#f2c14e':(PEYE[p.ey|0]||PEYE[0]),C=PCLOTH[p.cl|0]||PCLOTH[0],G=PBG[p.bg|0]||PBG[0];
+ const dw=race==='cuce',el=race==='elf',fem=sex==='k';const w=dw?25:el?19:fem?20:22,top=dw?33:29,jaw=dw?84:el?86:fem?84:85;
+ const shade='rgba(0,0,0,.22)';const hs=p.hs|0,bd=fem?0:(p.bd|0);
+ const face=`M${60-w} 54 C ${60-w} ${top}, ${60+w} ${top}, ${60+w} 54 C ${60+w} ${dw?74:70}, ${60+w*.55} ${jaw}, 60 ${jaw} C ${60-w*.55} ${jaw}, ${60-w} ${dw?74:70}, ${60-w} 54 Z`;
+ const longBack=[0,3,4,8].includes(hs)||(fem&&![5,9,1,6].includes(hs));
+ const back=p.hd?'':longBack?`<path d="M${60-w-4} 52 C ${60-w-6} 22, ${60+w+6} 22, ${60+w+4} 52 L ${60+w+(hs===4?10:6)} ${hs===4?100:94} C 76 ${hs===4?104:98}, 44 ${hs===4?104:98}, ${60-w-(hs===4?10:6)} ${hs===4?100:94} Z" fill="${H}"/>`:'';
+ let ears='';if(el)ears=`<path d="M${60-w+2} 56 L${60-w-13} 38 L${60-w+1} 64 Z" fill="${S}"/><path d="M${60+w-2} 56 L${60+w+13} 38 L${60+w-1} 64 Z" fill="${S}"/><path d="M${60-w+1} 57 L${60-w-8} 44" stroke="${shade}" stroke-width="1"/><path d="M${60+w-1} 57 L${60+w+8} 44" stroke="${shade}" stroke-width="1"/>`;
+ else ears=`<ellipse cx="${60-w}" cy="58" rx="${dw?5:4}" ry="${dw?7:6.5}" fill="${S}"/><ellipse cx="${60+w}" cy="58" rx="${dw?5:4}" ry="${dw?7:6.5}" fill="${S}"/>`;
+ const cap=(y0,y1,jag)=>{const L=60-w-1,R=60+w+1;return jag?`<path d="M${L} ${y1} C ${L} ${y0-10}, ${R} ${y0-10}, ${R} ${y1} L ${R-4} ${y1-6} L ${R-9} ${y1-1} L ${R-14} ${y1-7} L ${R-19} ${y1-2} L 60 ${y1-8} L ${L+19} ${y1-2} L ${L+14} ${y1-7} L ${L+9} ${y1-1} L ${L+4} ${y1-6} Z" fill="${H}"/>`:`<path d="M${L} ${y1} C ${L} ${y0-10}, ${R} ${y0-10}, ${R} ${y1} C ${R-6} ${y1-12}, ${L+6} ${y1-12}, ${L} ${y1} Z" fill="${H}"/>`};
+ let front='';
+ if(!p.hd){if(hs===0||hs===4)front=cap(top,52,hs===4)+(hs===4?`<path d="M${60-w-2} 46 l-6 8 l8-3 M${60+w+2} 46 l6 8 l-8-3" stroke="${H}" stroke-width="4"/>`:'');
+  else if(hs===1||hs===6)front=cap(top+2,hs===6?44:46,false);
+  else if(hs===2||hs===7)front=cap(top+1,48,true);
+  else if(hs===3)front=cap(top,50,false)+`<g fill="${H}">${[0,1,2,3,4].map(i=>`<ellipse cx="${60+w+3-i}" cy="${66+i*8}" rx="4" ry="5"/>`).join('')}</g>`;
+  else if(hs===8)front=cap(top,50,false)+`<circle cx="60" cy="${top-6}" r="9" fill="${H}"/>`;
+  else if(hs===9)front=`<path d="M${60-w+2} 50 C ${60-w+2} ${top-8}, ${60+w-2} ${top-8}, ${60+w-2} 50" fill="${H}" opacity=".28"/><path d="M52 46 C 52 ${top-12}, 68 ${top-12}, 68 46 Z" fill="${H}"/>`;}
+ const bcol=H;let beard='';
+ if(bd===1)beard=`<path d="M${60-w+2} 62 C ${60-w+4} 82, 50 ${jaw+1}, 60 ${jaw+1} C 70 ${jaw+1}, ${60+w-4} 82, ${60+w-2} 62 C 74 74, 46 74, ${60-w+2} 62 Z" fill="${bcol}" opacity=".35"/>`;
+ if(bd===2)beard=`<path d="M${60-w+2} 62 C ${60-w+4} 84, 50 ${jaw+4}, 60 ${jaw+4} C 70 ${jaw+4}, ${60+w-4} 84, ${60+w-2} 62 C 72 74, 66 77, 60 77 C 54 77, 48 74, ${60-w+2} 62 Z" fill="${bcol}"/>`;
+ if(bd>=3)beard=`<path d="M${60-w} 60 C ${60-w} 90, 48 ${bd===4?110:102}, 60 ${bd===4?112:104} C 72 ${bd===4?110:102}, ${60+w} 90, ${60+w} 60 C 72 76, 66 78, 60 78 C 54 78, 48 76, ${60-w} 60 Z" fill="${bcol}"/>`+(bd===4?`<path d="M54 92 L54 112 M66 92 L66 112" stroke="${shade}" stroke-width="2"/><circle cx="54" cy="104" r="2.2" fill="#c9ccd4"/><circle cx="66" cy="104" r="2.2" fill="#c9ccd4"/>`:'');
+ const must=bd>=2?`<path d="M50 72 C 55 68, 65 68, 70 72 C 65 71, 55 71, 50 72 Z" fill="${bcol}"/>`:'';
+ const eye=(x)=>race==='witcher'?`<ellipse cx="${x}" cy="58" rx="3.4" ry="2.1" fill="${E}"/><ellipse cx="${x}" cy="58" rx=".6" ry="1.8" fill="#111"/>`:`<ellipse cx="${x}" cy="58" rx="3.3" ry="2" fill="#f4f1ea"/><circle cx="${x}" cy="58" r="1.7" fill="${E}"/><circle cx="${x}" cy="58" r=".7" fill="#111"/>`;
+ const brow=fem?1.2:1.8;
+ const hood=p.hd?`<path d="M${60-w-9} 96 C ${60-w-14} 40, 60 20, 60 20 C 60 20, ${60+w+14} 40, ${60+w+9} 96 C ${60+w+2} 72, ${60+w+4} 46, 60 ${top-4} C ${60-w-4} 46, ${60-w-2} 72, ${60-w-9} 96 Z" fill="${C}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`:'';
+ const med=race==='witcher'?`<path d="M50 84 L60 100 L70 84" stroke="#9aa0aa" stroke-width="1.2" fill="none"/><circle cx="60" cy="102" r="6" fill="#b9bec7" stroke="#6b6f78"/><path d="M56 100 l2 -3 l2 2 l2 -2 l2 3 l-2 4 h-4z" fill="#5d616a"/>`:'';
+ return`<svg class="${cls||''}" viewBox="0 0 120 120" role="img" aria-label="Portre"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="58"/></clipPath><radialGradient id="${id}g" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${G}"/><stop offset="1" stop-color="#0d0d0f"/></radialGradient></defs>
+ <g clip-path="url(#${id})"><rect width="120" height="120" fill="url(#${id}g)"/>${back}
+ <path d="M10 124 C 14 96, 38 86, 60 86 C 82 86, 106 96, 110 124 Z" fill="${C}"/><path d="M48 86 L60 100 L72 86" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+ <rect x="${dw?49:52}" y="70" width="${dw?22:16}" height="20" rx="6" fill="${S}"/><rect x="${dw?49:52}" y="78" width="${dw?22:16}" height="6" fill="${shade}"/>
+ ${ears}<path d="${face}" fill="${S}"/>${beard}
+ ${eye(51.5)}${eye(68.5)}<path d="M47 ${52.5} q4.5 -${fem?2.5:2} 9 0 M64 52.5 q4.5 -${fem?2.5:2} 9 0" stroke="${H==='#ece9e2'&&race!=='witcher'?'#8a8580':H}" stroke-width="${brow}" fill="none" stroke-linecap="round"/>
+ <path d="M60 59 L57.5 66.5 Q60 68 62.5 66.5" stroke="${shade}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+ <path d="M${fem?54.5:54} 74 Q60 ${fem?77:76.5} ${fem?65.5:66} 74" stroke="${fem?'#a0524a':'rgba(60,20,20,.6)'}" stroke-width="${fem?2:1.5}" fill="none" stroke-linecap="round"/>${must}
+ ${p.sc?`<path d="M64 47 L72 67" stroke="#b5483f" stroke-width="1.6" stroke-linecap="round"/><path d="M66 52 l3 -1 M68 57 l3 -1 M70 62 l3 -1" stroke="#b5483f" stroke-width="1"/>`:''}
+ ${front}${hood}${med}</g><circle cx="60" cy="60" r="58" fill="none" stroke="#c9ccd4" stroke-width="2.5"/><circle cx="60" cy="60" r="54" fill="none" stroke="#c9ccd433" stroke-width="1"/></svg>`}
+const raceKey=c=>{const r=String(c?.race||'').toLowerCase();return r.startsWith('elf')?'elf':r.startsWith('cüce')||r.startsWith('cuce')?'cuce':r.startsWith('witcher')?'witcher':'insan'};
+function avatar(c,cls){if(c?.img)return`<img class="${cls} av" src="${esc(c.img)}" alt="">`;if(c?.pt)return portraitSvg(c.pt,raceKey(c),c.sex,cls+' av');return`<span class="${cls}" style="background:${tokCol(c)}">${esc(ini(c.name))}</span>`}
+
+/* ================= KARAKTER YARATICI ================= */
+const W=window.WD;
+const r10=()=>d(10);
+const DIF=new Set(['lan','lcs','les','ldw','mon','tac','alc','cra','trp','hex','spe','rma','rit']);
+const DEFS=new Set(Object.values(W.PROFS).map(p=>p.ds));
+const LANGKEY={'Ortak Dil':'lcs','Kadim Dil':'les','Cüce dili':'ldw'};
+const skNm=k=>(SKM[k]?.[1]||k).split(' (')[0];
+const STEPS=[['irk','Irk'],['koken','Köken'],['meslek','Meslek'],['stat','Statlar'],['beceri','Beceriler'],['ekip','Ekipman'],['gorunum','Görünüm'],['ozet','Özet']];
+const WFX={early:[{st:{SPD:-1}},{},{},{},{vig:-1},{sk:{swo:1}},{},{},{st:{REF:-1}},{sk:{wit:1}}],trial:[{st:{EMP:-1,BODY:-1}},{st:{EMP:-1}},{},{st:{EMP:1,DEX:1}}],school:[{},{vig:2},{},{},{}]};
+let B=null,bldCb=null;
+const newB=()=>({step:0,race:'',reg:'kuzey',home:-1,lp:{},prof:'',c5:[],langs:[],stMode:'pt',lvl:70,st:Object.fromEntries(STATS.map(k=>[k,k==='LUCK'?5:6])),pool:[],asg:{},pk:{},pu:{},gear:[],coin:null,name:'',sex:'e',age:'',col:'#7fb0a0',pt:randPt('insan','e'),img:'',story:'',seen:{}});
+const homeEntry=()=>B.home>=0?W.HOMES[B.reg]?.list[B.home]:null;
+const homeLang=()=>{const h=homeEntry();return h?W.homeLang(B.reg,h[0]):(B.race==='cuce'?'Cüce dili':B.race==='elf'?'Kadim Dil':'Ortak Dil')};
+function fx(){const o={st:{},sk:{},vig:0};const add=f=>{if(!f)return;for(const k in f.st||{})o.st[k]=(o.st[k]||0)+f.st[k];for(const k in f.sk||{})o.sk[k]=(o.sk[k]||0)+f.sk[k];o.vig+=f.vig||0};
+ const R=W.RACES[B.race];if(R)add({st:R.st,sk:R.sk});const h=homeEntry();if(h)add({sk:{[h[1]]:1}});
+ const w=B.lp.w;if(B.race==='witcher'&&w){add(WFX.early[w.early]);add(WFX.trial[w.trial]);add(WFX.school[w.school])}return o}
+const baseSt=k=>B.stMode==='pt'?B.st[k]:(B.asg[k]!=null?B.pool[B.asg[k]]:0);
+function finalSt(){const f=fx().st,o={};STATS.forEach(k=>{let v=(baseSt(k)||0)+(f[k]||0);if(k==='EMP'&&B.race==='witcher')v=Math.min(6,v);o[k]=Math.max(1,v)});return o}
+const ptUsed=()=>STATS.reduce((a,k)=>a+(B.st[k]||0),0);
+function pkgKeys(){const P=W.PROFS[B.prof];if(!P)return[];const out=[P.ds];P.sk.forEach(k=>{if(k==='LANG1')out.push(B.langs[0]||'?L0');else if(k==='LANG2')out.push(B.langs[0]||'?L0',B.langs[1]||'?L1');else if(k==='COMBAT5'){for(let i=0;i<5;i++)out.push(B.c5[i]||'?C'+i)}else out.push(k)});return out}
+const cost=(k,v)=>(v||0)*(DIF.has(k)?2:1);
+const pkUsed=()=>pkgKeys().filter(k=>k[0]!=='?').reduce((a,k)=>a+cost(k,B.pk[k]),0);
+const puPool=()=>{const f=finalSt();return f.INT+f.REF};
+const puUsed=()=>Object.keys(B.pu).reduce((a,k)=>a+cost(k,B.pu[k]),0);
+const hlKey=()=>LANGKEY[homeLang()];
+const puList=()=>{const pk=new Set(pkgKeys());return SK.map(s=>s[0]).filter(k=>!pk.has(k)&&!DEFS.has(k)&&k!=='lan'&&k!==hlKey())};
+function finalSkills(){const f=fx().sk,pk=pkgKeys().filter(k=>k[0]!=='?'),out={};
+ pk.forEach(k=>{out[k]=(B.pk[k]||0)+(f[k]||0)});Object.keys(B.pu).forEach(k=>{if(B.pu[k])out[k]=(out[k]||0)+B.pu[k]+(pk.includes(k)?0:(f[k]||0))});
+ Object.keys(f).forEach(k=>{if(out[k]==null&&f[k]>0)out[k]=f[k]});const hl=hlKey();if(hl)out[hl]=Math.max(out[hl]||0,8);
+ return SK.map(s=>s[0]).filter(k=>out[k]>0).map(k=>({k,v:out[k]}))}
+function rollPool(){B.pool=Array.from({length:9},()=>{let v;do v=r10();while(v<=2);return v});B.asg={}}
+/* yaşam yolu */
+function rollEvent(){const r=r10();
+ if(r<=4){const g=r10()%2===0,i=r10()-1,e={t:g?'f':'m',i,s:r10()-1};if(i===0)e.c=r10()*100;if(!g&&i===1)e.mo=r10();return e}
+ if(r<=7)return r10()%2===0?{t:'a',g:r10(),p:r10()-1,m:r10()-1,c:r10()-1,w:r10()-1}:{t:'e',g:r10(),p:r10()-1,c:r10()-1,who:r10()%2===0,pw:r10()-1,es:r10()-1};
+ const k=W.ROMANCE.kind(r10());return{t:'r',k,i:r10()-1}}
+function evText(e){const gn=g=>g%2?'erkek':'kadın';
+ if(e.t==='f'){const F=W.FORTUNE[e.i];let x=F[1];if(e.c)x+=` (${e.c} kron)`;if(F[2]==='pet')x=`Vahşi doğada ${W.SUB.pet[e.s]} evcilleştirdin.`;return['Talih: '+F[0],x]}
+ if(e.t==='m'){const M=W.MISFORTUNE[e.i];let x=M[1];const s=M[2];if(s==='debt')x=`${e.c} kron borca battın.`;else if(s==='months')x=`${e.mo} ay hapis yattın (suçlu ya da masum).`;else if(W.SUB[s])x=M[0]+': '+W.SUB[s][e.s]+'.';return['Talihsizlik: '+M[0],x]}
+ if(e.t==='a')return['Dost: '+W.ALLY.pos[e.p]+` (${gn(e.g)})`,`${W.ALLY.met[e.m][0].toUpperCase()+W.ALLY.met[e.m].slice(1)}. Yakınlık: ${W.ALLY.close[e.c]}. Şu an: ${W.ALLY.where[e.w]}.`];
+ if(e.t==='e')return['Düşman: '+W.ENEMY.pos[e.p]+` (${gn(e.g)})`,`${e.who?'Sana haksızlık edildi':'Sen ona haksızlık ettin'}: ${W.ENEMY.cause[e.c]}. Güç: ${W.ENEMY.power[e.pw]}. Durum: ${W.ENEMY.esc[e.es]}.`];
+ if(e.t==='r'){if(e.k==='mutlu')return['Aşk: mutlu bir ilişki',W.ROMANCE.mutlu];if(e.k==='sefahat')return['Aşk: sefahat',W.ROMANCE.sefahat];return[e.k==='trajedi'?'Aşk: romantik trajedi':'Aşk: sorunlu bir aşk',W.ROMANCE[e.k][e.i]]}
+ return['','']}
+const LP={
+ fam(){B.lp.famOk=r10()%2===0;B.lp.famFate=B.lp.famOk?null:r10()-1},
+ par(){B.lp.parOk=r10()%2===0;B.lp.parFate=B.lp.parOk?null:r10()-1;B.lp.which=W.WHICHPARENT(r10())},
+ stat(){B.lp.famStat=r10()-1},friend(){B.lp.friend=r10()-1},
+ sibs(){const n=W.SIB.count(B.race,B.reg,r10());B.lp.sibs=Array.from({length:n},()=>({g:r10(),a:r10(),f:r10()-1,p:r10()-1}))},
+ ev(){const n=Math.min(12,Math.floor((+B.age||0)/10));B.lp.ev=Array.from({length:n},rollEvent)},
+ style(){B.lp.style={c:r10()-1,p:r10()-1,h:r10()-1,a:r10()-1};B.pt.hs=B.lp.style.h},
+ val(){B.lp.val={p:r10()-1,v:r10()-1,f:r10()-1}},
+ w(){B.lp.w={taken:W.WITCHER.takenRoll(r10()),school:W.WITCHER.schoolRoll(r10()),early:r10()-1,trial:W.WITCHER.trialRoll(r10())}},
+ home(){const L=W.HOMES[B.reg].list;B.home=Math.floor(Math.random()*L.length)}};
+function lpAll(){if(B.home<0)LP.home();if(B.race==='witcher')LP.w();LP.fam();LP.par();LP.stat();LP.friend();LP.sibs();LP.ev();LP.style();LP.val()}
+function lpLines(){const L=[],reg=B.reg,h=homeEntry(),lp=B.lp,Wt=W.WITCHER;
+ if(h)L.push(['Memleket',`${h[0]}, ${W.HOMES[reg].n}. Ana dil: ${homeLang()}. Memleket becerisi: +1 ${skNm(h[1])}.`]);
+ if(B.race==='witcher'&&lp.w){const w=lp.w;L.push(['Witcher okulu',`${Wt.school[w.school][0]}: ${Wt.school[w.school][1]}`]);L.push(['Alınış',`${Wt.taken[w.taken][0]} alındın. ${Wt.taken[w.taken][1]}`]);L.push(['İlk eğitim',`${Wt.early[w.early][0]}: ${Wt.early[w.early][1]}`]);L.push(['Sınavlar',`${Wt.trials[w.trial][0]}: ${Wt.trials[w.trial][1]}`])}
+ const lr=reg==='yasli'?'yasli':reg;
+ if(lp.famOk!=null)L.push(['Aile',lp.famOk?'Ailen hayatta ve bir arada.':W.FAMFATE[lr][lp.famFate]]);
+ if(lp.parOk!=null)L.push(['Ebeveynler',lp.parOk?'Ebeveynlerin hayatta.':`${lp.which==='İkisi de'?'İki ebeveynin de etkilendi':lp.which+' etkilendi'}: ${W.PARFATE[lr][lp.parFate]}`]);
+ if(lp.famStat!=null){const s=W.FAMSTAT[lr][lp.famStat];L.push(['Aile durumu',`${s[0]}. ${s[1]}`])}
+ if(lp.friend!=null){const f=W.FRIEND[lr][lp.friend];L.push(['En etkili dost',`${f[0]}: ${f[1]}`])}
+ if(lp.sibs)L.push(['Kardeşler',lp.sibs.length?lp.sibs.map(s=>`${W.SIB.age(s.a)} ${W.SIB.gender(s.g).toLowerCase()} kardeş, ${W.SIB.pers[s.p].toLowerCase()}; ${W.SIB.feel[s.f].toLowerCase()}`).join(' · '):'Tek çocuksun.']);
+ (lp.ev||[]).forEach((e,i)=>{const t=evText(e);L.push([`${(i+1)*10} yaşına kadar · ${t[0]}`,t[1]])});
+ if(lp.style){const s=lp.style,T=W.STYLE;L.push(['Tarz',`${T.cloth[s.c]}, ${T.hair[s.h].toLowerCase()} saç, ${T.aff[s.a].toLowerCase()}. Kişilik: ${T.pers[s.p].toLowerCase()}.`])}
+ if(lp.val){const v=lp.val,T=W.VALUES;L.push(['Değerler',`En değer verdiğin kişi: ${T.person[v.p].toLowerCase()}. En değer verdiğin şey: ${T.value[v.v].toLowerCase()}. İnsanlar hakkında: ${T.feel[v.f].toLowerCase()}.`])}
+ return L}
+function lpItems(){const lp=B.lp,lr=B.reg,o=[];if(lp.famStat!=null)o.push(W.FAMSTAT[lr][lp.famStat][2]);if(lp.friend!=null)o.push(W.FRIEND[lr][lp.friend][2]+' (dostundan hatıra)');
+ (lp.ev||[]).forEach(e=>{if(e.t==='f'&&e.i===6)o.push('Evcil: '+W.SUB.pet[e.s]);if(e.t==='f'&&e.i===8)o.push('Kutsal sembol (o inançtan olanlara Karizma +2)')});return o}
+const jackpot=()=>(B.lp.ev||[]).reduce((a,e)=>a+(e.t==='f'&&e.i===0?e.c:0),0);
+const coinTotal=()=>B.coin?B.coin.v+jackpot():jackpot();
+/* doğrulama */
+function stepErr(i){const k=STEPS[i][0],P=W.PROFS[B.prof];
+ if(k==='irk')return B.race?'':'Bir ırk seç.';
+ if(k==='koken')return B.home>=0?'':'Memleketini seç ya da zar at.';
+ if(k==='meslek'){if(!P)return'Bir meslek seç.';if(P.races&&!P.races.includes(B.race))return`${P.n} bu ırkla seçilemez.`;if(W.RACES[B.race]?.onlyProf&&W.RACES[B.race].onlyProf!==B.prof)return'Witcher ırkı yalnızca Witcher mesleğiyle oynanır.';
+  if(pkgKeys().some(k=>k[0]==='?'))return'Meslek paketindeki seçimleri tamamla.';return''}
+ if(k==='stat'){if(B.stMode==='pt'){const u=ptUsed();return u>B.lvl?`${u-B.lvl} puan fazla harcandı.`:''}return STATS.every(s=>B.asg[s]!=null)?'':'Her stata bir zar değeri ata.'}
+ if(k==='beceri'){const ks=pkgKeys().filter(x=>x[0]!=='?');if(ks.some(x=>!(B.pk[x]>=1)))return'Meslek paketindeki her beceriye en az 1 puan ver.';if(pkUsed()>44)return'Meslek puanı aşıldı.';if(puUsed()>puPool())return'Ek beceri puanı aşıldı.';return''}
+ if(k==='ekip')return P&&B.gear.length>P.pick?`En fazla ${P.pick} eşya seçebilirsin.`:'';
+ if(k==='gorunum')return B.name.trim()?'':'Karakterine bir ad ver.';
+ if(k==='ozet'){for(let j=0;j<STEPS.length-1;j++){const e=stepErr(j);if(e)return`${STEPS[j][1]}: ${e}`}return''}return''}
+function stepWarn(i){const k=STEPS[i][0],P=W.PROFS[B.prof];
+ if(k==='stat'&&B.stMode==='pt'&&ptUsed()<B.lvl)return`${B.lvl-ptUsed()} puan harcanmadı.`;
+ if(k==='beceri'){const a=44-pkUsed(),b=puPool()-puUsed();if(a>0||b>0)return[a>0?`${a} meslek puanı`:'',b>0?`${b} ek beceri puanı`:''].filter(Boolean).join(' ve ')+' harcanmadı.'}
+ if(k==='ekip'&&P){if(B.gear.length<P.pick)return`${P.pick-B.gear.length} eşya daha seçebilirsin.`;if(!B.coin)return'Başlangıç paranı atmadın.'}return''}
+/* çizim */
+const raceIcon=k=>({insan:'<path d="M20 6 L30 12 V22 C30 29 25 33 20 35 C15 33 10 29 10 22 V12 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 12 V29 M14 19 H26" stroke="currentColor" stroke-width="2"/>',
+ elf:'<path d="M20 5 C30 12 31 26 20 35 C9 26 10 12 20 5 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 9 V33 M20 16 L26 12 M20 22 L27 18 M20 16 L14 12 M20 22 L13 18" stroke="currentColor" stroke-width="1.6"/>',
+ cuce:'<path d="M10 14 H24 V22 H10 Z M24 16 H30 V20 H24 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 22 V35" stroke="currentColor" stroke-width="3"/>',
+ witcher:'<path d="M8 12 L15 16 L20 8 L25 16 L32 12 L28 27 L20 33 L12 27 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="21" r="1.8" fill="currentColor"/><circle cx="24" cy="21" r="1.8" fill="currentColor"/>'})[k];
+const profIcon=k=>({ozan:'<path d="M14 8 V28 M14 8 L28 5 V25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="28" r="3.5" fill="currentColor"/><circle cx="25" cy="25" r="3.5" fill="currentColor"/>',zanaatkar:'<path d="M8 30 L22 16" stroke="currentColor" stroke-width="3"/><path d="M18 10 L30 10 L30 18 L22 18 Z" fill="currentColor"/>',suclu:'<path d="M8 18 C12 12 28 12 32 18 C28 24 12 24 8 18 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="18" r="2.5" fill="currentColor"/><circle cx="25" cy="18" r="2.5" fill="currentColor"/>',doktor:'<path d="M17 8 H23 V15 H30 V21 H23 V28 H17 V21 H10 V15 H17 Z" fill="none" stroke="currentColor" stroke-width="2"/>',buyucu:'<path d="M20 4 L23 15 L34 15 L25 22 L28 33 L20 26 L12 33 L15 22 L6 15 L17 15 Z" fill="none" stroke="currentColor" stroke-width="2"/>',asker:'<path d="M20 5 L31 10 V19 C31 27 26 32 20 35 C14 32 9 27 9 19 V10 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 18 L26 18 M20 12 V28" stroke="currentColor" stroke-width="2"/>',tuccar:'<circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 12 V28 M16 16 H23 C26 16 26 20 23 20 H17 C14 20 14 24 17 24 H24" fill="none" stroke="currentColor" stroke-width="1.8"/>',rahip:'<circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 4 V10 M20 30 V36 M4 20 H10 M30 20 H36 M9 9 L13 13 M27 27 L31 31 M31 9 L27 13 M13 27 L9 31" stroke="currentColor" stroke-width="2"/>',witcher:'<path d="M8 12 L15 16 L20 8 L25 16 L32 12 L28 27 L20 33 L12 27 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="21" r="1.8" fill="currentColor"/><circle cx="24" cy="21" r="1.8" fill="currentColor"/>'})[k];
+const ico=(p,cls)=>`<svg class="${cls||'bico'}" viewBox="0 0 40 40" aria-hidden="true">${p}</svg>`;
+const sel=(act,list,cur,ph)=>`<select data-b="${act}">${ph!=null?`<option value="">${esc(ph)}</option>`:''}${list.map((t,i)=>`<option value="${i}"${+cur===i&&cur!=null&&cur!==''?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const dieBtn=(act,title)=>`<button class="s dieb" data-b="roll" data-k="${act}" title="${esc(title||'Zar at')}" aria-label="${esc(title||'Zar at')}">🎲</button>`;
+function rIrk(){const R=W.RACES;return`<p class="lead">Irkın, yeteneklerini ve insanların sana nasıl davrandığını belirler. Witcher seçersen mesleğin de Witcher olur.</p>
+ <div class="bgrid">${Object.keys(R).map(k=>`<button class="bcard ${B.race===k?'on':''}" data-b="race" data-k="${k}" style="--ac:${R[k].col}" aria-pressed="${B.race===k}">${ico(raceIcon(k))}<b>${esc(R[k].n)}</b><span class="mut">${esc(R[k].sub)}</span></button>`).join('')}</div>
+ ${B.race?`<div class="card bdet"><h3>${esc(R[B.race].n)}</h3><p class="mut">${esc(R[B.race].lore)}</p><div class="perks">${R[B.race].perks.map(p=>`<div class="perk"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div>`:''}
+ <details class="card"><summary>Toplumsal konum tablosu</summary><div class="tblw"><table class="btbl"><tr><th>Bölge</th>${W.STANDING.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${W.STANDING.rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="sd-${v==='Eşit'?'ok':v==='Hoş görülen'?'mid':'bad'}">${v}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">${esc(W.STANDING.note)} (Kitap s.21)</p></details>`}
+function lpRow(title,act,inner,txt){return`<div class="lprow"><div class="lph"><b>${title}</b>${act?dieBtn(act,title+' için zar at'):''}</div>${inner?`<div class="lpi">${inner}</div>`:''}${txt?`<p class="lpt">${txt}</p>`:''}</div>`}
+function rKoken(){const lr=B.reg,lp=B.lp,H=W.HOMES,nonH=B.race!=='insan'&&B.race!=='witcher';const h=homeEntry();
+ const regs=Object.keys(H).filter(k=>!H[k].nonHuman||nonH);
+ let o=`<div class="row" style="justify-content:space-between;align-items:center"><p class="lead" style="margin:0">Kitap, yaşam yolunu önce zar atarak denemeni öneriyor. Beğenmediğin sonucu listeden değiştirebilirsin.</p><button class="p" data-b="lpall">🎲 Tüm yaşam yolunu at</button></div>`;
+ o+=`<div class="card">${lpRow('Memleket','home',`<div class="seg">${regs.map(k=>`<button data-b="reg" data-k="${k}" aria-pressed="${lr===k}">${H[k].n}</button>`).join('')}</div>${sel('home',H[lr].list.map(x=>`${x[0]} (+1 ${skNm(x[1])})`),B.home<0?'':B.home,'Memleket seç…')}`,h?`Ana dilin <b>${homeLang()}</b> (+8). ${esc(h[0])} sana kalıcı <b>+1 ${esc(skNm(h[1]))}</b> verir.`:'')}</div>`;
+ if(B.race==='witcher'){const w=lp.w||{},Wt=W.WITCHER;o+=`<div class="card"><div class="row" style="justify-content:space-between"><h3>Witcher yaşam yolu</h3><button class="s" data-b="roll" data-k="w">🎲 Hepsini at</button></div>
+  ${lpRow('Okul','',sel('w.school',Wt.school.map(x=>x[0]),w.school,'Okul seç…'),w.school!=null?esc(Wt.school[w.school][1]):'')}
+  ${lpRow('Ne zaman alındın?','',sel('w.taken',Wt.taken.map(x=>x[0]+' '+x[2]),w.taken,'Seç…'),w.taken!=null?esc(Wt.taken[w.taken][1]):'')}
+  ${lpRow('İlk eğitim','',sel('w.early',Wt.early.map(x=>x[0]),w.early,'Seç…'),w.early!=null?esc(Wt.early[w.early][1]):'')}
+  ${lpRow('Sınavlar','',sel('w.trial',Wt.trials.map(x=>x[0]),w.trial,'Seç…'),w.trial!=null?esc(Wt.trials[w.trial][1]):'')}
+  <p class="note">Stat ve beceri etkileri (ör. -1 REF, +1 Kılıç) otomatik uygulanır. Witcherlar 50-260 yaşındadır. Aşağıdaki aile tabloları, alındığın ailenin geçmişini anlatır.</p></div>`}
+ o+=`<div class="card"><h3>Aile</h3>
+  ${lpRow('Ailen','fam',sel('famOk',['Hayatta ve bir arada','Ailenin başına bir şey geldi'],lp.famOk==null?'':lp.famOk?0:1,'Seç…')+(lp.famOk===false?sel('famFate',W.FAMFATE[lr].map((t,i)=>`${i+1}. `+t.slice(0,60)+'…'),lp.famFate,'Ne oldu?'):''),lp.famOk===false&&lp.famFate!=null?esc(W.FAMFATE[lr][lp.famFate]):'')}
+  ${lpRow('Ebeveynler','par',sel('parOk',['Hayattalar','Başlarına bir şey geldi'],lp.parOk==null?'':lp.parOk?0:1,'Seç…')+(lp.parOk===false?sel('parFate',W.PARFATE[lr].map((t,i)=>`${i+1}. `+t.slice(0,60)+'…'),lp.parFate,'Ne oldu?'):''),lp.parOk===false&&lp.parFate!=null?`<b>${esc(lp.which||'')}</b> · ${esc(W.PARFATE[lr][lp.parFate])}`:'')}
+  ${lpRow('Aile durumu','stat',sel('famStat',W.FAMSTAT[lr].map(x=>x[0]),lp.famStat,'Seç…'),lp.famStat!=null?`${esc(W.FAMSTAT[lr][lp.famStat][1])} <span class="chip">Eşya: ${esc(W.FAMSTAT[lr][lp.famStat][2])}</span>`:'')}
+  ${lpRow('En etkili dost','friend',sel('friend',W.FRIEND[lr].map(x=>x[0]),lp.friend,'Seç…'),lp.friend!=null?`${esc(W.FRIEND[lr][lp.friend][1])} <span class="chip">Hatıra: ${esc(W.FRIEND[lr][lp.friend][2])}</span>`:'')}
+  ${lpRow('Kardeşler','sibs','',lp.sibs?(lp.sibs.length?`<span class="sibs">${lp.sibs.map(s=>`<span class="chip">${W.SIB.age(s.a)} ${W.SIB.gender(s.g).toLowerCase()} · ${W.SIB.pers[s.p]} · ${W.SIB.feel[s.f]}</span>`).join('')}</span>`:'Tek çocuksun.'):'Kardeşlerini görmek için zar at.')}
+ </div>`;
+ o+=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Hayatındaki olaylar</h3><span class="row" style="align-items:center"><label for="bAge" style="margin:0">Yaş</label><input id="bAge" data-b="age" type="number" min="10" max="400" value="${esc(B.age)}" style="width:80px">${dieBtn('ev','Olayları at')}</span></div>
+  <p class="note">Yaşadığın her tam 10 yıl için bir olay atılır (en fazla 12). 1-4 talih ya da talihsizlik, 5-7 dost ya da düşman, 8-10 aşk.</p>
+  <div class="evs">${(lp.ev||[]).map((e,i)=>{const t=evText(e);return`<div class="ev ev-${e.t}"><div class="evh"><span class="chip">${(i+1)*10}</span><b>${esc(t[0])}</b><span style="margin-left:auto" class="row"><button class="s" data-b="evre" data-i="${i}" aria-label="Bu olayı yeniden at">🎲</button><button class="s" data-b="evdel" data-i="${i}" aria-label="Olayı sil">×</button></span></div><p>${esc(t[1])}</p></div>`}).join('')||'<p class="mut">Henüz olay yok.</p>'}</div>
+  ${(lp.ev||[]).length<12?'<button class="s" data-b="evadd">+ Bir olay daha at</button>':''}</div>`;
+ const st=lp.style||{},va=lp.val||{},T=W.STYLE,V=W.VALUES;
+ o+=`<div class="card"><div class="row" style="justify-content:space-between"><h3>Tarz ve değerler</h3><span class="row">${dieBtn('style','Tarzı at')}${dieBtn('val','Değerleri at')}</span></div>
+  <div class="g4">${[['Giyim','style.c',T.cloth,st.c],['Kişilik','style.p',T.pers,st.p],['Saç','style.h',T.hair,st.h],['Süs','style.a',T.aff,st.a],['Değer verdiğin kişi','val.p',V.person,va.p],['Değer verdiğin şey','val.v',V.value,va.v],['İnsanlar hakkında','val.f',V.feel,va.f]].map(x=>`<div><label>${x[0]}</label>${sel(x[1],x[2],x[3],'—')}</div>`).join('')}</div></div>`;
+ return o}
+function rMeslek(){const P=W.PROFS,R=W.RACES[B.race];
+ let o=`<p class="lead">Mesleğin ne iş yaptığını, beceri paketini, başlangıç eşyanı ve yalnızca o mesleğe özgü <b>tanımlayıcı beceriyi</b> belirler.</p><div class="bgrid pgrid">${Object.keys(P).map(k=>{const p=P[k],lock=(p.races&&B.race&&!p.races.includes(B.race))||(R?.onlyProf&&R.onlyProf!==k);
+  return`<button class="bcard ${B.prof===k?'on':''} ${lock?'lock':''}" data-b="prof" data-k="${k}" ${lock?'aria-disabled="true"':''} aria-pressed="${B.prof===k}">${ico(profIcon(k))}<b>${p.n}</b><span class="mut">${esc(skNm(p.ds))}${p.vig?` · Vigor ${p.vig}`:''}</span>${lock?'<span class="lockm">Bu ırkla olmaz</span>':''}</button>`}).join('')}</div>`;
+ const p=P[B.prof];if(p){const hl=hlKey();
+  o+=`<div class="card bdet"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${p.n} <span class="mut" style="font-family:inherit;font-size:13px">${p.en}</span></h3><span class="chip">Başlangıç parası: ${p.coin} × 2d6 kron</span></div>
+   <p class="quote">${esc(p.q)}</p><p>${esc(p.d)}</p>
+   <div class="perk def"><b>Tanımlayıcı beceri · ${esc(skNm(p.ds))}</b><span>${esc(p.dsd)}</span></div>
+   ${p.magic?`<div class="perk"><b>Büyü · Vigor ${p.vig}</b><span>${esc(p.magic)}</span></div>`:''}
+   <h3 style="margin-top:12px">Beceri paketi</h3><div class="chips">${p.sk.map(k=>k==='LANG1'?'<span class="chip hl2">1 dil seç</span>':k==='LANG2'?'<span class="chip hl2">2 dil seç</span>':k==='COMBAT5'?'<span class="chip hl2">5 savaş becerisi seç</span>':`<span class="chip">${esc(skNm(k))}</span>`).join('')}</div>`;
+  if(p.sk.includes('LANG1')||p.sk.includes('LANG2')){const n=p.sk.includes('LANG2')?2:1;const opts=W.LANGS.filter(l=>l[0]!==hl);
+   o+=`<div class="pickrow"><b>Dil seçimi (${B.langs.length}/${n})</b><div class="chips">${opts.map(l=>`<button class="tag ${B.langs.includes(l[0])?'on':''}" data-b="lang" data-k="${l[0]}" aria-pressed="${B.langs.includes(l[0])}">${l[1]}</button>`).join('')}</div>${opts.length<n?'<p class="note">Ana dilin dışında yeterli dil yok; eksik kalan seçim boş geçilebilir.</p>':''}</div>`}
+  if(p.sk.includes('COMBAT5'))o+=`<div class="pickrow"><b>Savaş becerileri (${B.c5.length}/5)</b><div class="chips">${W.COMBAT.map(k=>`<button class="tag ${B.c5.includes(k)?'on':''}" data-b="c5" data-k="${k}" aria-pressed="${B.c5.includes(k)}">${esc(skNm(k))}</button>`).join('')}</div></div>`;
+  o+=`<h3 style="margin-top:12px">Başlangıç eşyası (${p.pick} seç)</h3><div class="chips">${p.gear.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</div>${p.fixed?`<p class="note">Her witcherın yanında: ${p.fixed.join(', ')}.</p>`:''}</div>`}
+ return o}
+function rStat(){const f=fx().st,fs=finalSt(),D=derived({st:fs}),R=W.RACES[B.race];
+ let o=`<p class="lead">Statlar karakterinin doğuştan gelen yetenekleridir. DM'in belirlediği oyun türüne göre puan dağıt ya da zarla belirle.</p>
+ <div class="seg"><button data-b="stmode" data-k="pt" aria-pressed="${B.stMode==='pt'}">Puan dağıt</button><button data-b="stmode" data-k="roll" aria-pressed="${B.stMode==='roll'}">Zar at (9 × 1d10)</button></div>`;
+ if(B.stMode==='pt'){const u=ptUsed();o+=`<div class="row" style="align-items:center;margin-top:10px"><label style="margin:0">Oyun türü</label><div class="seg">${W.LEVELS.map(l=>`<button data-b="lvl" data-k="${l[0]}" aria-pressed="${B.lvl===l[0]}">${l[1]} (${l[0]})</button>`).join('')}</div><span class="pts ${u>B.lvl?'bad':u===B.lvl?'ok':''}">${u} / ${B.lvl} puan</span></div>`}
+ else o+=`<div class="row" style="align-items:center;margin-top:10px"><button class="s" data-b="pool">🎲 ${B.pool.length?'Yeniden at':'Zarları at'}</button><span class="pool">${B.pool.map((v,i)=>`<span class="pv ${Object.values(B.asg).includes(i)?'used':''}">${v}</span>`).join('')}</span><span class="note">1 ve 2 gelen zarlar yeniden atılır.</span></div>`;
+ o+=`<div class="stgrid">${STATS.map(k=>{const b=baseSt(k)||0,m=f[k]||0;const used=Object.entries(B.asg).filter(([s])=>s!==k).map(([,i])=>i);
+  return`<div class="stc"><div class="stt"><b>${k}</b><span>${W.STATN[k][0]}</span></div><div class="stv">${fs[k]}</div>${m?`<div class="stm ${m>0?'up':'dn'}">${m>0?'+':''}${m} ${B.race==='witcher'?'witcher':esc(R?.n||'')}</div>`:''}
+   ${B.stMode==='pt'?`<div class="pm"><button class="s" data-b="st-" data-k="${k}" aria-label="${k} azalt" ${b<=2?'disabled':''}>−</button><span>${b}</span><button class="s" data-b="st+" data-k="${k}" aria-label="${k} artır" ${b>=10||ptUsed()>=B.lvl||(k==='EMP'&&B.race==='witcher'&&fs.EMP>=6)?'disabled':''}>+</button></div>`
+   :`<select data-b="asg" data-k="${k}" aria-label="${k} değeri"><option value="">—</option>${B.pool.map((v,i)=>used.includes(i)?'':`<option value="${i}"${B.asg[k]===i?' selected':''}>${v}</option>`).join('')}</select>`}
+   <div class="note">${W.STATN[k][1]}</div></div>`}).join('')}</div>
+ <div class="card"><h3>Türetilmiş değerler</h3><div class="dgrid">${[['HP',D.hp],['STA',D.sta],['REC',D.rec],['Stun',D.stun],['Yara eşiği',D.wt],['Resolve',D.res],['Koşu',D.run+' m'],['Sıçrama',D.leap+' m'],['Taşıma',D.enc+(R?.enc||0)],['Yumruk',punch(fs.BODY)],['Tekme',kick(fs.BODY)],['Yakın dövüş bonusu',meleeB(fs.BODY)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+ <p class="note">Statlar 2 ile 10 arasında dağıtılır; ırk bonusları 10'u geçebilir. 1-2 beceriksiz, 3-4 sıradan, 5-6 yetkin, 7-8 kahramanca, 9-10 inanılmaz.</p></div>`;return o}
+const BODYT=[[2,'1d6-4','1d6','-4'],[4,'1d6-2','1d6+2','-2'],[6,'1d6','1d6+4','+0'],[8,'1d6+2','1d6+6','+2'],[10,'1d6+4','1d6+8','+4'],[12,'1d6+6','1d6+10','+6'],[99,'1d6+8','1d6+12','+8']];
+const bodyRow=b=>BODYT.find(r=>b<=r[0]);const punch=b=>bodyRow(b)[1],kick=b=>bodyRow(b)[2],meleeB=b=>bodyRow(b)[3];
+function skRow(k,pts,pool,max){const left=pool==='pk'?44-pkUsed():puPool()-puUsed(),f=fx().sk,fs=finalSt(),bon=f[k]||0,v=pts||0,stat=SKM[k]?.[2],ph=k[0]==='?';
+ if(ph)return`<div class="skb ph"><span>Seçilmedi</span><span class="mut">Meslek adımında seç</span></div>`;
+ const isDef=DEFS.has(k);
+ return`<div class="skb ${isDef?'def':''}"><div class="skn"><b>${esc(skNm(k))}${DIF.has(k)?' <span class="chip" title="Her seviye 2 puan">×2</span>':''}${isDef?' <span class="chip hl2">Tanımlayıcı</span>':''}</b><span class="mut">${stat} ${fs[stat]}</span></div>
+  <div class="pm"><button class="s" data-b="${pool}-" data-k="${k}" aria-label="${esc(skNm(k))} azalt" ${v<=0?'disabled':''}>−</button><span>${v}</span><button class="s" data-b="${pool}+" data-k="${k}" aria-label="${esc(skNm(k))} artır" ${v>=max||left<cost(k,1)?'disabled':''}>+</button></div>
+  <div class="skt">${bon?`<span class="stm up">+${bon}</span>`:''}<b title="Stat + beceri">+${fs[stat]+v+bon}</b></div></div>`}
+function rBeceri(){const pk=pkgKeys(),a=44-pkUsed(),b=puPool()-puUsed(),hl=hlKey();
+ let o=`<p class="lead">Meslek paketindeki 11 beceriye 44 puan dağıt; her birine en az 1 ver. Sonra INT + REF kadar puanla ek beceriler al. Başlangıçta hiçbir beceri 6'yı geçemez; ×2 işaretli zor beceriler seviye başına 2 puan ister.</p>
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Meslek paketi</h3><span class="pts ${a<0?'bad':a===0?'ok':''}">${a} / 44 puan kaldı</span></div><div class="sklist">${pk.map(k=>skRow(k,B.pk[k],'pk',6)).join('')}</div></div>
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Ek beceriler</h3><span class="pts ${b<0?'bad':b===0?'ok':''}">${b} / ${puPool()} puan kaldı</span></div>
+  <p class="note">Ana dilin (${homeLang()}) zaten +8. Irk ve memleket bonusları yeşil gösterilir.</p>
+  ${STATS.filter(s=>s!=='LUCK').map(s=>{const ks=puList().filter(k=>SKM[k][2]===s);return ks.length?`<h4>${W.STATN[s][0]} (${s})</h4><div class="sklist">${ks.map(k=>skRow(k,B.pu[k],'pu',6)).join('')}</div>`:''}).join('')}</div>`;return o}
+function rEkip(){const P=W.PROFS[B.prof];if(!P)return'<p class="mut">Önce meslek seç.</p>';const it=lpItems();
+ return`<p class="lead">Meslek listenden ${P.pick} eşya seç. Silahlar ve zırhlar kâğıdına otomatik eklenir.</p>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>${P.n} eşyası</h3><span class="pts ${B.gear.length===P.pick?'ok':''}">${B.gear.length} / ${P.pick}</span></div>
+ <div class="gear">${P.gear.map((g,i)=>{const on=B.gear.includes(i),wp=W.WEAPONS.find(w=>w[0]===W.GEARMAP[g]),ar=W.ARMOR.find(a=>a[0]===W.ARMORMAP[g]);
+  return`<button class="gi ${on?'on':''}" data-b="gear" data-i="${i}" aria-pressed="${on}" ${!on&&B.gear.length>=P.pick?'disabled':''}><b>${esc(g)}</b>${wp?`<span class="mut">⚔ ${wp[1]} · ${esc(skNm(wp[2]))}</span>`:ar?`<span class="mut">🛡 SP ${ar[2]}</span>`:''}</button>`}).join('')}</div>
+ ${P.fixed?`<h4>Witcher donanımı</h4><div class="chips">${P.fixed.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</div>`:''}
+ ${it.length?`<h4>Yaşam yolundan gelenler</h4><div class="chips">${it.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</div>`:''}</div>
+ <div class="card coin"><div><h3>Başlangıç parası</h3><p class="mut">${P.coin} kron × 2d6${jackpot()?` · yaşam yolundan +${jackpot()} kron`:''}</p></div>
+  <div class="row" style="align-items:center">${B.coin?`<span class="dice2">${B.coin.r.map(v=>`<span>${v}</span>`).join('')}</span><b class="big2">${coinTotal()} kron</b>`:''}<button class="${B.coin?'s':'p'}" data-b="coin">🎲 ${B.coin?'Yeniden at':'Parayı at'}</button></div></div>`}
+function rGorunum(){const p=B.pt,nm=W.NAMES[B.race==='witcher'?'witcher':B.race==='elf'?'elf':B.race==='cuce'?'cuce':B.home>=0&&homeEntry()[0]==='Skellige'?'skellige':B.reg==='nilf'?'nilf':'kuzey'];
+ const sw=(lbl,key,arr)=>`<div><label>${lbl}</label><div class="swr">${arr.map((c,i)=>`<button data-b="pt" data-k="${key}" data-i="${i}" style="background:${c}" aria-label="${lbl} ${i+1}" aria-pressed="${(p[key]|0)===i}"></button>`).join('')}</div></div>`;
+ return`<div class="look"><div class="lookp"><div class="bigp">${B.img?`<img src="${esc(B.img)}" alt="Portre">`:portraitSvg(p,B.race,B.sex)}</div>
+  <div class="row" style="justify-content:center"><button class="s" data-b="ptrand">🎲 Rastgele yüz</button><label class="s btnl" for="bImg">Resim yükle</label>${B.img?'<button class="s" data-b="imgdel">Resmi kaldır</button>':''}</div><input type="file" id="bImg" accept="image/*" class="hide"></div>
+ <div class="lookf"><div class="g2"><div style="grid-column:1/-1"><label for="bName">Ad</label><div class="row"><input id="bName" data-b="name" value="${esc(B.name)}" placeholder="Karakterinin adı" style="flex:1"><button class="s" data-b="nm" title="Rastgele ad">🎲 Ad öner</button></div></div>
+  <div><label>Cinsiyet</label><div class="seg">${[['e','Erkek'],['k','Kadın'],['d','Diğer']].map(x=>`<button data-b="sex" data-k="${x[0]}" aria-pressed="${B.sex===x[0]}">${x[1]}</button>`).join('')}</div></div>
+  <div><label for="bCol">Jeton rengi</label><input id="bCol" data-b="col" type="color" value="${esc(B.col)}" style="padding:2px;height:40px"></div></div>
+  ${B.img?'':`<div class="g2" style="margin-top:8px">${sw('Ten','sk',PSKIN)}${sw('Saç rengi','hc',PHAIR)}${B.race==='witcher'?'':sw('Göz','ey',PEYE)}${sw('Giysi','cl',PCLOTH)}${sw('Arka plan','bg',PBG)}
+   <div><label>Saç</label>${sel('pt.hs',W.STYLE.hair,p.hs|0)}</div>${B.sex!=='k'?`<div><label>Sakal</label>${sel('pt.bd',['Yok','Kirli sakal','Kısa sakal','Gür sakal','Örgülü sakal'],p.bd|0)}</div>`:''}
+   <div class="row" style="align-items:end;gap:14px"><label class="ck"><input type="checkbox" data-b="ptck" data-k="sc" ${p.sc?'checked':''}> Yara izi</label><label class="ck"><input type="checkbox" data-b="ptck" data-k="hd" ${p.hd?'checked':''}> Kapüşon</label></div></div>`}
+  <label for="bStory" style="margin-top:10px">Hikâyen <span class="mut">(isteğe bağlı)</span></label><textarea id="bStory" data-b="story" rows="5" placeholder="Karakterin neden yollarda? Neyin peşinde, neden kaçıyor?">${esc(B.story)}</textarea>
+  <p class="note">Irkına ve memleketine göre ad örnekleri: ${nm.m.slice(0,4).concat(nm.f.slice(0,3)).join(', ')}…</p></div></div>`}
+function buildChar(){const fs=finalSt(),P=W.PROFS[B.prof],R=W.RACES[B.race],D=derived({st:fs});
+ const picks=B.gear.map(i=>P.gear[i]).concat(P.fixed||[]);const wp=[],inv=[];
+ picks.forEach(g=>{const w=W.WEAPONS.find(x=>x[0]===W.GEARMAP[g]),a=W.ARMOR.find(x=>x[0]===W.ARMORMAP[g]);
+  if(w)wp.push({n:w[0],d:w[1],k:w[2]});if(a)inv.push({n:a[0],q:1,t:'a',loc:a[1],sp:a[2],x:''});if(!w&&!a)inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:''});else if(w&&/×|ve 20/.test(g))inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:'mühimmat/adet'})});
+ lpItems().forEach(g=>inv.push({n:g,q:1,t:'i',loc:'',sp:0,x:'yaşam yolu'}));
+ const torso=Math.max(0,...inv.filter(i=>i.loc==='torso').map(i=>i.sp));
+ const mag=B.prof==='witcher'?W.SIGNS.map(s=>({n:s[0],el:s[1],c:s[2],e:s[3]})):[];
+ const c={name:B.name.trim(),race:R.n.split(' (')[0],prof:P.n,col:B.col,st:fs,sk:finalSkills(),wp,sp:torso+(R.nsp||0),vig:Math.max(0,P.vig+fx().vig),note:R.nsp?`Doğal SP ${R.nsp} (cüce derisi) dahil.`:'',
+  cond:[],img:B.img,pt:B.img?null:Object.assign({},B.pt),bio:lpLines(),inv,coin:coinTotal(),mag,story:B.story.trim(),home:homeEntry()?.[0]||'',age:+B.age||0,sex:B.sex,pk:pkgKeys().filter(k=>k[0]!=='?'),dsk:P.ds,luk:fs.LUCK,stam:D.sta,enc:R.enc||0};
+ return c}
+function rOzet(){const err=stepErr(7),fs=finalSt(),D=derived({st:fs}),P=W.PROFS[B.prof],R=W.RACES[B.race];
+ if(err)return`<div class="card"><h3>Eksikler var</h3><p class="hl">${esc(err)}</p><p class="mut">Soldaki adımlardan kırmızı işaretli olanlara dön.</p></div>`;
+ const c=buildChar();
+ return`<div class="card sumc"><div class="row" style="gap:16px;align-items:center">${avatar(c,'sumav')}<div><h2 style="margin:0">${esc(c.name)}</h2><div class="mut">${esc(c.race)} · ${esc(c.prof)}${c.home?' · '+esc(c.home):''}${c.age?' · '+c.age+' yaşında':''}</div>
+  <div class="chips" style="margin-top:6px"><span class="chip">HP ${D.hp}</span><span class="chip">STA ${D.sta}</span><span class="chip">Vigor ${c.vig}</span><span class="chip">SP ${c.sp}</span><span class="chip">${c.coin} kron</span></div></div></div>
+  <div class="ministats">${STATS.map(k=>`<div><span>${k}</span><b>${fs[k]}</b></div>`).join('')}</div>
+  <h4>Beceriler</h4><div class="chips">${c.sk.map(s=>`<span class="chip ${c.pk.includes(s.k)?'hl2':''}">${esc(skNm(s.k))} ${s.v}</span>`).join('')}</div>
+  <h4>Silahlar</h4><div class="chips">${c.wp.map(w=>`<span class="chip">⚔ ${esc(w.n)} ${esc(w.d)}</span>`).join('')||'<span class="mut">Yok (yumruk: '+punch(fs.BODY)+')</span>'}</div>
+  <h4>Eşyalar</h4><div class="chips">${c.inv.map(i=>`<span class="chip">${i.t==='a'?'🛡 ':''}${esc(i.n)}</span>`).join('')}</div>
+  <h4>Geçmiş</h4><div class="biol">${c.bio.slice(0,8).map(b=>`<div><b>${esc(b[0])}</b> <span>${esc(b[1])}</span></div>`).join('')}${c.bio.length>8?`<div class="mut">… ve ${c.bio.length-8} satır daha</div>`:''}</div>
+ </div><button class="p bigbtn" data-b="done">${esc(bldDoneLabel)}</button>`}
+let bldDoneLabel='Karakteri oluştur ve masaya otur';
+function rSide(){const R=W.RACES[B.race],P=W.PROFS[B.prof],fs=finalSt(),D=derived({st:fs});const c={name:B.name||'İsimsiz',race:R?.n,img:B.img,pt:B.pt,sex:B.sex,col:B.col};
+ return`<div class="sidep">${B.img?`<img src="${esc(B.img)}" alt="">`:portraitSvg(B.pt,B.race,B.sex)}</div><b class="sidenm">${esc(B.name||'Adsız gezgin')}</b><div class="mut">${esc([R?.n,P?.n].filter(Boolean).join(' · ')||'Irk ve meslek seçilmedi')}</div>
+ ${B.race?`<div class="ministats">${STATS.map(k=>`<div><span>${k}</span><b>${fs[k]}</b></div>`).join('')}</div><div class="chips"><span class="chip">HP ${D.hp}</span><span class="chip">STA ${D.sta}</span><span class="chip">Stun ${D.stun}</span></div>`:''}
+ <div class="sidechk">${STEPS.slice(0,7).map((s,i)=>{const e=stepErr(i),w=stepWarn(i);return`<div class="${e?'bad':w?'warn':'ok'}">${e?'○':'●'} ${s[1]}${e?`<span>${esc(e)}</span>`:w?`<span>${esc(w)}</span>`:''}</div>`}).join('')}</div>`}
+const RS={irk:rIrk,koken:rKoken,meslek:rMeslek,stat:rStat,beceri:rBeceri,ekip:rEkip,gorunum:rGorunum,ozet:rOzet};
+function bRender(keepScroll){const k=STEPS[B.step][0],body=$('#bldBody'),sy=body.scrollTop;
+ $('#bldSteps').innerHTML=STEPS.map((s,i)=>{const e=i<7&&B.seen[i]&&stepErr(i);return`<button data-b="go" data-i="${i}" aria-current="${i===B.step?'step':'false'}" class="${e?'err':i<7&&B.seen[i]&&!stepErr(i)?'done':''}"><span>${i+1}</span>${s[1]}</button>`}).join('');
+ body.innerHTML=`<h2 class="bh">${B.step+1}. ${STEPS[B.step][1]}</h2>`+RS[k]();$('#bldSide').innerHTML=rSide();
+ $('#bPrev').disabled=B.step===0;$('#bNext').classList.toggle('hide',B.step===STEPS.length-1);
+ const e=B.step<7?stepErr(B.step):'',w=B.step<7?stepWarn(B.step):'';$('#bMsg').textContent=e||w;$('#bMsg').className=e?'hl':'gd';
+ if(keepScroll)body.scrollTop=sy;else body.scrollTop=0;
+ const f=$('#bImg');if(f)f.onchange=()=>loadImg(f.files[0])}
+function loadImg(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const N=160,cv=document.createElement('canvas');cv.width=N;cv.height=N;const g=cv.getContext('2d');const s=Math.min(im.width,im.height);
+ g.drawImage(im,(im.width-s)/2,(im.height-s)/2*0.6,s,s,0,0,N,N);let q=.8,u=cv.toDataURL('image/jpeg',q);while(u.length>40000&&q>.3){q-=.1;u=cv.toDataURL('image/jpeg',q)}B.img=u;bRender(true)};im.src=rd.result};rd.readAsDataURL(file)}
+function openBuilder(opts){B=newB();bldCb=opts.done;bldDoneLabel=opts.label||'Karakteri oluştur ve masaya otur';$('#bldTitle').textContent=opts.title||'Karakter yaratıcı';
+ document.body.classList.add('building');bRender();setTimeout(()=>$('#bldSteps button')?.focus(),30)}
+function closeBuilder(){document.body.classList.remove('building');B=null}
+const bAct={
+ go:t=>{B.seen[B.step]=1;B.step=+t.dataset.i},
+ race:t=>{const k=t.dataset.k;if(B.race===k)return;B.race=k;B.pt=Object.assign(randPt(k,B.sex),{hs:B.pt.hs});
+  if(W.RACES[k].onlyProf)B.prof=W.RACES[k].onlyProf;else if(B.prof==='witcher')B.prof='';const P=W.PROFS[B.prof];if(P?.races&&!P.races.includes(k))B.prof='';
+  if(B.reg==='yasli'&&(k==='insan'||k==='witcher')){B.reg='kuzey';B.home=-1}if(!B.age)B.age=String({insan:25,elf:70,cuce:60,witcher:75}[k]);B.pk={};B.pu={};B.lp.w=null},
+ reg:t=>{if(B.reg!==t.dataset.k){B.reg=t.dataset.k;B.home=-1;['famFate','parFate','famStat','friend'].forEach(k=>{if(B.lp[k]!=null)B.lp[k]=Math.min(B.lp[k],9)})}},
+ lpall:()=>{lpAll()},
+ roll:t=>{LP[t.dataset.k]()},
+ evre:t=>{B.lp.ev[+t.dataset.i]=rollEvent()},evdel:t=>{B.lp.ev.splice(+t.dataset.i,1)},evadd:()=>{(B.lp.ev=B.lp.ev||[]).push(rollEvent())},
+ prof:t=>{if(t.getAttribute('aria-disabled')==='true')return;if(B.prof!==t.dataset.k){B.prof=t.dataset.k;B.pk={};B.gear=[];B.langs=[];B.c5=[];B.coin=null}},
+ lang:t=>{const k=t.dataset.k,n=W.PROFS[B.prof].sk.includes('LANG2')?2:1;if(B.langs.includes(k))B.langs=B.langs.filter(x=>x!==k);else if(B.langs.length<n)B.langs.push(k);B.pk={}},
+ c5:t=>{const k=t.dataset.k;if(B.c5.includes(k)){B.c5=B.c5.filter(x=>x!==k);delete B.pk[k]}else if(B.c5.length<5){B.c5.push(k);delete B.pu[k]}},
+ stmode:t=>{B.stMode=t.dataset.k;if(B.stMode==='roll'&&!B.pool.length)rollPool()},lvl:t=>{B.lvl=+t.dataset.k},pool:()=>rollPool(),
+ 'st+':t=>{const k=t.dataset.k;if(B.st[k]<10&&ptUsed()<B.lvl)B.st[k]++},'st-':t=>{const k=t.dataset.k;if(B.st[k]>2)B.st[k]--},
+ 'pk+':t=>{const k=t.dataset.k;if((B.pk[k]||0)<6&&44-pkUsed()>=cost(k,1))B.pk[k]=(B.pk[k]||0)+1},'pk-':t=>{const k=t.dataset.k;if(B.pk[k]>0)B.pk[k]--},
+ 'pu+':t=>{const k=t.dataset.k;if((B.pu[k]||0)<6&&puPool()-puUsed()>=cost(k,1))B.pu[k]=(B.pu[k]||0)+1},'pu-':t=>{const k=t.dataset.k;if(B.pu[k]>0){B.pu[k]--;if(!B.pu[k])delete B.pu[k]}},
+ gear:t=>{const i=+t.dataset.i;if(B.gear.includes(i))B.gear=B.gear.filter(x=>x!==i);else if(B.gear.length<W.PROFS[B.prof].pick)B.gear.push(i)},
+ coin:()=>{const a=d(6),b=d(6);B.coin={r:[a,b],v:(a+b)*W.PROFS[B.prof].coin}},
+ pt:t=>{B.pt[t.dataset.k]=+t.dataset.i},ptrand:()=>{B.pt=randPt(B.race,B.sex)},imgdel:()=>{B.img=''},
+ sex:t=>{B.sex=t.dataset.k;if(B.sex==='k')B.pt.bd=0},
+ nm:()=>{const nm=W.NAMES[B.race==='witcher'?'witcher':B.race==='elf'?'elf':B.race==='cuce'?'cuce':homeEntry()?.[0]==='Skellige'?'skellige':B.reg==='nilf'?'nilf':'kuzey'];B.name=pick(B.sex==='k'?nm.f:B.sex==='e'?nm.m:nm.m.concat(nm.f))+' '+pick(nm.sur)},
+ done:()=>{if(stepErr(7))return;const c=buildChar(),cb=bldCb;closeBuilder();cb&&cb(c)}
+};
+$('#bld').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t||!B||t.tagName==='SELECT'||t.tagName==='INPUT'||t.tagName==='TEXTAREA')return;const f=bAct[t.dataset.b];if(!f)return;
+ const keep=!['go','done'].includes(t.dataset.b);f(t);if(B)bRender(keep);if(t.dataset.b==='go')$('#bldBody').focus()});
+$('#bld').addEventListener('change',e=>{const t=e.target;if(!B||!t.dataset.b)return;const k=t.dataset.b,v=t.value===''?null:+t.value;
+ if(k==='home')B.home=v==null?-1:v;
+ else if(k.startsWith('w.')){B.lp.w=B.lp.w||{taken:1,school:0,early:2,trial:2};B.lp.w[k.slice(2)]=v??0}
+ else if(k==='famOk'){B.lp.famOk=v==null?null:v===0;if(B.lp.famOk===false&&B.lp.famFate==null)B.lp.famFate=0}
+ else if(k==='parOk'){B.lp.parOk=v==null?null:v===0;if(B.lp.parOk===false&&B.lp.parFate==null){B.lp.parFate=0;B.lp.which='Baban'}}
+ else if(['famFate','parFate','famStat','friend'].includes(k))B.lp[k]=v;
+ else if(k.startsWith('style.')||k.startsWith('val.')){const [g,f]=k.split('.'),o=g==='style'?'style':'val';B.lp[o]=B.lp[o]||{};B.lp[o][f]=v;if(k==='style.h'&&v!=null)B.pt.hs=v}
+ else if(k==='asg'){const s=t.dataset.k;if(v==null)delete B.asg[s];else B.asg[s]=v}
+ else if(k==='pt.hs'||k==='pt.bd')B.pt[k.slice(3)]=v||0;
+ else if(k==='ptck')B.pt[t.dataset.k]=t.checked;
+ else if(k==='col'){B.col=t.value;return}
+ else if(k==='age'){B.age=t.value}
+ else return;bRender(true)});
+$('#bld').addEventListener('input',e=>{const t=e.target;if(!B)return;if(t.dataset.b==='name'){B.name=t.value.slice(0,40);$('#bldSide .sidenm').textContent=B.name||'Adsız gezgin'}else if(t.dataset.b==='story')B.story=t.value.slice(0,3000);else if(t.dataset.b==='age')B.age=t.value});
+$('#bPrev').onclick=()=>{if(B.step>0){B.seen[B.step]=1;B.step--;bRender()}};
+$('#bNext').onclick=()=>{B.seen[B.step]=1;if(B.step<STEPS.length-1){B.step++;bRender()}};
+$('#bClose').onclick=()=>{if(confirm('Karakter yaratıcıdan çıkılsın mı? Seçimlerin kaybolur.'))closeBuilder()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('building')){e.stopPropagation();$('#bClose').click()}},true);
+
+/* ================= KARAKTER KÂĞIDI ================= */
+const LOCN={head:'Baş',torso:'Gövde',legs:'Bacaklar',shield:'Kalkan'};
+const csStat=(c,k)=>statOf(c,k);
+function csHeader(c,o){const D=derived(c)||{sta:0},wt=Math.floor(c.max/5),pct=Math.max(0,Math.min(100,c.hp/c.max*100)),sta=c.stam??D.sta,lk=c.luk??csStat(c,'LUCK');
+ return`<div class="csh">${avatar(c,'csav')}<div class="csid"><h2>${esc(c.name)}</h2><div class="mut">${esc([c.race,c.prof,c.home].filter(Boolean).join(' · '))}${c.age?` · ${c.age} yaş`:''}</div>
+  ${c.cond?.length?`<div class="chips" style="margin-top:4px">${c.cond.map(k=>`<span class="tag on" title="${esc(CONDNOTE[k]||'')}">${esc(k)}</span>`).join('')}</div>`:''}</div></div>
+ <div class="csbox">
+  <div class="bx hpbx ${c.hp<=0?'dead':c.hp<wt?'wt':''}"><span>Can</span><b>${c.hp}<small>/ ${c.max}</small></b><div class="bar"><i style="width:${pct}%"></i></div>
+   <div class="row hpc"><button class="s" data-cs="hp" data-v="-1" aria-label="1 hasar">−</button><input type="number" data-cs-in="amt" aria-label="Miktar" placeholder="±"><button class="s" data-cs="hp" data-v="1" aria-label="1 iyileş">+</button></div>
+   <div class="row hpc"><button class="s" data-cs="hit">Hasar al</button><button class="s" data-cs="heal">İyileş</button></div></div>
+  <div class="bx"><span>Stamina</span><b>${sta}<small>/ ${D.sta}</small></b><div class="row hpc"><button class="s" data-cs="sta" data-v="-1" aria-label="1 STA harca">−</button><button class="s" data-cs="sta" data-v="1" aria-label="1 STA geri al">+</button></div><button class="s" data-cs="rec" title="Toparlanma eylemi: REC kadar STA">Toparlan +${D.rec}</button></div>
+  <div class="bx"><span>Savunma</span><b>${defOf(c)}</b><small class="mut">REF + Kaçınma</small><button class="s" data-cs="dodge">Kaçın</button></div>
+  <div class="bx"><span>Zırh</span><b>${c.sp}</b><small class="mut">SP</small><div class="row hpc"><button class="s" data-cs="sp" data-v="-1" aria-label="SP azalt">−</button><button class="s" data-cs="sp" data-v="1" aria-label="SP artır">+</button></div></div>
+  <div class="bx"><span>Şans</span><b>${lk}<small>/ ${csStat(c,'LUCK')}</small></b><div class="row hpc"><button class="s" data-cs="luk" data-v="-1" aria-label="Şans harca">−</button><button class="s" data-cs="luk" data-v="1" aria-label="Şans geri al">+</button></div></div>
+  <div class="bx"><span>Stun</span><b>${c.stun}</b><button class="s" data-cs="stun">Stun save</button>${c.hp<=0?'<button class="s p" data-cs="death">Death save</button>':''}</div>
+  ${c.vig?`<div class="bx"><span>Vigor</span><b>${c.vig}</b><small class="mut">eşik</small></div>`:''}
+ </div>
+ <div class="cstats">${STATS.map(k=>`<button class="cst" data-cs="stat" data-k="${k}" title="${W.STATN[k][1]} · 1d10 + ${k}"><span>${W.STATN[k][0]}</span><b>${csStat(c,k)}</b><small>${k}</small></button>`).join('')}</div>`}
+const CSTABS=[['act','Eylemler'],['sk','Beceriler'],['inv','Envanter'],['mag','Büyü'],['bio','Geçmiş']];
+function csTabsHtml(cur,extra){return`<div class="cstabs" role="tablist">${CSTABS.concat(extra||[]).map(t=>`<button role="tab" data-cstab="${t[0]}" aria-selected="${cur===t[0]}">${t[1]}</button>`).join('')}</div>`}
+function csAct(c){const A=attacks(c),b=csStat(c,'BODY');
+ return`<div class="cscard"><h3>Saldırılar</h3><table class="ctbl"><tr><th>Silah</th><th>Vuruş</th><th>Hasar</th><th class="hidem">Beceri</th></tr>
+  ${A.map((a,i)=>`<tr><td><b>${esc(a.n)}</b></td><td><button class="s p" data-cs="atk" data-i="${i}">+${a.stat+a.sv}</button></td><td><button class="s" data-cs="dmg" data-i="${i}">${esc(a.d)}</button></td><td class="mut hidem">${esc(a.x||'')}</td></tr>`).join('')}
+  <tr><td>Yumruk</td><td><button class="s p" data-cs="brawl">+${csStat(c,'REF')+skVal(c,'bra')}</button></td><td><button class="s" data-cs="dmgx" data-d="${punch(b)}" data-l="Yumruk">${punch(b)}</button></td><td class="mut hidem">Dövüş · sersemletici</td></tr>
+  <tr><td>Tekme</td><td><button class="s p" data-cs="brawl" data-l="Tekme">+${csStat(c,'REF')+skVal(c,'bra')-2}</button></td><td><button class="s" data-cs="dmgx" data-d="${kick(b)}" data-l="Tekme">${kick(b)}</button></td><td class="mut hidem">Dövüş, -2</td></tr></table>
+  <p class="note">Hedefin savunmasını 7+ farkla geçersen kritik yara. Yakın dövüş hasar bonusu (BODY): ${meleeB(b)}.</p></div>
+ <div class="cscard"><h3>Savunma</h3><div class="row"><button class="s" data-cs="dodge">Kaçın · +${csStat(c,'REF')+skVal(c,'dod')}</button><button class="s" data-cs="rep">Yer değiştir · +${csStat(c,'DEX')+skVal(c,'ath')}</button>${A.length?`<button class="s" data-cs="block">Engelle · +${A[0].stat+A[0].sv}</button>`:''}<button class="s" data-cs="awa">Farkındalık · +${csStat(c,'INT')+skVal(c,'awa')}</button></div></div>`}
+function csSk(c,all){const pk=new Set(c.pk||[]);
+ return`<div class="cscard"><div class="row" style="justify-content:space-between;align-items:center"><h3>Beceriler</h3><label class="ck"><input type="checkbox" data-cs-in="skall" ${all?'checked':''}> Tümünü göster</label></div>
+ <div class="skcols">${STATS.filter(s=>s!=='LUCK').map(s=>{const ks=SK.filter(x=>x[2]===s&&(all?(!DEFS.has(x[0])||skVal(c,x[0])>0||x[0]===c.dsk):skVal(c,x[0])>0));if(!ks.length)return'';
+  return`<div class="skg"><h4>${W.STATN[s][0]} <span class="mut">${s} ${csStat(c,s)}</span></h4>${ks.map(x=>{const v=skVal(c,x[0]);return`<button class="skrow ${x[0]===c.dsk?'def':''}" data-cs="skill" data-k="${x[0]}"><span>${pk.has(x[0])?'<i title="Meslek becerisi">★</i>':''}${esc(skNm(x[0]))}</span><span class="mut">${v}</span><b>+${csStat(c,s)+v}</b></button>`}).join('')}</div>`}).join('')}</div></div>`}
+function csInv(c){const inv=c.inv||[],arm=inv.filter(i=>i.t==='a'),it=inv.filter(i=>i.t!=='a');
+ return`<div class="cscard coinrow"><h3>Kese</h3><div class="row" style="align-items:center"><button class="s" data-cs="coin" data-v="-10">−10</button><b class="big2">${c.coin||0} kron</b><button class="s" data-cs="coin" data-v="10">+10</button><input type="number" data-cs-in="coinamt" placeholder="±" aria-label="Kron miktarı" style="width:80px"><button class="s" data-cs="coinadd">Ekle</button></div></div>
+ <div class="cscard"><h3>Silahlar</h3>${(c.wp||[]).map((w,i)=>`<div class="invr"><b>⚔ ${esc(w.n)}</b><span class="mut">${esc(w.d)} · ${esc(skNm(w.k))}</span><button class="s" data-cs="wpdel" data-i="${i}" aria-label="${esc(w.n)} çıkar">×</button></div>`).join('')||'<p class="mut">Silah yok.</p>'}
+  <div class="row" style="margin-top:6px"><select data-cs-in="wpadd" aria-label="Silah ekle"><option value="">Silah ekle…</option>${W.WEAPONS.map((w,i)=>`<option value="${i}">${esc(w[0])} · ${w[1]}</option>`).join('')}</select></div></div>
+ <div class="cscard"><h3>Zırh</h3>${arm.map(a=>`<div class="invr"><b>🛡 ${esc(a.n)}</b><span class="mut">${LOCN[a.loc]||''} · SP ${a.sp}</span><button class="s" data-cs="invdel" data-i="${inv.indexOf(a)}" aria-label="${esc(a.n)} çıkar">×</button></div>`).join('')||'<p class="mut">Zırh yok.</p>'}
+  <div class="row" style="margin-top:6px"><select data-cs-in="aradd" aria-label="Zırh ekle"><option value="">Zırh ekle…</option>${W.ARMOR.map((a,i)=>`<option value="${i}">${esc(a[0])} · ${LOCN[a[1]]} SP ${a[2]}</option>`).join('')}</select></div><p class="note">Gövde zırhı eklenince kâğıttaki SP güncellenir.</p></div>
+ <div class="cscard"><h3>Eşyalar</h3>${it.map(a=>`<div class="invr"><b>${esc(a.n)}</b><span class="mut">${a.q>1?'×'+a.q+' ':''}${esc(a.x||'')}</span><span class="row"><button class="s" data-cs="q" data-i="${inv.indexOf(a)}" data-v="-1" aria-label="Azalt">−</button><button class="s" data-cs="q" data-i="${inv.indexOf(a)}" data-v="1" aria-label="Artır">+</button><button class="s" data-cs="invdel" data-i="${inv.indexOf(a)}" aria-label="${esc(a.n)} çıkar">×</button></span></div>`).join('')||'<p class="mut">Eşya yok.</p>'}
+  <div class="row" style="margin-top:6px"><input data-cs-in="itname" placeholder="Yeni eşya (ör. Ip 20 m)" maxlength="40" style="flex:1"><button class="s" data-cs="itadd">Ekle</button></div></div>`}
+function csMag(c){const m=c.mag||[],base=csStat(c,'WILL')+skVal(c,'spe');
+ return`<div class="cscard"><div class="row" style="justify-content:space-between;align-items:center"><h3>${c.prof==='Witcher'?'İşaretler':'Büyüler'}</h3><span class="chip">Vigor eşiği ${c.vig||0} · Büyü atışı +${base}</span></div>
+ ${m.length?m.map((s,i)=>`<div class="spell"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(s.n)}</b><span class="mut">${esc(s.el||'')} · STA ${esc(s.c||'?')}</span></div><p>${esc(s.e)}</p>
+  <div class="row"><input type="number" min="1" max="20" value="1" data-cs-in="stacost" data-i="${i}" aria-label="${esc(s.n)} için harcanacak STA" style="width:70px"><button class="s p" data-cs="cast" data-i="${i}">Kullan</button><button class="s" data-cs="magdel" data-i="${i}" aria-label="${esc(s.n)} sil">×</button></div></div>`).join(''):`<p class="mut">${c.vig?'Henüz büyü eklemedin. Kitaptan seçtiğin büyüleri aşağıya ekle (s.101-123).':'Bu karakter büyü kullanmıyor.'}</p>`}
+ <details style="margin-top:8px"><summary>Büyü ekle</summary><div class="g2"><input data-cs-in="mn" placeholder="Ad" maxlength="40"><input data-cs-in="mc" placeholder="STA bedeli" maxlength="12"><textarea data-cs-in="me" rows="2" placeholder="Etki" maxlength="300" style="grid-column:1/-1"></textarea></div><button class="s" data-cs="magadd" style="margin-top:6px">Ekle</button></details>
+ <p class="note">Bir turda harcanan toplam STA Vigor eşiğini geçerse aşırı yüklenme hasarı alırsın (s.166).</p></div>`}
+function csBio(c){const b=c.bio||[];return`${b.length?`<div class="cscard"><h3>Yaşam yolu</h3><div class="biol">${b.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>`:''}
+ <div class="cscard"><h3>Hikâye</h3><textarea data-cs-in="story" rows="6" maxlength="3000" placeholder="Karakterinin hikâyesi…">${esc(c.story||'')}</textarea></div>
+ <div class="cscard"><h3>Notlar</h3><textarea data-cs-in="note" rows="5" maxlength="2000" placeholder="Oturum notları, ipuçları, borçlar…">${esc(c.note||'')}</textarea></div>`}
+function csBody(c,tab,o){return tab==='sk'?csSk(c,o.all):tab==='inv'?csInv(c):tab==='mag'?csMag(c):tab==='bio'?csBio(c):tab==='act'?csAct(c):''}
+/* tek bir olay bağlayıcı: oyuncu ve DM kâğıdı aynı kodu kullanır */
+function csBind(root,getC,o){
+ root.addEventListener('click',e=>{const tb=e.target.closest('[data-cstab]');if(tb){o.tab(tb.dataset.cstab);return}
+  const t=e.target.closest('[data-cs]');const c=getC();if(!t||!c)return;const k=t.dataset.cs,v=+t.dataset.v||0,i=+t.dataset.i,amt=()=>+(root.querySelector('[data-cs-in=amt]')?.value)||0;const D=derived(c)||{sta:0,rec:0};let re=true;
+  const A=attacks(c);
+  switch(k){
+   case'hp':c.hp=Math.min(c.max,c.hp+v);if(c.hp>0)c.ds=0;break;
+   case'hit':if(!amt())return;c.hp-=amt();break;
+   case'heal':if(!amt())return;c.hp=Math.min(c.max,c.hp+amt());if(c.hp>0)c.ds=0;break;
+   case'sta':c.stam=Math.max(0,Math.min(D.sta,(c.stam??D.sta)+v));break;
+   case'rec':c.stam=Math.min(D.sta,(c.stam??D.sta)+D.rec);o.log?.(c,`toparlandı (+${D.rec} STA)`);break;
+   case'sp':c.sp=Math.max(0,c.sp+v);break;
+   case'luk':c.luk=Math.max(0,Math.min(csStat(c,'LUCK'),(c.luk??csStat(c,'LUCK'))+v));break;
+   case'stun':case'death':o.save(c,k);return;
+   case'stat':o.roll(c,W.STATN[t.dataset.k][0]+' atışı',csStat(c,t.dataset.k));return;
+   case'skill':{const s=SKM[t.dataset.k];o.roll(c,skNm(t.dataset.k),csStat(c,s[2])+skVal(c,t.dataset.k));return}
+   case'atk':o.roll(c,`${A[i].n} saldırısı`,A[i].stat+A[i].sv);return;
+   case'dmg':o.dmg(c,`${A[i].n} hasarı`,A[i].d);return;
+   case'dmgx':o.dmg(c,t.dataset.l+' hasarı',t.dataset.d);return;
+   case'brawl':o.roll(c,(t.dataset.l||'Yumruk')+' saldırısı',csStat(c,'REF')+skVal(c,'bra')-(t.dataset.l?2:0));return;
+   case'dodge':o.roll(c,'Kaçınma',csStat(c,'REF')+skVal(c,'dod'));return;
+   case'rep':o.roll(c,'Yer değiştirme',csStat(c,'DEX')+skVal(c,'ath'));return;
+   case'block':o.roll(c,'Engelleme',A[0].stat+A[0].sv);return;
+   case'awa':o.roll(c,'Farkındalık',csStat(c,'INT')+skVal(c,'awa'));return;
+   case'cast':{const s=c.mag[i],n=Math.max(1,+(root.querySelector(`[data-cs-in=stacost][data-i="${i}"]`)?.value)||1);c.stam=Math.max(0,(c.stam??D.sta)-n);o.roll(c,`${s.n} (${n} STA)`,csStat(c,'WILL')+skVal(c,'spe'));o.changed(c,true);return}
+   case'magdel':c.mag.splice(i,1);break;
+   case'magadd':{const n=root.querySelector('[data-cs-in=mn]').value.trim();if(!n)return;(c.mag=c.mag||[]).push({n:n.slice(0,40),el:'',c:root.querySelector('[data-cs-in=mc]').value.trim().slice(0,12),e:root.querySelector('[data-cs-in=me]').value.trim().slice(0,300)});break}
+   case'coin':c.coin=Math.max(0,(c.coin||0)+v);break;
+   case'coinadd':{const n=+(root.querySelector('[data-cs-in=coinamt]').value)||0;if(!n)return;c.coin=Math.max(0,(c.coin||0)+n);break}
+   case'wpdel':c.wp.splice(i,1);break;
+   case'invdel':{const wasA=c.inv[i]?.t==='a';c.inv.splice(i,1);if(wasA)armorSync(c);break}
+   case'q':c.inv[i].q=Math.max(0,(c.inv[i].q||1)+v);if(!c.inv[i].q)c.inv.splice(i,1);break;
+   case'itadd':{const n=root.querySelector('[data-cs-in=itname]').value.trim();if(!n)return;(c.inv=c.inv||[]).push({n:n.slice(0,40),q:1,t:'i',loc:'',sp:0,x:''});break}
+   default:return}
+  o.changed(c,re)});
+ root.addEventListener('change',e=>{const t=e.target,c=getC();if(!c||!t.dataset.csIn)return;const k=t.dataset.csIn;
+  if(k==='skall'){o.all(t.checked);return}
+  if(k==='wpadd'&&t.value!==''){const w=W.WEAPONS[+t.value];(c.wp=c.wp||[]).push({n:w[0],d:w[1],k:w[2]});o.changed(c,true)}
+  if(k==='aradd'&&t.value!==''){const a=W.ARMOR[+t.value];(c.inv=c.inv||[]).push({n:a[0],q:1,t:'a',loc:a[1],sp:a[2],x:''});armorSync(c);o.changed(c,true)}});
+ root.addEventListener('input',e=>{const t=e.target,c=getC();if(!c)return;if(t.dataset.csIn==='story'){c.story=t.value.slice(0,3000);o.changed(c,false)}if(t.dataset.csIn==='note'){c.note=t.value.slice(0,2000);o.changed(c,false)}});
+ root.addEventListener('focusout',()=>setTimeout(()=>{if(!root.contains(document.activeElement))o.blur?.()},0));
+}
+function armorSync(c){const t=(c.inv||[]).filter(i=>i.t==='a'&&i.loc==='torso');const nsp=raceKey(c)==='cuce'?2:0;c.sp=(t.length?Math.max(...t.map(i=>i.sp)):0)+nsp}
+
+/*BLD-END*/
 boot();
 if(isPV()){try{bc?.postMessage('hi')}catch(e){}}
 
 /* ================= MASA: ÇOK OYUNCULU ================= */
-const SYNCF=['name','race','prof','col','st','sk','wp','sp','vig','note','hp','max','stun','ref','cond','ds'];
+const SYNCF=['name','race','prof','col','st','sk','wp','sp','vig','note','hp','max','stun','ref','cond','ds','img','pt','bio','inv','coin','mag','story','home','age','sex','pk','dsk','luk','stam','enc'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const pickF=c=>{const o={};SYNCF.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});return clone(o)};
 const lastSync={},seenRoll={},charDocs={};
 function cleanChar(d){const o={},num=(v,a=0,b=999)=>Math.max(a,Math.min(b,Math.round(+v||0))),str=(v,n=60)=>String(v??'').slice(0,n);
- o.name=str(d.name,40)||'İsimsiz';o.race=str(d.race,30);o.prof=str(d.prof,30);o.note=str(d.note,200);
+ o.name=str(d.name,40)||'İsimsiz';o.race=str(d.race,30);o.prof=str(d.prof,30);o.note=str(d.note,2000);
  o.col=/^#[0-9a-f]{6}$/i.test(d.col||'')?d.col:'#c9ccd4';
  o.st={};STATS.forEach(k=>o.st[k]=num(d.st?.[k]??5,0,20));
  o.sk=(Array.isArray(d.sk)?d.sk:[]).slice(0,40).map(r=>({k:SKM[r?.k]?r.k:'awa',v:num(r?.v,0,20)}));
  o.wp=(Array.isArray(d.wp)?d.wp:[]).slice(0,10).map(w=>({n:str(w?.n,30),d:str(w?.d,12),k:SKM[w?.k]?w.k:'swo'}));
  o.sp=num(d.sp,0,50);o.vig=num(d.vig,0,30);o.max=num(d.max,1,300);o.hp=num(d.hp,-300,300);o.stun=num(d.stun,1,10);o.ref=num(d.ref,0,20);o.ds=num(d.ds,0,20);
- o.cond=(Array.isArray(d.cond)?d.cond:[]).filter(k=>CONDS.includes(k));return o}
+ o.cond=(Array.isArray(d.cond)?d.cond:[]).filter(k=>CONDS.includes(k));
+ o.img=typeof d.img==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.img)&&d.img.length<60000?d.img:'';
+ o.pt=d.pt&&typeof d.pt==='object'?Object.fromEntries(['sk','hc','hs','bd','ey','cl','bg'].map(k=>[k,num(d.pt[k],0,12)]).concat([['sc',!!d.pt.sc],['hd',!!d.pt.hd]])):null;
+ o.bio=(Array.isArray(d.bio)?d.bio:[]).slice(0,40).map(b=>[str(b?.[0],80),str(b?.[1],700)]);
+ o.inv=(Array.isArray(d.inv)?d.inv:[]).slice(0,80).map(i=>({n:str(i?.n,40),q:num(i?.q??1,0,999),t:i?.t==='a'?'a':'i',loc:['head','torso','legs','shield'].includes(i?.loc)?i.loc:'',sp:num(i?.sp,0,50),x:str(i?.x,60)}));
+ o.coin=num(d.coin,0,1e6);o.story=str(d.story,3000);o.home=str(d.home,40);o.age=num(d.age,0,999);o.sex=['e','k','d'].includes(d.sex)?d.sex:'';
+ o.mag=(Array.isArray(d.mag)?d.mag:[]).slice(0,30).map(m=>({n:str(m?.n,40),el:str(m?.el,20),c:str(m?.c,12),e:str(m?.e,320)}));
+ o.pk=(Array.isArray(d.pk)?d.pk:[]).filter(k=>SKM[k]).slice(0,20);o.dsk=SKM[d.dsk]?d.dsk:'';
+ o.luk=d.luk==null?null:num(d.luk,0,30);o.stam=d.stam==null?null:num(d.stam,-50,300);o.enc=num(d.enc,0,100);
+ return o}
 /* yazma kuyruğu: belge başına tek yazma */
 const wq={};
 function dbPut(path,obj,mode){if(!db)return;const q=wq[path]||(wq[path]={busy:false,pend:null,mode:'update'});
@@ -1401,7 +2141,7 @@ async function startDM(){if(dmStarted)return;dmStarted=true;
 async function renderTable(){
  const ids=peerList.map(p=>p.by).filter(Boolean);let ps={};try{ps=usr&&ids.length?await usr.profiles(ids):{}}catch(e){}
  const box=$('#dmPeers');box.textContent='';
- const vis=peerList.filter(p=>p.kind==='viewer');
+ const vis=uniqPeers();
  if(!room)box.innerHTML='<span class="mut">Canlı bağlantı yok: oyuncular sayfayı yenileyerek güncel durumu görür.</span>';
  else if(!vis.length)box.innerHTML='<span class="mut">Şu an masada kimse yok.</span>';
  vis.forEach(p=>{const pr=ps[p.by]||{},c=S.cbt.find(x=>x.uid&&x.uid===p.presence?.u),el=document.createElement('span');el.className='peer'+(p.presence?.r==='dm'?' dmp':'');
@@ -1428,17 +2168,12 @@ function renderMeNote(){const n=$('#meNote');
 function renderMe(){if(role!=='pc')return;renderMeNote();
  $('#meCreate').classList.toggle('hide',!!me);$('#meMain').classList.toggle('hide',!me);if(!me)return;
  renderMeStat();$('#mySheet').innerHTML=sheetHtml(me,true)}
-function renderMeStat(){if(!me)return;const pct=Math.max(0,Math.min(100,me.hp/me.max*100)),wt=Math.floor(me.max/5),myTurn=(pvData?.ord||[]).some(o=>o.cur&&o.u===myId);
- const A=attacks(me);
- const html=`${myTurn?'<div class="turnban">Sıra sende!</div>':''}<div class="card">
-  <div class="row" style="justify-content:space-between;align-items:center"><div class="row" style="align-items:center"><span class="sig" style="background:${tokCol(me)};width:30px;height:30px;font-size:13px">${esc(ini(me.name))}</span><div><b>${esc(me.name)}</b><div class="mut">${esc([me.race,me.prof].filter(Boolean).join(' · '))}</div></div></div>
-   <div class="hpbig"><b class="${me.hp<=0?'hl':me.hp<wt?'gd':''}">${me.hp}</b><span class="mut">/ ${me.max} HP</span></div></div>
-  <div class="bar ${me.hp<=0?'st-dead':me.hp<wt?'st-wt':''}" style="margin:8px 0"><i style="width:${pct}%"></i></div>
-  <div class="mut">SP ${me.sp} · Stun ${me.stun} · Savunma ${defOf(me)}${me.hp<=0?' · <span class="hl">Ölüm durumu: Death save at</span>':me.hp<wt?' · Yara eşiği altında':''}</div>
-  ${me.cond.length?`<div style="margin-top:6px">${me.cond.map(k=>`<span class="tag on" title="${esc(CONDNOTE[k])}">${esc(k)}</span>`).join('')}</div>`:''}
-  <div class="row" style="margin-top:8px"><input type="number" id="meAmt" aria-label="Miktar" placeholder="±" style="width:72px;min-height:34px;padding:3px 6px"><button class="s" data-me="hit">Hasar al</button><button class="s" data-me="heal">İyileş</button><button class="s" data-me="stun">Stun save</button>${me.hp<=0?'<button class="s p" data-me="death">Death save</button>':''}</div>
-  ${A.length?`<h3 style="margin-top:10px">Saldırılar</h3><div class="row">${A.map((a,i)=>`<button class="s p" data-atk="${i}">⚔ ${esc(a.n)} +${a.stat+a.sv}</button><button class="s" data-dmg="${i}">${esc(a.d)} hasar</button>`).join('')}</div>`:''}
- </div>`;if(html!==meStatHtml){meStatHtml=html;const amt=$('#meAmt')?.value||'';$('#meStat').innerHTML=html;if(amt)$('#meAmt').value=amt}}
+function renderMeStat(force){if(!me)return;const myTurn=(pvData?.ord||[]).some(o=>o.cur&&o.u===myId);const box=$('#meStat');
+ const ae=document.activeElement;if(!force&&box.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.dataset.csIn!=='amt'){mePend=true;return}
+ const html=`${myTurn?'<div class="turnban">Sıra sende!</div>':''}${csHeader(me)}${csTabsHtml(meTab,[['edit','Düzenle']])}${meTab==='edit'?'':`<div class="cspanel">${csBody(me,meTab,{all:meAll})}</div>`}`;
+ $('#meFree').classList.toggle('hide',meTab!=='act');$('#mySheet').classList.toggle('hide',meTab!=='edit');
+ if(html!==meStatHtml){meStatHtml=html;const amt=box.querySelector('[data-cs-in=amt]')?.value||'';box.innerHTML=html;if(amt){const a=box.querySelector('[data-cs-in=amt]');if(a)a.value=amt}}mePend=false}
+let meTab='act',meAll=false,mePend=false;
 let meStatHtml='';
 function showMyRoll(r,base){const h=`<div class="myroll"><svg class="d10" id="myD10" viewBox="0 0 100 100"></svg><div><div class="big">${r.v}</div><div>${esc(r.l)}${base!=null?` · zar ${esc(r.dice)} + ${base}`:r.dice?` · ${esc(r.dice)}`:''}</div>${r.s?`<div class="${/başarısız|öldü/i.test(r.s)?'hl':'gd'}">${esc(r.s)}</div>`:''}${r.k==='crit'?'<div class="gd">Kritik! 10 patladı</div>':r.k==='fum'?'<div class="hl">Fumble!</div>':''}</div></div>`;
  $('#myRoll').innerHTML=h;spinDie($('#myD10'),r.r||'⚔',r.k,600)}
@@ -1453,22 +2188,19 @@ function pDmg(lbl,expr){const p=parseDice(expr);if(!p){$('#myRoll').innerHTML='<
 function saveRoll(kind){const r1=d(10);let need=me.stun,s;
  if(kind==='death'){need=me.stun-(me.ds||0);me.ds=(me.ds||0)+1;s=r1<need?'Bu tur hayatta':'Öldü'}else{s=r1<need?'Başarılı':'Başarısız: sersemledin';if(r1>=need&&!me.cond.includes('Sersem'))me.cond=[...me.cond,'Sersem'];if(r1<need)me.cond=me.cond.filter(k=>k!=='Sersem')}
  const r={l:kind==='death'?'Death save':'Stun save',v:r1,r:r1,k:'',s:`${s} (gereken < ${need})`,dice:String(r1)};showMyRoll(r);sendRoll(r);writeMe();renderMeStat()}
-$('#meStat').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!me)return;const A=attacks(me);
- if(t.dataset.atk!=null){const a=A[+t.dataset.atk];pRoll(`${a.n} saldırısı`,a.stat+a.sv);return}
- if(t.dataset.dmg!=null){const a=A[+t.dataset.dmg];pDmg(`${a.n} hasarı`,a.d);return}
- const m=t.dataset.me,amt=+$('#meAmt').value||0;
- if(m==='hit'&&amt){me.hp-=amt}if(m==='heal'&&amt){me.hp=Math.min(me.max,me.hp+amt);if(me.hp>0)me.ds=0}
- if(m==='stun'||m==='death'){saveRoll(m);return}
- if(m==='hit'||m==='heal'){writeMe();renderMeStat()}});
+csBind($('#meStat'),()=>me,{roll:(c,l,b)=>pRoll(l,b),dmg:(c,l,x)=>pDmg(l,x),save:(c,k)=>saveRoll(k),
+ changed:(c,re)=>{writeMe();if(re)renderMeStat(true)},tab:t=>{meTab=t;renderMeStat(true)},all:v=>{meAll=v;renderMeStat(true)},blur:()=>{if(mePend)renderMeStat()}});
+$('#meWide').onclick=()=>{const on=!document.body.classList.contains('sheetwide');document.body.classList.toggle('sheetwide',on);$('#meWide').setAttribute('aria-pressed',on)};
 $('#frGo').onclick=()=>pRoll($('#frL').value.trim()||'Atış',+$('#frB').value||0);
 $('#frDGo').onclick=()=>pDmg($('#frL').value.trim()||'Zar',$('#frD').value);
 bindSheet($('#mySheet'),()=>me,{after:(c,re)=>{if(re)renderMe();else renderMeStat();writeMe()},roll:(c,n,st,sv)=>pRoll(n,st+sv),
  del:()=>{const id=myId;me=null;lastMe={};try{localStorage.removeItem('wdm-me')}catch(e){}if(db)db.doc('chars/'+id).delete().catch(()=>{});renderMe()}});
 $('#ncGo').onclick=()=>{const n=$('#ncName').value.trim();if(!n){$('#ncName').focus();return}
  const race=$('#ncRace').value,prof=$('#ncProf').value;
- me=cleanChar({name:n,race,prof,col:$('#ncCol').value,st:{},sk:[{k:'dod',v:2},{k:'awa',v:2}],wp:prof==='Witcher'?[{n:'Çelik kılıç',d:'2d6+2',k:'swo'},{n:'Gümüş kılıç',d:'1d6+2',k:'swo'}]:[{n:'Hançer',d:'1d6',k:'smb'}],cond:[]});
- syncDerived(me);me.hp=me.max;lastMe=pickF(me);try{localStorage.setItem('wdm-me',JSON.stringify(me))}catch(e){}
- if(db)dbPut(meRef(),pickF(me),'set');renderMe();room?.presence?.({r:'pc',u:myId}).catch?.(()=>{})};
+ seatMe({name:n,race,prof,col:$('#ncCol').value,st:{},sk:[{k:'dod',v:2},{k:'awa',v:2}],wp:prof==='Witcher'?[{n:'Çelik kılıç',d:'2d6+2',k:'swo'},{n:'Gümüş kılıç',d:'1d6+2',k:'swo'}]:[{n:'Hançer',d:'1d6',k:'smb'}],cond:[]})};
+function seatMe(raw){me=cleanChar(raw);syncDerived(me);me.hp=me.max;me.stam=null;me.luk=null;lastMe=pickF(me);try{localStorage.setItem('wdm-me',JSON.stringify(me))}catch(e){}
+ meTab='act';if(db)dbPut(meRef(),pickF(me),'set');renderMe();room?.presence?.({r:'pc',u:myId}).catch?.(()=>{})}
+$('#ncWiz').onclick=()=>openBuilder({title:'Karakter yaratıcı',done:c=>seatMe(c)});
 function mergeMe(raw){const dt=cleanChar(raw);if(!me){me=dt;lastMe=pickF(dt);renderMe();return}
  let sheetCh=false,ch=false;SYNCF.forEach(k=>{if(JSON.stringify(dt[k])!==JSON.stringify(lastMe[k])){me[k]=clone(dt[k]);lastMe[k]=clone(dt[k]);ch=true;if(!['hp','cond','ds'].includes(k))sheetCh=true}});
  if(!ch)return;const foc=$('#mySheet').contains(document.activeElement);if(sheetCh&&!foc)renderMe();else renderMeStat()}
@@ -1480,8 +2212,9 @@ pMapEl.addEventListener('pointermove',e=>{if(!pDrag)return;const p=svgPt(pMapEl,
 const pEnd=e=>{if(!pDrag)return;const p=svgPt(pMapEl,e),x=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),y=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));const t=pDrag.t;pDrag=null;
  if(x===t.x&&y===t.y){renderPV(pvData);return}t.x=x;t.y=y;const mv={x,y,n:Date.now()};if(db&&canWrite!==false)dbPut(meRef(),{move:mv});room?.emit('move',Object.assign({u:myId},mv)).catch(()=>{});renderPV(pvData)};
 pMapEl.addEventListener('pointerup',pEnd);pMapEl.addEventListener('pointercancel',pEnd);
+function uniqPeers(){const seen=new Set();return peerList.filter(p=>{if(p.kind!=='viewer')return false;const k=(p.by||Math.random())+'|'+(p.presence?.r||'')+'|'+(p.presence?.u||'');if(seen.has(k))return false;seen.add(k);return true})}
 async function renderPlPeers(){if(role!=='pc')return;const ids=peerList.map(p=>p.by).filter(Boolean);let ps={};try{ps=usr&&ids.length?await usr.profiles(ids):{}}catch(e){}
- const box=$('#plPeers');box.textContent='';peerList.filter(p=>p.kind==='viewer').forEach(p=>{const pr=ps[p.by]||{},o=(pvData?.ord||[]).find(o=>o.u&&o.u===p.presence?.u),el=document.createElement('span');el.className='peer'+(p.presence?.r==='dm'?' dmp':'');
+ const box=$('#plPeers');box.textContent='';uniqPeers().forEach(p=>{const pr=ps[p.by]||{},o=(pvData?.ord||[]).find(o=>o.u&&o.u===p.presence?.u),el=document.createElement('span');el.className='peer'+(p.presence?.r==='dm'?' dmp':'');
   if(pr.avatarUrl){const im=document.createElement('img');im.src=pr.avatarUrl;im.alt='';el.append(im)}el.append((pr.name||(p.isMe?'Sen':'Biri'))+(p.presence?.r==='dm'?' · DM':o?' · '+o.n:''));box.append(el)})}
 async function startPC(){role='pc';document.body.classList.add('player');route();
  myId=(usr?await usr.id():null)||localPid();
@@ -1504,7 +2237,7 @@ async function renderLobby(){if(!document.body.classList.contains('lobby'))retur
  const dmOn=peerList.some(p=>p.presence?.r==='dm'&&!(p.isMe&&p.sameTab));
  $('#lobDm').textContent=isOwnerV?(lobPub?.ord?.filter(o=>o.u).length?`Masadaki karakterler: ${lobPub.ord.filter(o=>o.u).map(o=>o.n).join(', ')}`:'Henüz oyuncu karakteri yok.'):(dmOn?'DM masada.':'DM şu an bağlı değil; yine de karakterini hazırlayabilirsin.');
  const ids=peerList.map(p=>p.by).filter(Boolean);let ps={};try{ps=usr&&ids.length?await usr.profiles(ids):{}}catch(e){}
- const box=$('#lobPeers');box.textContent='';peerList.filter(p=>p.kind==='viewer').forEach(p=>{const pr=ps[p.by]||{},el=document.createElement('span');el.className='peer'+(p.presence?.r==='dm'?' dmp':'');
+ const box=$('#lobPeers');box.textContent='';uniqPeers().forEach(p=>{const pr=ps[p.by]||{},el=document.createElement('span');el.className='peer'+(p.presence?.r==='dm'?' dmp':'');
   if(pr.avatarUrl){const im=document.createElement('img');im.src=pr.avatarUrl;im.alt='';el.append(im)}
   el.append((pr.name||(p.isMe?'Sen':'Biri'))+(p.presence?.r==='dm'?' · DM':p.presence?.r==='pc'?' · oyuncu':' · lobide')+(p.isMe&&p.sameTab?' (sen)':''));box.append(el)})}
 function showLobby(owner){isOwnerV=owner;document.body.classList.add('lobby');
