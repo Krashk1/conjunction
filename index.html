@@ -1736,6 +1736,7 @@ function parseDice(s){const m=String(s).replace(/\s/g,'').toLowerCase().match(/^
  const n=+(m[1]||1),f=+m[2],b=+(m[4]||0),rs=[];let t=0;for(let i=0;i<Math.min(n,40);i++){const x=d(f);rs.push(x);t+=x}if(m[3])t=Math.max(1,Math.floor(t/2));t+=b;return{t,rs,b,half:!!m[3]}}
 function locRoll(mon){const r=d(10),T=mon?LOC_M:LOC_H;const l=T.find(x=>r<=x[0]);return{r,name:l[1],mult:l[2]}}
 const d10svg=(v,k)=>`<polygon class="f" points="50,3 94,37 94,55 50,97 6,55 6,37"/><polyline class="l" points="50,3 26,47 50,80 74,47 50,3"/><path class="l" d="M6 55 26 47M94 55 74 47M50 80 50 97M94 37 74 47M6 37 26 47"/><text x="50" y="52">${esc(v)}</text>`;
+const PV_T0=Date.now()-3000;
 function spinDie(el,final,kind,ms=900){el.setAttribute('class','d10'+(kind?' '+kind:''));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce){el.innerHTML=d10svg(final);return}
@@ -2210,7 +2211,7 @@ function renderPV(p){if(!p)return;if(pDrag||(pRuler&&pRuler.on&&p!==pvData)){pvL
  const dd=$('#pDice');
  if(p.last){dd.classList.remove('hide');$('#pdLbl').textContent=p.last.l;$('#pdSub').textContent=(p.last.k==='crit'?'Kritik! ':p.last.k==='fum'?'Fumble! ':'')+(p.last.s||'');
   dd.className='dice'+(p.last.k?' '+p.last.k:'');
-  if(p.last.n!==lastN){const first=lastN===0;lastN=p.last.n;if(first){$('#pD10').innerHTML=d10svg(p.last.r||'⚔');$('#pD10').setAttribute('class','d10'+(p.last.k?' '+p.last.k:''));$('#pdVal').textContent=p.last.v}else{$('#pdVal').textContent='…';spinDie($('#pD10'),p.last.r||'⚔',p.last.k,900);const v=p.last.v;setTimeout(()=>{if(lastN===p.last.n)$('#pdVal').textContent=v},matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)}}
+  const lk=p.last.id||p.last.n;if(lk!==lastN){const first=lastN===0&&!(+p.last.n>PV_T0);lastN=lk;if(first||p.last.own){$('#pD10').innerHTML=d10svg(p.last.r||'⚔');$('#pD10').setAttribute('class','d10'+(p.last.k?' '+p.last.k:''));$('#pdVal').textContent=p.last.v}else{$('#pdVal').textContent='…';spinDie($('#pD10'),p.last.r||'⚔',p.last.k,900);const v=p.last.v;setTimeout(()=>{if(lastN===lk)$('#pdVal').textContent=v},matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)}}
   else if(!$('#pD10').innerHTML){$('#pD10').innerHTML=d10svg(p.last.r||'⚔');$('#pdVal').textContent=p.last.v}}
  else dd.classList.add('hide');
  stagePV(p,isMap);
@@ -2876,7 +2877,7 @@ function syncOut(){if(role!=='dm'||!db)return;
  clearTimeout(dmT);dmT=setTimeout(()=>{const s=JSON.stringify(S);if(s!==dmStr){dmStr=s;dbPut('dm/state',JSON.parse(s),'set')}},2500)}
 function ingestRoll(u,r,live){const n=+r?.n||0;if(!(n>(seenRoll[u]||0)))return false;seenRoll[u]=n;if(!live)return false;
  const c=S.cbt.find(x=>x.uid===u);if(!c)return false;const l=String(r.l||'Zar').slice(0,60),v=Math.round(+r.v||0),k=['crit','fum'].includes(r.k)?r.k:'',s=String(r.s||'').slice(0,60),rr=+r.r>=1&&+r.r<=10?Math.round(+r.r):0;
- S.last={l:`${c.name}: ${l}`,v,k,s,r:rr,n:Date.now()};pushFeed(S.last);log(`${c.name}: ${l} = ${v}${k==='crit'?' (kritik!)':k==='fum'?' (fumble)':''}${s?' · '+s:''}`,'🎲 Oyuncu');return true}
+ S.last={l:`${c.name}: ${l}`,v,k,s,r:rr,n:Date.now(),id:`${u}:${n}`};pushFeed(S.last);log(`${c.name}: ${l} = ${v}${k==='crit'?' (kritik!)':k==='fum'?' (fumble)':''}${s?' · '+s:''}`,'🎲 Oyuncu');return true}
 function applyMove(c,m,live){const n=+m?.n||0;if(!(n>(c.mvN||0)))return false;c.mvN=n;if(!live)return false;
  const x=Math.max(0,Math.min(MW-1,Math.round(+m.x))),y=Math.max(0,Math.min(MH-1,Math.round(+m.y)));if(!Number.isFinite(x)||!Number.isFinite(y))return false;
  if(c.x===x&&c.y===y)return false;const sx=c.x,sy=c.y;c.x=x;c.y=y;if(sx!=null)logMove(c,sx,sy,x,y);return true}
@@ -2954,7 +2955,7 @@ function showMyRoll(r,base){const h=`<div class="myroll"><svg class="d10" id="my
 function sendRoll(r){const o={l:r.l,v:r.v,r:r.r||0,k:r.k||'',s:r.s||'',n:Date.now()};
  if(me&&db&&canWrite!==false)dbPut(meRef(),{roll:o});
  if(room&&me)room.emit('roll',Object.assign({u:myId},o)).catch(()=>{});
- if(me){const base=pvData||BLANK;pvData=Object.assign({},base,{last:{l:`${me.name}: ${o.l}`,v:o.v,k:o.k,s:o.s,r:o.r,n:o.n}});renderPV(pvData)}}
+ if(me){const base=pvData||BLANK;pvData=Object.assign({},base,{last:{l:`${me.name}: ${o.l}`,v:o.v,k:o.k,s:o.s,r:o.r,n:o.n,id:`${myId}:${o.n}`,own:1}});renderPV(pvData)}}
 function pRoll(lbl,base,judge){const a=d10x(),tot=a.kind==='fum'?Math.max(0,base+a.v):base+a.v,dice=a.kind==='crit'?a.r.join('+'):a.kind==='fum'?'1, −'+a.r.slice(1).join('−'):String(a.r[0]);
  const r={l:lbl,v:tot,r:a.r[0],k:a.kind,s:judge?judge(tot):'',dice};showMyRoll(r,base);sendRoll(r)}
 function pDmg(lbl,expr,pre){if(pre){const r={l:lbl,v:pre.v,r:0,k:'',s:pre.s||'',dice:pre.dice};showMyRoll(r);sendRoll(r);return}const p=parseDice(expr);if(!p){$('#myRoll').innerHTML='<span class="hl">Zarı "2d6+2" biçiminde yaz.</span>';return}
@@ -3545,7 +3546,7 @@ function rpSave(kind){const c=rpWho();const stun=+$('#rSt').value||0,need=kind==
   <optgroup label="Zorluğa (DC'ye eklenir)">${RP_QM.dc.map(x=>`<option value="d:${x[2]}">${esc(x[1])} (DC +${x[2]})</option>`).join('')}</optgroup>
   <option value="z">Değiştiriciyi sıfırla</option></select></div>`);
  const DCN={10:'Kolay',14:'Ortalama',18:'Zorlayıcı',20:'Zor',30:'Neredeyse imkânsız'};
- [...$('#rDc').options].forEach(o=>{if(DCN[o.value])o.textContent=`${o.value} · ${DCN[o.value]}`});
+ [...$('#rDc').options].forEach(o=>{const v=o.value;if(DCN[v]){o.value=v;o.textContent=`${v} · ${DCN[v]}`}});
  rpWhoOpts();rpWhatOpts();
  $('#rWho').addEventListener('focus',rpWhoOpts);$('#rWho').addEventListener('pointerdown',rpWhoOpts);
  $('#rWho').onchange=()=>{rpWhatOpts();rpApply(true)};
@@ -3735,7 +3736,7 @@ async function connect(){
   r.on('hi',()=>{if(!isPV()&&role==='dm')send()});
   r.on('roll',m=>{const dd=m.data||{};if(typeof dd.u!=='string')return;
    if(role==='dm'&&!isPV()){if(ingestRoll(dd.u,dd,true)){renderAll();save()}}
-   else if(role==='pc'&&!m.sameTab&&pvData){const o=(pvData.ord||[]).find(o=>o.u===dd.u);pvData=Object.assign({},pvData,{last:{l:`${o?o.n:'Bir oyuncu'}: ${String(dd.l||'Zar').slice(0,60)}`,v:Math.round(+dd.v||0),k:['crit','fum'].includes(dd.k)?dd.k:'',s:String(dd.s||'').slice(0,60),r:+dd.r>=1&&+dd.r<=10?Math.round(+dd.r):0,n:Date.now()}});renderPV(pvData)}});
+   else if(role==='pc'&&!m.sameTab&&pvData){const o=(pvData.ord||[]).find(o=>o.u===dd.u);pvData=Object.assign({},pvData,{last:{l:`${o?o.n:'Bir oyuncu'}: ${String(dd.l||'Zar').slice(0,60)}`,v:Math.round(+dd.v||0),k:['crit','fum'].includes(dd.k)?dd.k:'',s:String(dd.s||'').slice(0,60),r:+dd.r>=1&&+dd.r<=10?Math.round(+dd.r):0,n:Date.now(),id:`${dd.u}:${+dd.n||0}`}});renderPV(pvData)}});
   r.on('ping',m=>{if(m.isMe||m.sameTab)return;addPing(m.data||{})});
   r.on('move',m=>{if(role!=='dm'||isPV())return;const dd=m.data||{};const c=S.cbt.find(x=>x.uid&&x.uid===dd.u);if(c&&applyMove(c,dd,true)){renderAll();save()}});
   r.onPeers(ch=>{peerList=[...ch.peers];renderTable();renderPlPeers();renderLobby()});
