@@ -86,7 +86,7 @@ function Net(code,isHost,name){
 
  /* ---------- oda: olaylar ve kimler bağlı ---------- */
  const ev={},peerSubs=new Set();let peers=new Map(),myPres={},names={};names[uid]=name;
- const TOPICS=['roll','move'];
+ const TOPICS=['roll','move','ping'];
  const fire=(topic,data,by)=>(ev[topic]||[]).forEach(f=>{try{f({topic,data,by,peer:by,isMe:by===uid,sameTab:by===uid,kind:'viewer',guest:false})}catch(e){console.warn(e)}});
  function peerArr(){const now=Date.now();const arr=[];
   peers.forEach((p,k)=>{if(k!==uid&&now-p.seen>25000)return;arr.push({peer:k,by:k,isMe:k===uid,sameTab:k===uid,kind:'viewer',guest:false,presence:clone(p.pres)||{},updatedAt:p.seen})});return arr}

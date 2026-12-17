@@ -97,6 +97,18 @@ details summary{cursor:pointer;color:var(--sil);font-weight:600;min-height:32px}
 .mapwrap svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
 .tok{cursor:grab}
 .tok:active{cursor:grabbing}
+.pmh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:8px}.pmh h1{margin:0!important}
+.pmtools{display:flex;gap:6px;flex-wrap:wrap}.pmtools button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#d9b25f1a}
+.pmlegend{min-height:1.5em;margin:6px 0 0;font-size:14px;color:var(--mut);text-align:center}.pmlegend.bad{color:var(--red2)}
+svg.pinging{cursor:crosshair}
+.ping .pr1,.ping .pr2{transform-box:fill-box;transform-origin:center;animation:pingr 1.4s ease-out 3 both;animation-delay:var(--d)}
+.ping .pr2{animation-delay:calc(var(--d) + .45s)}
+.ping .pin{transform-box:fill-box;transform-origin:50% 100%;animation:pingp .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.ping{animation:pingf 4.2s linear both;animation-delay:var(--d)}
+@keyframes pingr{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.2);opacity:0}}
+@keyframes pingp{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes pingf{0%,80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ping .pr1,.ping .pr2,.ping .pin{animation:none}}
 .tools{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .tools button{min-height:34px;padding:2px 10px;font-size:14px}
 .tgroups{display:grid;gap:6px;margin:6px 0}
@@ -936,8 +948,9 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
       <div class="ttl"><h1 id="pTitle">Öğle Gelini</h1><div><span class="envtag" id="pEnv"></span> <span id="pRound" class="mut"></span></div></div>
     </div>
     <div class="pmap hide" id="pMapBox">
-      <h1 id="pMapTitle">Savaş</h1>
+      <div class="pmh"><h1 id="pMapTitle">Savaş</h1><div class="pmtools" id="pmTools"><button class="s" id="pReach" aria-pressed="true" title="Karakterinin gidebileceği kareleri göster">👣 Hareket alanım</button><button class="s" id="pPing" aria-pressed="false" title="Haritaya herkesin göreceği bir işaret at">📍 İşaret at</button></div></div>
       <div class="mapwrap"><svg id="pMap" aria-label="Savaş haritası"></svg></div>
+      <div class="pmlegend" id="pMapMsg" role="status"></div>
     </div>
   </div>
   <div class="body">
@@ -1486,7 +1499,7 @@ const TERR={
  trap:{n:'Tuzak (gizli)',c:'#c8322b',sp:'Sadece sen görürsün'}
 };
 const TGROUPS=[['Engel',['wall','door','rock','tree','barrel','cart','tent','grave']],['Zemin',['bush','water','road','bridge','ice','pit']],['Etki',['fire','torch','smoke','blood','yrden','trap']]];
-const MTOOLS=[['move','✋ Taşı','Jetonları sürükle'],['ruler','📏 Ölç','Sürükleyerek mesafe ölç'],['note','📌 Not','Kareye not iğnele'],['aoe','◎ Alan','Bomba ya da büyü alanı koy'],['fogw','☁ Perde','Oyunculardan gizlenecek kareleri boya'],['erase','Silgi','Engel, not ve alan siler']];
+const MTOOLS=[['move','✋ Taşı','Jetonları sürükle'],['ruler','📏 Ölç','Sürükleyerek mesafe ölç'],['note','📌 Not','Kareye not iğnele'],['aoe','◎ Alan','Bomba ya da büyü alanı koy'],['fogw','☁ Perde','Oyunculardan gizlenecek kareleri boya'],['ping','📍 İşaret','Haritaya herkesin göreceği bir işaret at'],['erase','Silgi','Engel, not ve alan siler']];
 const AOEC={ates:['Ateş','#e0662a'],buyu:['Büyü','#9a6ae0'],zehir:['Zehir','#6fae3a'],buz:['Buz','#6fb6e0'],kan:['Kan','#c8322b']};
 const BGS={
  tarla:{n:'Buğday tarlası',base:'#8a6d2c',line:'#a5843a'},
@@ -1585,7 +1598,7 @@ const pub=()=>{const L=sorted();const curId=S.turn>=0?L[S.turn]?.id:null;
  return{ses:S.session||null,screen:S.screen,round:S.round,last:S.last,env:S.env,pv:S.pv,
   rolls:S.rolls||[],
   ord:L.map(c=>({n:c.name,side:c.side,cur:c.id===curId,st:status(c,true),col:tokCol(c),i:ini(c.name),hid:!!c.hid,u:c.uid||null})).filter(o=>!o.hid),
-  map:{bg:S.map.bg,cells:pubCells(),fog:S.map.fog||{},aoe:S.map.aoe||[],notes:Object.fromEntries(Object.entries(S.map.notes||{}).filter(([k,n])=>n.v&&!(S.map.fog||{})[k])),dk:S.map.dk!==false,dark:darkLv(),tok:S.cbt.filter(c=>!c.hid&&c.x!=null&&(c.side==='pc'||!(S.map.fog||{})[c.x+','+c.y])).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:c.id===curId,dead:c.hp<=0,u:c.uid||null,pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''}))}}};
+  map:{bg:S.map.bg,cells:pubCells(),fog:S.map.fog||{},aoe:S.map.aoe||[],notes:Object.fromEntries(Object.entries(S.map.notes||{}).filter(([k,n])=>n.v&&!(S.map.fog||{})[k])),dk:S.map.dk!==false,dark:darkLv(),cmb:S.turn>=0,tok:S.cbt.filter(c=>!c.hid&&c.x!=null&&(c.side==='pc'||!(S.map.fog||{})[c.x+','+c.y])).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:c.id===curId,dead:c.hp<=0,u:c.uid||null,spd:spdOf(c),mu:mvUsed(c),pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''}))}}};
 function send(){const p=pub();try{bc?.postMessage(p)}catch(e){} try{room?.emit('st',p)?.catch?.(()=>{})}catch(e){}}
 let saveT=0;
 let touched=false;
@@ -1730,7 +1743,7 @@ $('#mapBg').innerHTML=Object.entries(BGS).map(([k,v])=>`<option value="${k}">${v
 $('#tools').innerHTML=MTOOLS.map(t=>`<button data-b="${t[0]}" aria-pressed="${t[0]==='move'}" title="${esc(t[2])}">${t[1]}</button>`).join('');
 $('#tgroups').innerHTML=TGROUPS.map(([g,ks])=>`<div class="tg"><span>${g}</span>${ks.map(k=>`<button data-b="${k}" aria-pressed="false" title="${esc(TERR[k].sp)}"><span class="sw" style="background:${TERR[k].c}"></span>${TERR[k].n}</button>`).join('')}</div>`).join('');
 $('#aoeC').innerHTML=Object.entries(AOEC).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-function setBrush(b){brush=b;$$('#tools [data-b],#tgroups [data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));$$('#mopts .mo').forEach(m=>m.classList.toggle('on',m.dataset.for===b));if(b!=='ruler'){dmRuler=null}$('#mapInfo').textContent=TERR[b]?`${TERR[b].n}: ${TERR[b].sp}. Aynı kareye tekrar boyarsan silinir.`:({move:'Bir kare 2 metre. Jetonları sürükle; seçili jetonun çevresindeki halka SPD kadar hareket alanıdır.',ruler:'Bir kareden diğerine sürükle: mesafe metre cinsinden görünür.',note:'Kareye tıkla ve notunu yaz. Var olan nota tıklarsan düzenlersin; boş bırakırsan silinir.',aoe:'Kareye tıkla: seçtiğin yarıçapta alan çizilir. Aynı merkeze tekrar tıklarsan kalkar.',fogw:'Oyunculardan gizlemek istediğin kareleri boya. Gizli karelerdeki düşmanları ve notları oyuncular görmez.',erase:'Engel, not ve alan şablonlarını siler.'})[b]||'';renderMap()}
+function setBrush(b){brush=b;$$('#tools [data-b],#tgroups [data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));$$('#mopts .mo').forEach(m=>m.classList.toggle('on',m.dataset.for===b));if(b!=='ruler'){dmRuler=null}$('#mapInfo').textContent=TERR[b]?`${TERR[b].n}: ${TERR[b].sp}. Aynı kareye tekrar boyarsan silinir.`:({move:'Bir kare 2 metre. Jetonları sürükle; seçili jetonun ve sırası gelenin gidebileceği kareler boyanır: mavi hareket, sarı koşu.',ruler:'Bir kareden diğerine sürükle: mesafe metre cinsinden görünür.',note:'Kareye tıkla ve notunu yaz. Var olan nota tıklarsan düzenlersin; boş bırakırsan silinir.',aoe:'Kareye tıkla: seçtiğin yarıçapta alan çizilir. Aynı merkeze tekrar tıklarsan kalkar.',ping:'Bir kareye tıkla: herkesin ekranında birkaç saniye görünen bir işaret belirir. Taşı aracındayken boş bir kareye çift tıklamak da işaret atar.',fogw:'Oyunculardan gizlemek istediğin kareleri boya. Gizli karelerdeki düşmanları ve notları oyuncular görmez.',erase:'Engel, not ve alan şablonlarını siler.'})[b]||'';renderMap()}
 $('#tools').onclick=e=>{const b=e.target.closest('[data-b]');if(b)setBrush(b.dataset.b)};$('#tgroups').onclick=e=>{const b=e.target.closest('[data-b]');if(b)setBrush(b.dataset.b)};
 $('#fogAll').onclick=()=>{S.map.fog={};for(let x=0;x<MW;x++)for(let y=0;y<MH;y++)S.map.fog[x+','+y]=1;S.cbt.filter(c=>c.side==='pc'&&c.x!=null).forEach(c=>{for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++)delete S.map.fog[(c.x+dx)+','+(c.y+dy)]});renderMap();save()};
 $('#fogClear').onclick=()=>{S.map.fog={};renderMap();save()};
@@ -1770,14 +1783,43 @@ function bgSvg(bg){const b=BGS[bg]||BGS.bos,W=MW*CELL,H=MH*CELL,R=mulberry(bg.le
  else if(bg==='orman'||bg==='bataklik'||bg==='mezarlik'||bg==='nehir'){for(let i=0;i<220;i++)s+=`<circle cx="${(R()*W).toFixed(0)}" cy="${(R()*H).toFixed(0)}" r="${(2+R()*5).toFixed(1)}" fill="${b.line}"/>`}
  else if(bg==='ambar'){for(let y=0;y<H;y+=20)s+=`<path d="M0 ${y}h${W}" stroke="${b.line}" stroke-width="2"/>`;for(let i=0;i<70;i++)s+=`<path d="M${(R()*W).toFixed(0)} ${(Math.floor(R()*MH*2)*20).toFixed(0)}v20" stroke="${b.line}" stroke-width="2"/>`}
  return s}
+/* hareket alanı: 8 yönlü adım 2 m; engeller geçilmez, zor zemin 2 kat */
+const SLOW=new Set(['bush','ice','smoke']);
+function reach(cells,x,y,max){const R=new Map([[x+','+y,0]]),q=[[x,y,0]],bl=k=>{const t=cells[k];return t&&BLK.has(t)};
+ while(q.length){let bi=0;for(let i=1;i<q.length;i++)if(q[i][2]<q[bi][2])bi=i;const[cx,cy,c]=q.splice(bi,1)[0];if(c>R.get(cx+','+cy))continue;
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=MW||ny>=MH)continue;const k=nx+','+ny;if(bl(k))continue;
+   if(dx&&dy&&(bl((cx+dx)+','+cy)||bl(cx+','+(cy+dy))))continue;
+   const nc=c+(SLOW.has(cells[k])?4:2);if(nc>max)continue;if(R.has(k)&&R.get(k)<=nc)continue;R.set(k,nc);q.push([nx,ny,nc])}}
+ return R}
+const spdOf=c=>{try{return Math.max(0,typeof effStat==='function'&&c.max?effStat(c,'SPD'):(+c.st?.SPD||6))}catch(e){return +c.st?.SPD||6}};
+const mvUsed=c=>S.turn>=0&&c.mv&&c.mv.r===S.round?c.mv.u:0;
+/* t: {x,y,spd,mu,col}; strong: sürüklerken ya da sırası gelmişken */
+function reachSvg(cells,t,strong,cmb){const spd=+t.spd||6,used=cmb?(+t.mu||0):0,mv=Math.max(0,spd-used),run=Math.max(0,spd*3-used);if(!run)return'';
+ const R=reach(cells,t.x,t.y,run);let s=`<g pointer-events="none" class="reach">`;const col=t.col||'#6f9fd8';
+ R.forEach((c,k)=>{if(!c)return;const[x,y]=k.split(',').map(Number),walk=c<=mv;s+=`<rect x="${x*CELL+1}" y="${y*CELL+1}" width="${CELL-2}" height="${CELL-2}" rx="5" fill="${walk?col:'#d9b25f'}" fill-opacity="${walk?(strong?.30:.16):(strong?.14:.07)}" stroke="${walk?col:'#d9b25f'}" stroke-opacity="${walk?(strong?.55:.25):(strong?.3:.12)}"/>`});
+ return s+'</g>'}
+let pings=[];const pingSeen={};let lastTap={k:'',t:0};
+const dblTap=(x,y)=>{const k=x+','+y,now=Date.now(),hit=lastTap.k===k&&now-lastTap.t<380;lastTap=hit?{k:'',t:0}:{k,t:now};return hit};
+function addPing(d){const x=Math.round(+d?.x),y=Math.round(+d?.y);if(!(x>=0&&y>=0&&x<MW&&y<MH))return;const u=String(d.u||'?').slice(0,40),now=Date.now();if(now-(pingSeen[u]||0)<500)return;pingSeen[u]=now;
+ pings.push({x,y,col:/^#[0-9a-f]{6}$/i.test(d.col||'')?d.col:'#d9b25f',n:String(d.n||'').slice(0,24),t:now});pings=pings.filter(p=>now-p.t<4200).slice(-12);
+ reDrawMaps();setTimeout(reDrawMaps,4300)}
+function reDrawMaps(){if(role==='dm'&&!isPV())renderMap();if(pvData&&(role==='pc'||isPV()))renderPV(pvData)}
+function pingSvg(){const now=Date.now();return pings.filter(p=>now-p.t<4200).map(p=>{const cx=p.x*CELL+20,cy=p.y*CELL+20,age=now-p.t;
+ return`<g class="ping" pointer-events="none" style="--d:-${age}ms"><circle class="pr1" cx="${cx}" cy="${cy}" r="10" fill="none" stroke="${p.col}" stroke-width="4"/><circle class="pr2" cx="${cx}" cy="${cy}" r="10" fill="none" stroke="${p.col}" stroke-width="3"/><path d="M${cx} ${cy}l-9 -22a10 10 0 1 1 18 0z" fill="${p.col}" stroke="#111" stroke-width="1.5" class="pin"/><circle cx="${cx}" cy="${cy-24}" r="4" fill="#111"/>${p.n?`<text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="12" font-weight="700" font-family="Source Sans 3,sans-serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(p.n)}</text>`:''}</g>`}).join('')}
 function drawMap(svg,m,dm){const W=MW*CELL,H=MH*CELL;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let s=bgSvg(m.bg);for(const k in m.cells)s+=cellSvg(k,m.cells[k]);const fog=m.fog||{};
  (m.aoe||[]).forEach(a=>{const col=(AOEC[a.c]||AOEC.ates)[1];s+=`<circle cx="${a.x*CELL+20}" cy="${a.y*CELL+20}" r="${a.r/2*CELL+CELL/2}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="2" stroke-dasharray="8 5"/><circle cx="${a.x*CELL+20}" cy="${a.y*CELL+20}" r="3" fill="${col}"/>`});
  const dk=m.dk===false?0:(m.dark||0);if(dk){const lights=[];for(const k in m.cells){const t=m.cells[k];if(t==='torch'||t==='fire'){const[x,y]=k.split(',').map(Number);lights.push([x,y,t==='torch'?3.5:2.5])}}(dm?S.cbt.filter(c=>c.side==='pc'&&c.x!=null):(m.tok||[]).filter(t=>t.side==='pc')).forEach(t=>lights.push([t.x,t.y,1.4]));const lid='lm'+(dm?'d':'p');
   s+=`<defs><radialGradient id="${lid}g"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="${lid}"><rect width="${W}" height="${H}" fill="#fff"/>${lights.map(l=>`<circle cx="${l[0]*CELL+20}" cy="${l[1]*CELL+20}" r="${l[2]*CELL}" fill="url(#${lid}g)"/>`).join('')}</mask></defs><rect width="${W}" height="${H}" fill="#03050c" opacity="${dk}" mask="url(#${lid})"/>`}
  for(let x=0;x<=MW;x++)s+=`<path d="M${x*CELL} 0v${H}" stroke="#000" stroke-opacity=".22"/>`;for(let y=0;y<=MH;y++)s+=`<path d="M0 ${y*CELL}h${W}" stroke="#000" stroke-opacity=".22"/>`;
- const toks=dm?S.cbt.filter(c=>c.x!=null).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:sorted()[S.turn]?.id===c.id,dead:c.hp<=0,hid:c.hid,spd:c.st?.SPD,pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''})):m.tok;
- if(dm&&selId!=null){const t=toks.find(t=>t.id===selId);if(t){const r=(t.spd||6)/2*CELL;s+=`<circle cx="${t.x*CELL+20}" cy="${t.y*CELL+20}" r="${r}" fill="#d9b25f14" stroke="#d9b25f" stroke-dasharray="6 5"/>`}}
+ const toks=dm?S.cbt.filter(c=>c.x!=null).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:sorted()[S.turn]?.id===c.id,dead:c.hp<=0,hid:c.hid,spd:spdOf(c),mu:mvUsed(c),pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''})):m.tok;
+ const cmb=dm?S.turn>=0:!!m.cmb;
+ if(dm){const shown=new Set();const cur=toks.find(t=>t.cur&&!t.dead),sel=toks.find(t=>t.id===selId);
+  if(cur&&cur!==sel){s+=reachSvg(m.cells,drag&&drag.c.id===cur.id?Object.assign({},cur,{x:drag.sx,y:drag.sy}):cur,false,cmb)}
+  if(sel)s+=reachSvg(m.cells,drag&&drag.c.id===sel.id?Object.assign({},sel,{x:drag.sx,y:drag.sy}):sel,true,cmb)}
+ else{const mine=(m.tok||[]).filter(t=>t.u&&t.u===myId&&!t.dead),cur=(m.tok||[]).find(t=>t.cur&&!t.dead&&!(t.u&&t.u===myId));
+  if(cur&&cmb&&cur.side==='pc')s+=reachSvg(m.cells,cur,false,cmb);
+  if(showReach||pDrag)mine.forEach(t=>{const st=pDrag&&String(pDrag.t.id)===String(t.id);s+=reachSvg(m.cells,st?Object.assign({},t,{x:pDrag.sx,y:pDrag.sy}):t,st||t.cur,cmb)})}
  for(const k in fog){const[x,y]=k.split(',').map(Number);s+=dm?`<rect x="${x*CELL}" y="${y*CELL}" width="${CELL}" height="${CELL}" fill="#0a0c16" opacity=".5"/><path d="M${x*CELL} ${y*CELL+CELL}l${CELL} -${CELL}" stroke="#6a7090" stroke-opacity=".35"/>`:`<rect x="${x*CELL-.5}" y="${y*CELL-.5}" width="${CELL+1}" height="${CELL+1}" fill="#08090e"/>`}
  Object.entries(m.notes||{}).forEach(([k,n])=>{if(!dm&&(!n.v||fog[k]))return;const[x,y]=k.split(',').map(Number),X=x*CELL,Y=y*CELL,txt=String(n.t||'').slice(0,40),w=Math.min(220,txt.length*6.2+14);s+=`<g class="mnote${n.v?'':' hidn'}"><path d="M${X+20} ${Y+30}l-6 -10a8 8 0 1 1 12 0z" fill="${n.v?'#d9b25f':'#8a8f9a'}" stroke="#1a1a1a"/><circle cx="${X+20}" cy="${Y+15}" r="3" fill="#1a1a1a"/><rect x="${X+20-w/2}" y="${Y-14}" width="${w}" height="16" rx="4" fill="#111c" stroke="${n.v?'#d9b25f':'#8a8f9a'}" ${n.v?'':'stroke-dasharray="3 2"'}/><text x="${X+20}" y="${Y-3}" text-anchor="middle" font-size="10.5" font-family="Source Sans 3,sans-serif" fill="#f1ead8">${esc(txt)}</text></g>`});
  toks.forEach(t=>{const cx=t.x*CELL+20,cy=t.y*CELL+20,ring=t.side==='pc'?'#f4f4f4':t.side==='ally'?'#7fb069':'#2a0f0d';
@@ -1787,6 +1829,7 @@ function drawMap(svg,m,dm){const W=MW*CELL,H=MH*CELL;svg.setAttribute('viewBox',
   ${t.dead?'<path d="M-11 -11L11 11M11 -11L-11 11" stroke="#c8322b" stroke-width="4"/>':''}
   ${dm?`<title>${esc(t.n)}</title>`:`<text y="27" text-anchor="middle" font-size="10" font-family="Source Sans 3,sans-serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(t.n.length>14?t.n.slice(0,13)+'…':t.n)}</text>`}</g>`});
  const ru=dm?dmRuler:pRuler;if(ru){const[a,b]=[ru.a,ru.b],d=Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))*2,mx=(a[0]+b[0])/2*CELL+20,my=(a[1]+b[1])/2*CELL+20;s+=`<g pointer-events="none"><path d="M${a[0]*CELL+20} ${a[1]*CELL+20}L${b[0]*CELL+20} ${b[1]*CELL+20}" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${a[0]*CELL+20}" cy="${a[1]*CELL+20}" r="5" fill="#fff"/><circle cx="${b[0]*CELL+20}" cy="${b[1]*CELL+20}" r="5" fill="#d9b25f"/><rect x="${mx-30}" y="${my-24}" width="60" height="20" rx="5" fill="#111e" stroke="#d9b25f"/><text x="${mx}" y="${my-10}" text-anchor="middle" font-size="13" font-weight="700" fill="#f1ead8">${d} m</text></g>`}
+ s+=pingSvg();
  svg.innerHTML=s}
 function renderMap(){$('#mapBg').value=S.map.bg;$('#mapDark').checked=S.map.dk!==false;drawMap($('#map'),Object.assign({},S.map,{dark:darkLv()}),true);renderMapBtn();renderSel()}
 function renderMapBtn(){$('#mapShow').textContent=S.pv==='harita'?'Oyunculara sahneyi göster':'Haritayı oyunculara göster'}
@@ -1795,19 +1838,22 @@ $('#selBox').onclick=e=>{const a=e.target.dataset.sel,c=S.cbt.find(x=>x.id===sel
 const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*MW*CELL,y:(e.clientY-r.top)/r.height*MH*CELL}};
 const mapEl=$('#map');
 mapEl.addEventListener('pointerdown',e=>{const p=svgPt(mapEl,e),cx=Math.floor(p.x/CELL),cy=Math.floor(p.y/CELL);const tg=e.target.closest('.tok');
+ if(brush==='move'&&!tg&&dblTap(cx,cy)){sendPing(cx,cy);return}
  if(brush==='move'){if(tg){const id=+tg.dataset.id,c=S.cbt.find(x=>x.id===id);selId=id;drag={c,el:tg,sx:c.x,sy:c.y};mapEl.setPointerCapture(e.pointerId);renderMap();drag.el=mapEl.querySelector(`.tok[data-id="${id}"]`)}else{selId=null;renderMap()}return}
  const k=cx+','+cy;if(cx<0||cy<0||cx>=MW||cy>=MH)return;
  if(brush==='ruler'){dmRuler={a:[cx,cy],b:[cx,cy],on:1};mapEl.setPointerCapture(e.pointerId);renderMap();return}
+ if(brush==='ping'){sendPing(cx,cy);return}
  if(brush==='note'){const n=S.map.notes[k];const t=prompt(n?'Notu düzenle (boş bırakırsan silinir):':'Bu kareye not:',n?.t||'');if(t==null)return;if(!t.trim())delete S.map.notes[k];else S.map.notes[k]={t:t.trim().slice(0,40),v:n?n.v:$('#noteVis').checked};renderMap();save();return}
  if(brush==='aoe'){const i=S.map.aoe.findIndex(a=>a.x===cx&&a.y===cy);if(i>=0)S.map.aoe.splice(i,1);else S.map.aoe.push({x:cx,y:cy,r:+$('#aoeR').value,c:$('#aoeC').value});renderMap();save();return}
  if(brush==='fogw'){paint=S.map.fog[k]?'unfog':'fog';if(paint==='fog')S.map.fog[k]=1;else delete S.map.fog[k];mapEl.setPointerCapture(e.pointerId);renderMap();return}
  if(brush==='erase'){delete S.map.notes[k];S.map.aoe=S.map.aoe.filter(a=>!(a.x===cx&&a.y===cy))}
  paint=brush==='erase'||S.map.cells[k]===brush?'erase':brush;if(paint==='erase')delete S.map.cells[k];else S.map.cells[k]=paint;mapEl.setPointerCapture(e.pointerId);renderMap()});
 mapEl.addEventListener('pointermove',e=>{const p=svgPt(mapEl,e);
- if(drag){drag.el?.setAttribute('transform',`translate(${p.x} ${p.y})`);const cx=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),cy=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));const dist=Math.max(Math.abs(cx-drag.sx),Math.abs(cy-drag.sy))*2;$('#mapInfo').textContent=`${drag.c.name}: ${dist} m${drag.c.st?.SPD?` (SPD ${drag.c.st.SPD} m, koşu ${drag.c.st.SPD*3} m)`:''}`;return}
+ if(drag){drag.el?.setAttribute('transform',`translate(${p.x} ${p.y})`);const cx=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),cy=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));$('#mapInfo').textContent=mvText(drag.c,drag.sx,drag.sy,cx,cy);return}
  if(dmRuler?.on){const cx=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),cy=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));if(cx!==dmRuler.b[0]||cy!==dmRuler.b[1]){dmRuler.b=[cx,cy];renderMap()}return}
  if(paint){const cx=Math.floor(p.x/CELL),cy=Math.floor(p.y/CELL),k=cx+','+cy;if(cx<0||cy<0||cx>=MW||cy>=MH)return;if(paint==='fog'||paint==='unfog'){if(paint==='fog'&&!S.map.fog[k]){S.map.fog[k]=1;renderMap()}else if(paint==='unfog'&&S.map.fog[k]){delete S.map.fog[k];renderMap()}return}if(paint==='erase'){if(S.map.cells[k]){delete S.map.cells[k];renderMap()}}else if(S.map.cells[k]!==paint){S.map.cells[k]=paint;renderMap()}}});
-const endPtr=e=>{if(drag){const p=svgPt(mapEl,e);drag.c.x=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL)));drag.c.y=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));const dist=Math.max(Math.abs(drag.c.x-drag.sx),Math.abs(drag.c.y-drag.sy))*2;if(dist)log(`${drag.c.name} ${dist} m hareket etti`,'Harita');drag=null;renderMap();save()}
+const endPtr=e=>{if(drag){const p=svgPt(mapEl,e),c=drag.c,x=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),y=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));const sx=drag.sx,sy=drag.sy;drag=null;
+  if(sx==null||x!==sx||y!==sy){c.x=x;c.y=y;if(sx!=null)logMove(c,sx,sy,x,y)}renderMap();save()}
  if(dmRuler?.on)dmRuler.on=0;
  if(paint){paint=null;save()}};
 mapEl.addEventListener('pointerup',endPtr);mapEl.addEventListener('pointercancel',endPtr);
@@ -2000,11 +2046,11 @@ function renderSky(env,bg){const t=TOD.find(x=>x.k===env?.tod)||TOD[2],w=env?.wx
  $('#wx1').className='wx'+(w==='yagmur'||w==='firtina'?' wx-rain':w==='kar'?' wx-snow':w==='sis'?' wx-fog':'');
  $('#wx2').className='wx'+(w==='firtina'?' wx-flash':'');
  const wn=WX.find(x=>x.k===w)?.n;$('#pEnv').textContent=`Gün ${env?.day||1} · ${t.n}${w!=='acik'?' · '+wn:''}`}
-function renderPV(p){if(!p)return;
+function renderPV(p){if(!p)return;if(pDrag||(pRuler&&pRuler.on&&p!==pvData)){pvLater=true;return}
  const t=p.screen?.title||'',x=p.screen?.text||'',isMap=p.pv==='harita';
  renderSky(p.env,p.screen?.bg);
  $('#pHero').classList.toggle('hide',isMap);$('#pMapBox').classList.toggle('hide',!isMap);
- if(isMap){drawMap($('#pMap'),p.map,false);$('#pMapTitle').textContent=(t||'Savaş')+(p.ord?.some(o=>o.cur)?` · Tur ${p.round}`:'')}
+ if(isMap){drawMap($('#pMap'),pvMapView(p.map),false);$('#pmTools').classList.toggle('hide',role!=='pc');if(role==='pc')legend();$('#pMapTitle').textContent=(t||'Savaş')+(p.ord?.some(o=>o.cur)?` · Tur ${p.round}`:'')}
  $('#pTitle').textContent=t||' ';$('#pText').textContent=isMap?'':x;$('#pText').classList.toggle('hide',isMap);$('#pv .body').classList.toggle('solo',isMap);
  $('#pRound').textContent=p.ord?.some(o=>o.cur)?`· Tur ${p.round}`:'';
  $('#pOrd').innerHTML=(p.ord||[]).map(o=>`<span class="${o.cur?'cur':''}"><span class="sig" style="background:${esc(o.col)}">${esc(o.i)}</span>${esc(o.n)}<small>${esc(o.st)}</small></span>`).join('');
@@ -2680,7 +2726,14 @@ function ingestRoll(u,r,live){const n=+r?.n||0;if(!(n>(seenRoll[u]||0)))return f
  S.last={l:`${c.name}: ${l}`,v,k,s,r:rr,n:Date.now()};pushFeed(S.last);log(`${c.name}: ${l} = ${v}${k==='crit'?' (kritik!)':k==='fum'?' (fumble)':''}${s?' · '+s:''}`,'🎲 Oyuncu');return true}
 function applyMove(c,m,live){const n=+m?.n||0;if(!(n>(c.mvN||0)))return false;c.mvN=n;if(!live)return false;
  const x=Math.max(0,Math.min(MW-1,Math.round(+m.x))),y=Math.max(0,Math.min(MH-1,Math.round(+m.y)));if(!Number.isFinite(x)||!Number.isFinite(y))return false;
- const dist=c.x==null?0:Math.max(Math.abs(x-c.x),Math.abs(y-c.y))*2;c.x=x;c.y=y;if(dist)log(`${c.name} ${dist} m hareket etti`,'Harita');return true}
+ if(c.x===x&&c.y===y)return false;const sx=c.x,sy=c.y;c.x=x;c.y=y;if(sx!=null)logMove(c,sx,sy,x,y);return true}
+/* yolun gerçek uzunluğu (engeller ve zor zemin dahil) */
+function pathCost(c,sx,sy,x,y){const R=reach(S.map.cells,sx,sy,999);return R.has(x+','+y)?R.get(x+','+y):Math.max(Math.abs(x-sx),Math.abs(y-sy))*2}
+function mvText(c,sx,sy,x,y){const cost=pathCost(c,sx,sy,x,y),spd=spdOf(c),u=mvUsed(c),left=spd-u,runLeft=spd*3-u;
+ return`${c.name}: ${cost} m${S.turn>=0?` · bu tur kalan: hareket ${Math.max(0,left)} m, koşu ${Math.max(0,runLeft)} m`:` · hareket ${spd} m, koşu ${spd*3} m`}${S.turn>=0&&cost>runLeft?' · menzil dışı!':S.turn>=0&&cost>left?' · koşu':''}`}
+function logMove(c,sx,sy,x,y){const cost=pathCost(c,sx,sy,x,y),spd=spdOf(c),u=mvUsed(c);
+ if(S.turn>=0){c.mv={r:S.round,u:u+cost}}
+ const tag=S.turn>=0?(u+cost>spd*3?' (menzil dışı!)':u+cost>spd?' (koşu)':''):'';log(`${c.name} ${cost} m hareket etti${tag}`,'Harita')}
 function applyCharDoc(u,raw,first){const dt=cleanChar(raw);charDocs[u]=dt;let ch=false;
  let c=S.cbt.find(x=>x.uid===u);
  if(!c){if((S.gone||[]).includes(u))return false;c=pcSheet({id:S.nid++,uid:u,st:{},sk:[],wp:[]});S.cbt.push(c);if(!first)log(`${dt.name} masaya katıldı`,'Masa');ch=true}
@@ -2773,14 +2826,39 @@ function mergeMe(raw){const dt=cleanChar(raw);if(!me){me=dt;lastMe=pickF(dt);if(
  let sheetCh=false,ch=false;SYNCF.forEach(k=>{if(JSON.stringify(dt[k])!==JSON.stringify(lastMe[k])){me[k]=clone(dt[k]);lastMe[k]=clone(dt[k]);ch=true;if(!['hp','cond','ds'].includes(k))sheetCh=true}});
  if(!ch)return;rosterPut(me);const foc=$('#mySheet').contains(document.activeElement);if(sheetCh&&!foc)renderMe();else renderMeStat()}
 /* oyuncu haritada kendi jetonunu sürükler */
-let pDrag=null;const pMapEl=$('#pMap');
+let pDrag=null,showReach=true,pingArm=false,pvLater=false,pendMv=null,pLong=null;const pMapEl=$('#pMap');
+try{showReach=localStorage.getItem('wdm-reach')!=='0'}catch(e){}
+$('#pReach').setAttribute('aria-pressed',showReach);
+$('#pReach').onclick=()=>{showReach=!showReach;$('#pReach').setAttribute('aria-pressed',showReach);try{localStorage.setItem('wdm-reach',showReach?'1':'0')}catch(e){}if(pvData)renderPV(pvData)};
+$('#pPing').onclick=()=>{pingArm=!pingArm;$('#pPing').setAttribute('aria-pressed',pingArm);pMapEl.classList.toggle('pinging',pingArm);pMsg(pingArm?'İşaret atmak istediğin kareye dokun.':'')};
+function pMsg(t,bad){const m=$('#pMapMsg');m.textContent=t||'';m.classList.toggle('bad',!!bad)}
+function myTok(){return(pvData?.map?.tok||[]).find(t=>t.u&&t.u===myId)}
+function legend(){const t=myTok();if(!t||pDrag)return;const cmb=!!pvData?.map?.cmb,spd=+t.spd||6,u=cmb?(+t.mu||0):0;
+ pMsg(cmb?`${t.cur?'Sıra sende. ':''}Bu tur kalan: hareket ${Math.max(0,spd-u)} m, koşu ${Math.max(0,spd*3-u)} m. Mavi kareler yürüyerek, sarılar koşarak.`:`Hareket ${spd} m, koşu ${spd*3} m. Jetonunu sürükle; çift tıklayarak ya da "İşaret at" ile işaret bırak.`)}
+function sendPing(x,y){if(!(x>=0&&y>=0&&x<MW&&y<MH))return;const d={x,y,u:myId||'dm',n:role==='dm'?'DM':(me?.name||'Oyuncu'),col:role==='dm'?'#d9b25f':(me?.col||'#6f9fd8')};
+ addPing(d);room?.emit('ping',d).catch(()=>{})}
 const pCell=e=>{const p=svgPt(pMapEl,e);return[Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)))]};
-pMapEl.addEventListener('pointerdown',e=>{if(!pvData?.map)return;const tg=e.target.closest('.tok');const t=tg&&(pvData?.map?.tok||[]).find(t=>String(t.id)===tg.dataset.id);
- if(!t||role!=='pc'||!me||t.u!==myId){const c=pCell(e);pRuler={a:c,b:c,on:1};pMapEl.setPointerCapture(e.pointerId);renderPV(pvData);return}
- pDrag={t,el:tg,sx:t.x,sy:t.y};pMapEl.setPointerCapture(e.pointerId)});
-pMapEl.addEventListener('pointermove',e=>{if(pRuler?.on){const c=pCell(e);if(c[0]!==pRuler.b[0]||c[1]!==pRuler.b[1]){pRuler.b=c;renderPV(pvData)}return}if(!pDrag)return;const p=svgPt(pMapEl,e);pDrag.el.setAttribute('transform',`translate(${p.x} ${p.y})`)});
-const pEnd=e=>{if(pRuler?.on){pRuler.on=0;setTimeout(()=>{if(pRuler&&!pRuler.on){pRuler=null;renderPV(pvData)}},2500);return}if(!pDrag)return;const p=svgPt(pMapEl,e),x=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),y=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));const t=pDrag.t;pDrag=null;
- if(x===t.x&&y===t.y){renderPV(pvData);return}t.x=x;t.y=y;const mv={x,y,n:Date.now()};if(db&&canWrite!==false)dbPut(meRef(),{move:mv});room?.emit('move',Object.assign({u:myId},mv)).catch(()=>{});renderPV(pvData)};
+pMapEl.addEventListener('pointerdown',e=>{if(!pvData?.map)return;
+ if(pingArm){const c=pCell(e);sendPing(c[0],c[1]);pingArm=false;$('#pPing').setAttribute('aria-pressed','false');pMapEl.classList.remove('pinging');legend();return}
+ const tg=e.target.closest('.tok');const t=tg&&(pvData?.map?.tok||[]).find(t=>String(t.id)===tg.dataset.id);
+ if(!t||role!=='pc'||!me||t.u!==myId){const c=pCell(e);if(dblTap(c[0],c[1])){pRuler=null;sendPing(c[0],c[1]);return}if(e.pointerType==='touch'){clearTimeout(pLong);pLong=setTimeout(()=>{pLong=null;if(pRuler&&pRuler.on&&pRuler.b[0]===c[0]&&pRuler.b[1]===c[1]){pRuler=null;sendPing(c[0],c[1])}},550)}
+  pRuler={a:c,b:c,on:1};pMapEl.setPointerCapture(e.pointerId);renderPV(pvData);return}
+ if(t.dead){pMsg('Karakterin yerde; hareket edemez.',true);return}
+ const cmb=!!pvData.map.cmb,spd=+t.spd||6,u=cmb?(+t.mu||0):0;
+ pDrag={t:Object.assign({},t),el:tg,sx:t.x,sy:t.y,R:reach(pvData.map.cells||{},t.x,t.y,cmb?Math.max(0,spd*3-u):999),mv:spd-u,run:spd*3-u,cmb};pMapEl.setPointerCapture(e.pointerId);
+ drawMap(pMapEl,pvMapView(pvData.map),false);pDrag.el=pMapEl.querySelector(`.tok[data-id="${CSS.escape(String(t.id))}"]`)});
+/* bekleyen hareket: DM onaylayana kadar jeton yeni yerinde kalsın */
+function pvMapView(m){if(!pendMv||!m)return m;if(Date.now()>pendMv.until){pendMv=null;return m}
+ const t=(m.tok||[]).find(t=>String(t.id)===String(pendMv.id));if(!t)return m;if(t.x===pendMv.x&&t.y===pendMv.y){pendMv=null;return m}
+ return Object.assign({},m,{tok:m.tok.map(x=>x===t?Object.assign({},x,{x:pendMv.x,y:pendMv.y}):x)})}
+pMapEl.addEventListener('pointermove',e=>{if(pRuler?.on){const c=pCell(e);if(c[0]!==pRuler.b[0]||c[1]!==pRuler.b[1]){pRuler.b=c;if(pLong){clearTimeout(pLong);pLong=null}renderPV(pvData)}return}if(!pDrag)return;const p=svgPt(pMapEl,e);pDrag.el?.setAttribute('transform',`translate(${p.x} ${p.y})`);
+ const c=pCell(e),k=c[0]+','+c[1],cost=pDrag.R.get(k);if(c[0]===pDrag.sx&&c[1]===pDrag.sy){pMsg('');return}
+ if(cost==null)pMsg(pDrag.cmb?'Oraya bu tur ulaşamazsın.':'Oraya doğrudan gidilemiyor (engel).',true);else pMsg(`${cost} m${pDrag.cmb?(cost>pDrag.mv?' · koşu':' · yürüyerek'):''}`,false)});
+const pEnd=e=>{if(pLong){clearTimeout(pLong);pLong=null}if(pRuler?.on){pRuler.on=0;setTimeout(()=>{if(pRuler&&!pRuler.on){pRuler=null;renderPV(pvData)}},2500);return}if(!pDrag)return;const p=svgPt(pMapEl,e),x=Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),y=Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)));const D=pDrag;pDrag=null;
+ if(e.type==='pointercancel'||(x===D.sx&&y===D.sy)){pvLater=false;renderPV(pvData);return}
+ const cost=D.R.get(x+','+y);if(cost==null){pvLater=false;renderPV(pvData);pMsg(D.cmb?'Bu tur oraya ulaşamazsın; jetonun yerinde kaldı.':'Oraya doğrudan gidilemiyor; jetonun yerinde kaldı.',true);return}
+ pendMv={id:D.t.id,x,y,until:Date.now()+8000};const mv={x,y,n:Date.now()};if(db&&canWrite!==false)dbPut(meRef(),{move:mv});room?.emit('move',Object.assign({u:myId},mv)).catch(()=>{});
+ pvLater=false;renderPV(pvData);pMsg(`${cost} m hareket ettin${D.cmb&&cost>D.mv?' (koşu)':''}.`)};
 pMapEl.addEventListener('pointerup',pEnd);pMapEl.addEventListener('pointercancel',pEnd);
 function uniqPeers(){const seen=new Set();return peerList.filter(p=>{if(p.kind!=='viewer')return false;const k=(p.by||Math.random())+'|'+(p.presence?.r||'')+'|'+(p.presence?.u||'');if(seen.has(k))return false;seen.add(k);return true})}
 async function renderPlPeers(){if(role!=='pc')return;const ids=peerList.map(p=>p.by).filter(Boolean);let ps={};try{ps=usr&&ids.length?await usr.profiles(ids):{}}catch(e){}
@@ -2880,6 +2958,7 @@ async function connect(){
   r.on('roll',m=>{const dd=m.data||{};if(typeof dd.u!=='string')return;
    if(role==='dm'&&!isPV()){if(ingestRoll(dd.u,dd,true)){renderAll();save()}}
    else if(role==='pc'&&!m.sameTab&&pvData){const o=(pvData.ord||[]).find(o=>o.u===dd.u);pvData=Object.assign({},pvData,{last:{l:`${o?o.n:'Bir oyuncu'}: ${String(dd.l||'Zar').slice(0,60)}`,v:Math.round(+dd.v||0),k:['crit','fum'].includes(dd.k)?dd.k:'',s:String(dd.s||'').slice(0,60),r:+dd.r>=1&&+dd.r<=10?Math.round(+dd.r):0,n:Date.now()}});renderPV(pvData)}});
+  r.on('ping',m=>{if(m.isMe||m.sameTab)return;addPing(m.data||{})});
   r.on('move',m=>{if(role!=='dm'||isPV())return;const dd=m.data||{};const c=S.cbt.find(x=>x.uid&&x.uid===dd.u);if(c&&applyMove(c,dd,true)){renderAll();save()}});
   r.onPeers(ch=>{peerList=[...ch.peers];renderTable();renderPlPeers();renderLobby()});
   if(role==='pc')r.presence({r:'pc',u:myId}).catch(()=>{});else if(role==='dm')r.presence({r:'dm'}).catch(()=>{});else if(!isPV())r.presence({r:'lobby'}).catch(()=>{});
