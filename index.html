@@ -1626,37 +1626,7 @@ const RUMORS=[
  'Göl kıyısındaki çamaşırcı kadınlar sabahları suda bir kadın yüzü görüyor. Gülümsüyormuş.'
 ];
 
-const REF=`<h2>Hızlı kurallar</h2>
-<div class="scroll"><table><tr><th>Zorluk</th><th>DC</th></tr><tr><td>Kolay</td><td>10</td></tr><tr><td>Ortalama</td><td>14</td></tr><tr><td>Zorlayıcı</td><td>18</td></tr><tr><td>Zor</td><td>20</td></tr><tr><td>Neredeyse imkânsız</td><td>30</td></tr></table></div>
-<p class="note">DC'ye eklenir: parça yok +2, alet yok +3, dikkat dağıtıcı +3, saldırı altında +5, sarhoş +3, uykusuz +3, düşmanca ortam +4, loş ışık +2, karanlık +5. DC'ye eşit atmak başarısızlıktır; rakibe karşı eşitlikte savunan kazanır.</p>
-<h3 style="margin-top:12px">Turda: SPD metre hareket + 1 eylem</h3>
-<div class="scroll"><table>
-<tr><td>Hızlı vuruş</td><td>Cezasız 2 saldırı (yay 1)</td></tr>
-<tr><td>Güçlü vuruş</td><td>-3, çift hasar (arbalet yapamaz)</td></tr>
-<tr><td>Ek saldırı</td><td>1 STA, -3</td></tr>
-<tr><td>Koş</td><td>SPD × 3 metre</td></tr>
-<tr><td>Aktif kaçın</td><td>Tüm tur; yakın saldıranlara -2</td></tr>
-<tr><td>Nişan al</td><td>Tur başına +1 (en fazla +3)</td></tr>
-<tr><td>Nefeslen</td><td>REC kadar STA</td></tr>
-<tr><td>2. ve sonraki savunmalar</td><td>Her biri 1 STA</td></tr>
-</table></div>
-<h3 style="margin-top:12px">Savunmalar</h3>
-<div class="scroll"><table>
-<tr><td>Kaçınma</td><td>Dodge/Escape</td></tr>
-<tr><td>Yer değiştirme</td><td>Athletics; kurtulur ve ½ SPD hareket</td></tr>
-<tr><td>Bloklama</td><td>Silah yeteneği (kalkan: Melee); silah 1 dayanıklılık kaybeder; oku sadece kalkan bloklar</td></tr>
-<tr><td>Savuşturma</td><td>Silah yeteneği -3; saldıran sendeler; ok savuşturulmaz</td></tr>
-</table></div>
-<h3 style="margin-top:12px">Saldırı değiştiricileri</h3>
-<p class="note">Hareketsiz hedef +4 · pusu +5 · kaçınan hedef -2 · REF&gt;10 hareketli hedef -3 · hızlı çekme -3 · ışık ya da tozla kör -3 · koşarken ateş -3 · nişan +1/tur · siluet +2 · sekme -5 · görüş alanı dışından +3 · küçük hedef +2, büyük -2, dev -4. Menzil DC: dibinde 10, yakın 15, orta 20, uzak 25, aşırı 30.</p>
-<h3 style="margin-top:12px">Yara, ölüm, sersemleme</h3>
-<p class="note">Yara eşiği = maks HP / 5: altına düşen REF, DEX, INT, WILL'i yarıya indirir. HP ≤ 0: ölüm durumu, statlar ⅓, her tur Death save (1d10, Stun değerinin altı; her seferinde ek -1). Kurtarmak: First Aid, DC = 0'ın kaç altında. Stun save: 1d10, Stun değerinin altında. Sersem karakteri vurmak için DC 10 yeter; ilk darbe ayıltır.</p>
-<h3 style="margin-top:12px">Hayalet ve elementa</h3>
-<p class="note">Organ hasarına dayanan kritikler (yabancı cisim, yırtık dalak, yırtık mide, delik akciğer, septik şok) yerine ek hasar verir: Basit +5, Karmaşık +10, Zor +15, Ölümcül +20. Hayaletlerin bacağı yoktur; bacak gelirse yeri yeniden at.</p>
-<h3 style="margin-top:12px">Büyü ve işaretler</h3>
-<p class="note">Büyü: 1d10 + WILL + Spell Casting. Vigor'u aşan her STA = 5 HP. İşaret STA'sı en fazla 7. Aard: sendeletir, %10 + STA×%10 yere düşürür. Igni: STA başına 1d6, %50 tutuşturur. Yrden: 3 m daire, STA kadar SPD/REF cezası, maddesizi maddeleştirir. Quen: STA başına 1 saldırı engeller. Axii: sersemletir; Resist Magic. Canavarlar çelikten yarım hasar alır (kurtlar gibi hayvanlar hariç).</p>
-<h3 style="margin-top:12px">Adrenalin (isteğe bağlı)</h3>
-<p class="note">Her kritik vuruş 1d6 adrenalin zarı verir (en fazla BODY kadar). Harcamak: +1d6 hasar ya da 1d6 geçici HP; her biri 10 STA. Savaş bitince kaybolur.</p>`;
+const REF='';
 
 /* ================= HARİTA VERİSİ ================= */
 const MW=20,MH=12,CELL=40;
@@ -1813,7 +1783,7 @@ function renderCbt(){
  $('#rndTop').textContent=S.round;
  $('#sampleNote').classList.toggle('hide',!S.sample);
  const opts='<option value="">— seç —</option>'+L.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
- const keep=[$('#dTo').value,$('#oWho').value];$('#dTo').innerHTML=opts;$('#oWho').innerHTML=opts;$('#dTo').value=keep[0];$('#oWho').value=keep[1];{const ct=$('#crTo'),kv=ct.value;ct.innerHTML=opts;ct.value=kv}
+ const keep=[$('#dTo').value,$('#oWho').value];$('#dTo').innerHTML=opts;$('#oWho').innerHTML=opts;$('#dTo').value=keep[0];$('#oWho').value=keep[1];if(document.activeElement!==$('#rWho')&&document.activeElement!==$('#rWhat')){rpWhoOpts();rpWhatOpts()}{const ct=$('#crTo'),kv=ct.value;ct.innerHTML=opts;ct.value=kv}
 }
 $('#cbList').addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;const box=t.closest('.cb');const c=S.cbt.find(x=>x.id==box.dataset.id);if(!c)return;
@@ -1920,7 +1890,7 @@ $('#scenes').onclick=e=>{const i=e.target.dataset.sc;if(i==null)return;const s=S
 $('#cShow').onclick=()=>{S.screen={title:$('#cT').value.trim(),text:$('#cX').value,bg:$('#cBg').value};S.pv='sahne';renderMapBtn();log(`Oyuncu ekranı: ${S.screen.title||'metin'}`);save();renderStage()};
 $('#cSave').onclick=()=>{const t=$('#cT').value.trim(),x=$('#cX').value;if(!t&&!x.trim()){toastSt('Önce bir başlık ya da metin yaz.');return}S.scn=S.scn||[];S.scn.unshift(scNew({t,ra:x,bg:$('#cBg').value}));save();renderStage();toastSt('Sahnelerim\'e kaydedildi.')};
 $('#blank').onclick=()=>{S.screen={title:'',text:'',bg:S.screen.bg};S.last=null;S.pv='sahne';renderMapBtn();log('Oyuncu ekranı karartıldı');save();renderStage()};
-$('#refBox').innerHTML=REF;
+
 
 /* ================= HARİTA ================= */
 let brush='move',selId=null,drag=null,paint=null,dmRuler=null,pRuler=null;
@@ -3415,6 +3385,301 @@ document.addEventListener('click',e=>{const mb=e.target.closest('[data-met]');if
  if(lb.dataset.lb==='npc'&&sc.npc)npcLbx(sc.npc)});
 
 /*STG-END*/
+/*RUL-START*/
+/* ================= ZAR SEÇİCİ + GENİŞ KURALLAR =================
+   Kaynak: The Witcher TRPG temel kitap. "s.X" = kitabın sayfası. "Öneri" = kitapta olmayan, Conjunction'a ait uyarlama. */
+
+/* ---------- beceri açıklamaları ---------- */
+const SKD={
+ awa:'Etrafındakini fark etmek: saklanan biri, tuzak, iz, garip bir ses. Karşısında: Gizlilik, El çabukluğu, Kılık değiştirme.',
+ bus:'Alım satım, pazarlık, bir malın gerçek değerini bilmek, dükkân işletmek.',
+ ded:'İpuçlarını birleştirip sonuç çıkarmak; olay yeri, ceset ya da belge incelemek.',
+ edu:'Okuma yazma, tarih, yasa, coğrafya, matematik gibi okul bilgisi.',
+ lan:'Bilinmeyen bir dili konuşmak ya da çözmek.',
+ mon:'Canavarların türü, zaafları ve davranışları. Witcher eğitimi olan bunun yerine onu atar.',
+ soc:'Soylular ve resmi ortamlarda doğru davranmak, protokol, unvan bilgisi.',
+ str:'Yeraltı dünyasını tanımak: kim ne satar, söylenti nereden toplanır, kime rüşvet verilir.',
+ tac:'Savaş planı yapmak, düşmanın düzenini okumak, pusu yeri seçmek.',
+ wil:'Doğada hayatta kalmak: iz sürmek, yön bulmak, av, kamp kurmak, havayı okumak.',
+ tea:'Bildiğin bir beceriyi başkasına öğretmek (öğrencinin ulaşabileceği sınır = Öğretme ile senin becerinin ortalaması).',
+ lcs:'Ortak Dil: Kuzey Krallıkları\'nın dili.',les:'Kadim Dil (Hen Llinge): elflerin ve Nilfgaard\'ın dili.',ldw:'Cüce dili (Vran).',
+ bra:'Yumruk, tekme, boğuşma, kafa atma; silahsız savunma.',
+ dod:'Saldırıdan kaçmak ya da boğuşmadan sıyrılmak. En temel savunma.',
+ mel:'Balta, topuz, çekiç, sopa gibi tek elli silahlar; kalkanla blok da bununla atılır.',
+ rid:'Bineği kontrol etmek, binekli savaş, at üstünde zor hareketler.',
+ sai:'Tekne ve gemi kullanmak, denizde yön bulmak.',
+ smb:'Hançer, bıçak, stiletto gibi küçük bıçaklar; fırlatma bıçakları.',
+ sta:'Mızrak, asa, teber, kargı gibi uzun saplı silahlar.',
+ swo:'Her türlü kılıç: uzun kılıç, witcher kılıçları, kısa kılıç, kılıç-kalkan.',
+ arc:'Yay ile ok atmak.',
+ ath:'Tırmanma, atlama, koşma, yüzme, taş ya da balta fırlatma; "yer değiştirme" savunması.',
+ cro:'Arbalet kullanmak. Arbaletle hızlı ve güçlü vuruş yapılamaz.',
+ sle:'Yankesicilik, gizlice bir şey almak ya da koymak, hokkabazlık. Karşısında: Farkındalık.',
+ ste:'Saklanmak, sessiz hareket etmek, birini izlemek. Karşısında: Farkındalık.',
+ phy:'Kaba kuvvet: kaldırmak, itmek, kapı kırmak, boğuşmadan çıkmak.',
+ end:'Zehir, hastalık, içki, soğuk ve yorgunluğa dayanmak. Zehirden kurtulma atışı.',
+ cha:'İnsanlara kendini sevdirmek, ilk izlenim, sohbet.',
+ dec:'Yalan söylemek, blöf yapmak, kandırmak. Karşısında: İnsan sezgisi.',
+ art:'Resim, heykel, yazı, beste gibi sanat eserleri yaratmak.',
+ gam:'Zar pokeri, gwent ve kumar; hileyi fark etmek ya da hile yapmak.',
+ gro:'Kılık kıyafet, bakım, iyi görünmek. Sosyal etkiyi artırır.',
+ hum:'Karşındakinin yalan söyleyip söylemediğini ve niyetini sezmek.',
+ lea:'Bir grubu yönetmek, moral vermek, emir vermek.',
+ per:'Mantık ve sözle ikna etmek, pazarlıkta karşı tarafı yola getirmek. Karşısında: Baskıya direnç.',
+ prf:'Sahne, oyunculuk, şarkı, kalabalığa gösteri.',
+ sed:'Çekicilikle birini etkilemek, baştan çıkarmak.',
+ alc:'İksir, yağ, bomba ve ilaç yapmak (formül +2).',
+ cra:'Silah, zırh ve alet yapmak, onarmak (çizim +2).',
+ dis:'Kılık değiştirmek, başka biri gibi görünmek. Karşısında: Farkındalık.',
+ fir:'Kanamayı durdurmak, kritik yarayı stabilize etmek, ölüm durumundakini kurtarmak.',
+ frg:'Belge, mühür ve imza taklit etmek.',
+ pic:'Kilit açmak.',
+ trp:'Tuzak kurmak ve sökmek.',
+ cou:'Korkuya ve gözdağına direnmek.',
+ hex:'Lanet örmek.',
+ int:'Korkutarak birine istediğini yaptırmak. Karşısında: Cesaret.',
+ spe:'Büyü yapmak ve witcher işaretleri. Formül: WILL + Büyü + 1d10.',
+ rma:'Büyüye, illüzyona ve zihin kontrolüne direnmek (Axii\'ye karşı).',
+ rco:'İkna, baskı, sorgu ve işkenceye direnmek.',
+ rit:'Ritüel büyü yapmak.'
+};
+(W.PROFS?Object.values(W.PROFS):[]).forEach(p=>{if(p.ds&&p.dsd)SKD[p.ds]=p.dsd+' (Tanımlayıcı beceri: '+p.n+')'});
+
+/* ---------- zar seçici ---------- */
+const RP={lbl:''};
+const RP_COMMON=['awa','hum','ded','ste','ath','per','dec','cou','end','fir','wit','mon'];
+const RP_DEF=[['dod','Kaçınma','REF','dod',0,'Saldırıdan kaçarsın. Turdaki ilk savunma bedava, sonrakiler 1 STA.'],
+ ['rep','Yer değiştirme','DEX','ath',0,'Saldırıdan kurtulur ve SPD\'nin yarısı kadar yer değiştirirsin.'],
+ ['blk','Blok','REF','',0,'Silahının becerisiyle. Silah 1 dayanıklılık, kalkan 1 SP kaybeder. Oku yalnızca kalkan bloklar.'],
+ ['par','Savuşturma','REF','',-3,'Silah becerisi -3. Başarırsan saldıran sendeler. Ok savuşturulamaz, fırlatılan silaha -5.']];
+const RP_MAGIC=[['spe','Büyü yap','WILL','spe','STA bedeli Vigor eşiğini aşarsa aşan her puan 5 HP.'],['sign','Witcher işareti','WILL','spe','STA en fazla 7. Aard, Igni, Yrden, Quen, Axii.'],['rit','Ritüel','WILL','rit',''],['hex','Lanet ör','WILL','hex',''],['rma','Büyüye diren','WILL','rma','Axii, illüzyon ya da zihin büyüsüne karşı.']];
+const RP_QM={atk:[['amb','Pusu',5],['imm','Hareketsiz hedef',4],['sil','Hedef siluet',2],['aim','Nişan aldı (tur başına)',1],['adg','Hedef aktif kaçınıyor',-2],['str','Güçlü vuruş',-3],['xat','Ek saldırı',-3],['fst','Hızlı hedef (REF > 10)',-3],['fd','Hızlı çekiş',-3],['dual','Çift silah',-3],['run','Koşarken atış',-3],['bli','Kör / tozdan göremiyor',-3],['ric','Sekme atışı',-5],['prn','Yerde',-2],['stg','Sendelemiş',-2],['hd','Nişan: baş (×3)',-6],['to','Nişan: gövde',-1],['ar','Nişan: kol (×½)',-3],['lg','Nişan: bacak (×½)',-2],['sm','Küçük hedef',2],['lgS','Büyük hedef',-2],['hg','Dev hedef',-4],['pb','Menzil: dibinde',5],['md','Menzil: orta',-2],['lo','Menzil: uzun',-4],['ex','Menzil: çok uzun',-6]],
+ dc:[['np','Parça eksik',2],['nt','Alet yok',3],['ds','Dikkat dağıtıcı ortam',3],['ua','Saldırı altında',5],['dr','Sarhoş',3],['sl','Uykusuz',3],['ho','Düşmanca ortam',4],['dim','Loş ışık',2],['dk','Karanlık',5]]};
+
+function rpWho(){const v=$('#rWho')?.value;return v?S.cbt.find(x=>String(x.id)===v):null}
+function rpWhoOpts(){const sel=$('#rWho');if(!sel)return;const cur=sel.value;
+ sel.innerHTML='<option value="">— Elle gir —</option>'+sorted().map(c=>`<option value="${c.id}">${esc(c.name)}${c.side==='pc'?' (oyuncu)':c.side==='npc'?'':' (dost)'}</option>`).join('');
+ sel.value=S.cbt.some(c=>String(c.id)===cur)?cur:''}
+function rpWhatOpts(){const sel=$('#rWhat');if(!sel)return;const cur=sel.value,c=rpWho();
+ const o=(v,t)=>`<option value="${v}">${esc(t)}</option>`,g=(l,x)=>`<optgroup label="${esc(l)}">${x}</optgroup>`;
+ let h=o('','— Ne atılıyor? Listeden seç —');
+ const A=c?attacks(c):[];
+ if(A.length)h+=g(`⚔ ${c.name}: saldırılar`,A.map((w,i)=>o('atk:'+i,`${w.n} (${w.d||'—'})`)).join(''));
+ h+=g('★ Sık kullanılanlar',o('ini','İnisiyatif (REF)')+RP_COMMON.map(k=>o('sk:'+k,skNm(k))).join(''));
+ h+=g('⚔ Savaş',o('ini','İnisiyatif (1d10 + REF)')+RP_DEF.map(x=>o('def:'+x[0],'Savunma: '+x[1]+(x[4]?` (${x[4]})`:''))).join('')+o('sk:ath','Fırlatma (Atletizm)')+o('sk:bra','Boğuşma / dövüş')+o('feint','Aldatmaca (Aldatma, Farkındalığa karşı)')+o('amb','Pusu (Gizlilik, Farkındalığa karşı)')+o('sk:tac','Taktik'));
+ h+=g('🛡 Kurtarma atışları',o('sv:stun','Stun save (1d10 < Stun)')+o('sv:death','Death save (ölüm durumu)')+Object.entries(W.EFFX||{}).filter(([k,v])=>v[2]).map(([k,v])=>o('fx:'+k,`${k}: ${v[2][0]} DC ${v[2][3]}`)).join('')+o('sk:cou','Korkuya diren (Cesaret)')+o('dim','Dimeritium (Dayanıklılık DC 16)')+o('swl','Witcher iksiri, witcher olmayan (Dayanıklılık DC 18)')+o('tox','Toksisite > %100 (Dayanıklılık DC 18)'));
+ h+=g('✦ Büyü',RP_MAGIC.map(x=>o('mg:'+x[0],x[1])).join(''));
+ STATS.forEach(st=>{const L=SK.filter(s=>s[2]===st);if(L.length)h+=g(`${st} becerileri`,L.map(s=>o('sk:'+s[0],skNm(s[0])+(DIF.has(s[0])?' ×2':''))).join(''))});
+ h+=g('Yalın stat',STATS.map(s=>o('st:'+s,`${s} (${(W.STATN&&W.STATN[s]&&W.STATN[s][0])||s})`)).join(''));
+ h+=g('Diğer',o('x','Başka… (kendin yaz)'));
+ sel.innerHTML=h;sel.value=[...sel.options].some(x=>x.value===cur)?cur:''}
+
+function rpApply(keepMode){const v=$('#rWhat').value,c=rpWho(),lb=$('#rLblBox');lb.classList.toggle('hide',v!=='x');
+ const hint=$('#rHint');if(!v){hint.innerHTML='';return}
+ if(v==='x'){hint.innerHTML='<span class="mut">Etiketi kendin yaz; Stat ve Yetenek\'i elle gir.</span>';$('#rLbl').focus();return}
+ let desc0='',lbl='',stat=null,sk=null,mod=0,mode='dc',dc=null,desc='',skn='',dmg=null;
+ const S_=k=>c?effStat(c,k):null,K_=k=>c?skVal(c,k):null;
+ const wsk=()=>{const w=(c?.wp||[]).find(w=>SKM[w.k]&&!['arc','cro'].includes(w.k));return w?w.k:'mel'};
+ if(v.startsWith('sk:')){const k=v.slice(3),s=SKM[k];lbl=skNm(k);stat=s[2];skn=lbl;sk=K_(k);desc=SKD[k]||'';
+  if(['bra','mel','smb','sta','swo','arc','cro'].includes(k))mode='op'}
+ else if(v.startsWith('st:')){stat=v.slice(3);lbl=stat+' atışı';sk=0;desc='Becerinin uymadığı durumlarda yalnızca stat ile atılır. Eğitimsiz bir beceri de böyle atılır.'}
+ else if(v==='ini'){stat='REF';lbl='İnisiyatif';sk=0;mode='one';desc='1d10 + REF. Hızlı çekiş ilan edersen +3 inisiyatif, ilk saldırına -3.'}
+ else if(v.startsWith('atk:')){const w=c?attacks(c)[+v.slice(4)]:null;if(w){const i=+v.slice(4),ra=c.atk?c.atk[i]:null,wk=ra?null:(c.wp||[])[i]?.k;lbl=w.n;stat=null;sk=null;$('#rSt').value=w.stat;$('#rSk').value=w.sv;RP.stl=ra?ra.s:(SKM[wk]?.[2]||'REF');skn=ra?'Saldırı becerisi':(wk?skNm(wk):'Beceri');if(ra&&ra.x)desc0=ra.x+'. ';dmg=w.d;mode='op';desc=desc0+`Hasar ${w.d||'—'}. Savunanı seç, ardından "At".`}}
+ else if(v.startsWith('def:')){const d=RP_DEF.find(x=>x[0]===v.slice(4));lbl='Savunma: '+d[1];stat=d[2];mod=d[4];mode='one';desc=d[5];const k=d[3]||wsk();skn=skNm(k);sk=K_(k)}
+ else if(v==='feint'){lbl='Aldatmaca';stat='EMP';skn=skNm('dec');sk=K_('dec');mode='op';desc='Kazanırsan bir sonraki saldırına +3 (rakip Farkındalık ile savunur).'}
+ else if(v==='amb'){lbl='Pusu';stat='DEX';skn=skNm('ste');sk=K_('ste');mode='op';desc='Kazanırsan ilk turda saldırılara +5. Rakip: INT + Farkındalık.'}
+ else if(v.startsWith('fx:')){const k=v.slice(3),e=W.EFFX[k],r=e[2];lbl=k+': '+r[0];stat=r[1];skn=skNm(r[2]);sk=K_(r[2]);dc=r[3];desc=e[0]+' Bitirmek: '+e[1]}
+ else if(v==='dim'){lbl='Dimeritium';stat='BODY';skn=skNm('end');sk=K_('end');dc=16;desc='Dokunan büyücünün Vigor\'u 0 olur; yarım saatte bir tekrarlanır (s.167).'}
+ else if(v==='swl'){lbl='Witcher iksiri (witcher değil)';stat='BODY';skn=skNm('end');sk=K_('end');dc=18;desc='Başarısızsa zehirlenir (s.173).'}
+ else if(v==='tox'){lbl='Toksisite';stat='BODY';skn=skNm('end');sk=K_('end');dc=18;desc='Başarı zehri ve son içilen iksirin etkisini bitirir (s.247).'}
+ else if(v.startsWith('mg:')){const m=RP_MAGIC.find(x=>x[0]===v.slice(3));lbl=m[1];stat=m[2];skn=skNm(m[3]);sk=K_(m[3]);mode=v==='mg:rma'?'dc':'op';desc=m[4]+(SKD[m[3]]?' '+SKD[m[3]]:'')}
+ else if(v==='sv:stun'||v==='sv:death'){lbl=v==='sv:stun'?'Stun save':'Death save';mode='one';
+  if(c){$('#rSt').value=c.stun;$('#rSk').value=0}
+  desc=v==='sv:stun'?'1d10 at; Stun değerinin ALTINDA gelirse başarılı. "Stat" kutusu Stun değeridir.':'Ölüm durumunda her tur 1d10; Stun değeri eksi önceki Death save sayısının altında gelmeli. "Stat" kutusu Stun değeridir.'}
+ if(stat&&c)$('#rSt').value=S_(stat)??0;if(sk!=null&&c)$('#rSk').value=sk;
+ $('#rMod').value=mod;
+ if(dc!=null){const o=[...$('#rDc').options].find(x=>x.value==dc);if(o){$('#rDc').value=String(dc);$('#rDcX').classList.add('hide')}else{$('#rDc').value='x';$('#rDcX').value=dc;$('#rDcX').classList.remove('hide')}}
+ if(dmg&&dmg!=='—')$('#dX').value=String(dmg).replace(/\s/g,'');
+ if(!keepMode)setMode(mode);
+ RP.lbl=c?`${c.name}: ${lbl}`:lbl;$('#rLbl').value=RP.lbl;
+ if(mode==='op'&&c){const os=$('#oWho');if(os&&os.value==c.id)os.value=''}
+ const sv=v.startsWith('sv:');
+ const f=sv?`Stun ${$('#rSt').value}${v==='sv:death'&&c?` − ${c.ds||0}`:''}`:`${stat||(v.startsWith('atk:')?RP.stl:'')||'Stat'} ${$('#rSt').value}${skn?` + ${skn} ${$('#rSk').value}`:''}${+$('#rMod').value?` ${+$('#rMod').value>0?'+':''}${$('#rMod').value}`:''}`;
+ hint.innerHTML=`<b>${esc(f)}</b>${!c&&!sv&&v!=='ini'?' <span class="mut">· Kim atıyor seçilirse değerler kendiliğinden dolar.</span>':''}${desc?`<br><span class="mut">${esc(desc)}</span>`:''}${c&&c.mid&&sk===0&&skn?'<br><span class="mut">Canavarların beceri listesi yok: gerekiyorsa Yetenek kutusunu elle yaz.</span>':''}`}
+
+function rpSave(kind){const c=rpWho();const stun=+$('#rSt').value||0,need=kind==='death'?stun-(c?.ds||0):stun,r=d(10),ok=r<need;
+ const nm=c?c.name:'',lbl=(nm?nm+': ':'')+(kind==='death'?'Death save':'Stun save');
+ if(c){if(kind==='stun'){if(!ok&&!c.cond.includes('Sersem'))c.cond.push('Sersem');if(ok)c.cond=c.cond.filter(k=>k!=='Sersem')}else c.ds=(c.ds||0)+1}
+ const res=kind==='death'?(ok?'Bu tur hayatta':'ÖLDÜ'):(ok?'Ayakta':'Sersemledi');
+ $('#rRes').innerHTML=`<div class="rollhead"><svg class="d10" id="dmD10" viewBox="0 0 100 100"></svg><div><div class="big">${r}</div><div>${esc(lbl)} · gereken < ${need}</div></div></div><div class="${ok?'gd':'hl'}">${res}</div>${c&&kind==='death'?`<div class="mut">Sonraki Death save: gereken < ${stun-(c.ds||0)}.</div>`:''}`;
+ spinDie($('#dmD10'),r,'',600);log(`${lbl} ${r} (gereken < ${need}) → ${res.toLowerCase()}`,kind==='death'?'Ölüm':'Stun');
+ if($('#shareDice').checked){S.last={l:lbl,v:r,k:'',s:res,r,n:Date.now()};pushFeed(S.last)}
+ renderAll();save();rpApply(true)}
+
+(function rpInit(){const box=$('#rLbl')?.parentElement;if(!box)return;
+ box.id='rLblBox';box.classList.add('hide');box.style.marginTop='6px';$('label[for=rLbl]').textContent='Etiket';$('#rLbl').placeholder='Örn. Kapıyı zorla';
+ box.insertAdjacentHTML('beforebegin',`<div class="g rpick" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+  <div><label for="rWho">Kim atıyor?</label><select id="rWho"></select></div>
+  <div><label for="rWhat">Ne atılıyor?</label><select id="rWhat"></select></div></div>
+  <div id="rHint" class="rphint" aria-live="polite"></div>`);
+ const mb=$('#rMod').parentElement;mb.insertAdjacentHTML('afterend','');
+ $('#rLk').parentElement.parentElement.insertAdjacentHTML('afterend',`<div style="margin-top:6px"><label for="rQm">Hazır değiştirici ekle</label><select id="rQm"><option value="">+ Ekle…</option>
+  <optgroup label="Saldırıya (Değiştirici kutusuna)">${RP_QM.atk.map(x=>`<option value="a:${x[2]}">${esc(x[1])} (${x[2]>0?'+':''}${x[2]})</option>`).join('')}</optgroup>
+  <optgroup label="Zorluğa (DC'ye eklenir)">${RP_QM.dc.map(x=>`<option value="d:${x[2]}">${esc(x[1])} (DC +${x[2]})</option>`).join('')}</optgroup>
+  <option value="z">Değiştiriciyi sıfırla</option></select></div>`);
+ const DCN={10:'Kolay',14:'Ortalama',18:'Zorlayıcı',20:'Zor',30:'Neredeyse imkânsız'};
+ [...$('#rDc').options].forEach(o=>{if(DCN[o.value])o.textContent=`${o.value} · ${DCN[o.value]}`});
+ rpWhoOpts();rpWhatOpts();
+ $('#rWho').addEventListener('focus',rpWhoOpts);$('#rWho').addEventListener('pointerdown',rpWhoOpts);
+ $('#rWho').onchange=()=>{rpWhatOpts();rpApply(true)};
+ $('#rWhat').addEventListener('focus',rpWhatOpts);
+ $('#rWhat').onchange=()=>rpApply(false);
+ $('#rQm').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;
+  if(v==='z'){$('#rMod').value=0}
+  else if(v[0]==='a'){$('#rMod').value=(+$('#rMod').value||0)+(+v.slice(2))}
+  else{const cur=$('#rDc').value==='x'?+$('#rDcX').value||0:+$('#rDc').value;$('#rDc').value='x';$('#rDcX').value=cur+(+v.slice(2));$('#rDcX').classList.remove('hide');if(S.mode!=='dc')setMode('dc')}
+  if($('#rWhat').value&&$('#rWhat').value!=='x'){const h=$('#rHint b');if(h)h.textContent=h.textContent.replace(/ [+-]\d+$/,'')+(+$('#rMod').value?` ${+$('#rMod').value>0?'+':''}${$('#rMod').value}`:'')}};
+ const orig=$('#roll').onclick;
+ $('#roll').onclick=e=>{const v=$('#rWhat').value;
+  if((v==='sv:stun'||v==='sv:death')&&$('#rLbl').value===RP.lbl){rpSave(v.slice(3));return}
+  if(v&&v!=='x'&&$('#rLbl').value!==RP.lbl){$('#rWhat').value='x';$('#rLblBox').classList.remove('hide');$('#rHint').innerHTML=''}
+  return orig.call($('#roll'),e)};
+ const la=loadAttack;
+ loadAttack=function(c,w){la(c,w);rpWhoOpts();$('#rWho').value=String(c.id);rpWhatOpts();const i=attacks(c).findIndex(a=>a.n===w.n);
+  if(i>=0){$('#rWhat').value='atk:'+i;RP.lbl=$('#rLbl').value;$('#rLblBox').classList.add('hide');$('#rHint').innerHTML=`<b>${esc(`${SKM[(c.wp||[])[i]?.k]?.[2]||'Stat'} ${w.stat} + ${w.x||'beceri'} ${w.sv}`)}</b><br><span class="mut">Hasar ${esc(w.d||'—')}. Savunanı seç, ardından "At".</span>`}};
+})();
+
+/* ---------- KURALLAR ---------- */
+const RUt=(rows,head)=>`<div class="scroll"><table>${head?`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const RUs=p=>`<span class="rsrc">s.${p}</span>`,RUo='<span class="rsrc ro">Öneri</span>';
+function rulesHtml(){
+ const sec=[];const add=(id,t,pg,body)=>sec.push({id,t,pg,body});
+ add('zar','Zar ve zorluk','57',`
+ <p><b>Temel formül:</b> 1d10 + STAT + Beceri. Sonuç DC'yi (zorluk) <b>geçmeli</b>; DC'ye eşit gelmek başarısızlıktır. Rakibe karşı atışlarda eşitlikte savunan kazanır.</p>
+ <p><b>Patlayan 10:</b> 10 gelirse bir zar daha at ve ekle; o da 10 ise devam. <b>Fumble:</b> 1 gelirse bir zar daha at ve çıkar (10 gelse de patlamaz). Sonuç tablolarda fumble etkisine bakılır.</p>
+ ${RUt([['Kolay','10','Neredeyse herkes yapar'],['Ortalama','14','Biraz eğitim gerekir'],['Zorlayıcı','18','Uzman işi'],['Zor','20','Ustalar bile zorlanır'],['Neredeyse imkânsız','30','Efsane']],['Zorluk','DC',''])}
+ <p class="note">DC'ye eklenir: parça eksik +2 · alet yok +3 · dikkat dağıtıcı +3 · saldırı altında +5 · sarhoş +3 · uykusuz +3 · düşmanca ortam +4 · loş ışık +2 · karanlık +5.</p>
+ <p><b>Bir hedefin "DC'si":</b> birini doğrudan etkilemeye çalışırken DC = ilgili STAT × 3 (ör. birini incelemek: INT × 3).</p>
+ <p><b>Eğitimsiz beceri:</b> Becerin 0 ise yalnızca 1d10 + STAT atılır. Zor beceriler (×2) eğitimsiz atılamayabilir; DM karar verir.</p>
+ <p><b>Şans (LUCK):</b> Atıştan önce harcanan her şans puanı +1 verir. Şans havuzu oturum başında dolar.</p>
+ <p><b>Yardım etmek:</b> Başka biri aynı işte yardım ederse, yardımcı da atar; DM uygun görürse en yüksek sonuç sayılır ya da +2 verir. ${RUo}</p>`);
+ add('stat','Statlar ve türetilen değerler','47',`
+ ${RUt([['INT','Zekâ: bilgi, algı, çıkarım'],['REF','Refleks: yakın dövüş, savunma, inisiyatif'],['DEX','El becerisi: menzilli silahlar, atletizm, gizlilik'],['BODY','Beden: güç, dayanıklılık, HP'],['SPD','Hız: tur başına metre'],['EMP','Empati: sosyal beceriler'],['CRA','Zanaat: yapım, ilk yardım, simya'],['WILL','İrade: cesaret, büyü, direnç'],['LUCK','Şans: harcanabilir +1\'ler']],['Stat','Ne işe yarar'])}
+ ${RUt([['HP ve STA','(BODY + WILL) / 2 × 5'],['Recovery (REC)','(BODY + WILL) / 2'],['Stun','(BODY + WILL) / 2, en fazla 10'],['Yara eşiği','Maks HP / 5'],['Koşu','SPD × 3 metre'],['Sıçrama','Koşu / 5 metre'],['Taşıma (ENC)','BODY × 10 kg (cüce +25)'],['Kaldırma','BODY × 50 kg (yerden)'],['Resolve (sözlü)','((WILL + INT) / 2) × 5']],['Değer','Hesap'])}
+ ${RUt([['1–2','1d6−4','1d6−2'],['3–4','1d6−2','1d6'],['5–6','1d6','1d6+2'],['7–8','1d6+2','1d6+4'],['9–10','1d6+4','1d6+6'],['11–12','1d6+6','1d6+8'],['13','1d6+8','1d6+10']],['BODY','Yumruk','Tekme'])}
+ <p class="note">Yakın dövüş hasar bonusu da BODY'ye göre: BODY 1–2 −4 · 3–4 −2 · 5–6 0 · 7–8 +2 · 9–10 +4 · 11–12 +6 · 13 +8. Taşıma kapasitesinin her 5 kg fazlası REF, DEX ve SPD'ye −1.</p>`);
+ add('beceri','Beceriler (tam liste)','49',`<p class="note">×2: zor beceri; her seviyesi 2 puan (I.P.) tutar. Karakter yaratırken hiçbir beceri 6'yı, sonra 10'u geçemez (ırk bonusları hariç).</p>
+ ${STATS.filter(st=>SK.some(s=>s[2]===st)).map(st=>`<h4>${st}</h4>`+RUt(SK.filter(s=>s[2]===st).map(s=>[`<b>${esc(skNm(s[0]))}</b>${DIF.has(s[0])?' ×2':''}<br><small class="mut">${esc((s[1].match(/\((.*)\)/)||[])[1]||'')}</small>`,esc(SKD[s[0]]||'')]))).join('')}`);
+ add('irk','Irk özellikleri','22',Object.values(W.RACES||{}).map(r=>`<h4>${esc(r.n)}</h4>${RUt((r.perks||[]).map(p=>[`<b>${esc(p[0])}</b>`,esc(p[1])]))}`).join('')+`<p class="note">İnsan dışı ırklara Kuzey'de sosyal ceza uygulanabilir (Tolerated / Hated). Witcher her yerde "Korkulan ve hor görülen" sayılır.</p>`);
+ add('meslek','Meslekler ve tanımlayıcı beceriler','25',RUt(Object.values(W.PROFS||{}).map(p=>[`<b>${esc(p.n)}</b><br><small class="mut">${esc(p.en)}</small>`,esc(p.dsd||''),p.vig?`Vigor ${p.vig}`:'—']),['Meslek','Tanımlayıcı beceri','Büyü']));
+ add('tur','Savaş turu ve eylemler','151',`
+ <p><b>İnisiyatif:</b> 1d10 + REF, büyükten küçüğe. Eşitlikte REF'i yüksek olan önce. <b>Parti inisiyatifi</b> (isteğe bağlı): lider bir kez atar, sonuç herkesin REF'ine eklenir ${RUs(154)}.</p>
+ <p><b>Turunda:</b> SPD kadar metre hareket + 1 eylem. Ek saldırı: 1 STA harcayıp −3 ile bir saldırı daha. Konuşmak eylem sayılmaz (sözlü çatışma hariç). Savunma turun dışında da yapılır.</p>
+ ${RUt([['Saldırı','Bir yakın ya da menzilli saldırı'],['Hızlı vuruş','Cezasız iki saldırı (yayla tek atış sayılır)'],['Güçlü vuruş','−3 isabet, ×2 hasar (arbalet yapamaz)'],['Koş','Hareket yerine SPD × 3 metre'],['Aktif kaçınma','Tüm tur kaçınırsın; seni hedef alan saldırılara −2, ek savunma STA\'sı ödemezsin'],['Nişan al','Bir sonraki menzilli saldırıya tur başına +1 (en fazla +3)'],['Nefeslen','REC kadar STA geri al (o tur başka eylem yok)'],['Büyü / işaret','WILL + Büyü; STA harcanır'],['Eşya kullan','İksir içmek, silah çekmek, kapı açmak'],['Eylemi beklet','Sıran gelince bekle, istediğin an araya gir; tur sonunda kullanmazsan yanar'],['Hızlı çekiş','Tur başında ilan: inisiyatif +3, ilk saldırı −3']],['Eylem','Etkisi'])}
+ <p><b>Savunma bedeli:</b> Turdaki ilk savunma bedava, sonraki her savunma 1 STA. <b>Görüş alanı:</b> omuzdan omuza önündeki alan. Alan dışındakini hedeflemek −3 ve nişan alınamaz; görüş alanının dışından sana saldıran +3 alır. Kısıtlı miğfer alanı daraltır.</p>
+ <p><b>Pusu:</b> Gizlilik, rakibin Farkındalık'ına karşı. Kazanırsan fark edilmeden ilk saldırına +5 (pusu) alırsın.</p>`);
+ add('saldiri','Saldırı, menzil ve vuruş yeri','151',`
+ <p><b>Yakın dövüş:</b> REF + silah becerisi + 1d10, savunanın atışına karşı. <b>Menzilli:</b> DEX + Okçuluk / Arbalet / Atletizm (fırlatma). Savunmayan hedefe karşı menzil DC'si kullanılır.</p>
+ ${RUt([['Dibinde (temas)','10','+5'],['Yakın (menzilin ¼\'ü)','15','+0'],['Orta (½)','20','−2'],['Uzun (tam menzil)','25','−4'],['Çok uzun (2×)','30','−6']],['Menzil','DC','Değiştirici'])}
+ ${RUt([['Hareketsiz hedef','+4'],['Pusu','+5'],['Hedef siluet','+2'],['Nişan (tur başına, en fazla 3)','+1'],['Hedef aktif kaçınıyor','−2'],['Hızlı hedef (REF > 10)','−3'],['Hızlı çekiş','−3'],['Kör / tozdan göremiyor','−3'],['Koşarken atış','−3'],['Sekme','−5'],['Çift silah (iki el)','−3 ikisine de'],['Yerdeyken','−2'],['Küçük hedef / büyük / dev','+2 / −2 / −4']],['Saldırı değiştiricisi',''])}
+ <h4>Vuruş yeri</h4>
+ ${RUt([['1','Baş','−6','×3'],['2–4','Gövde','−1','×1'],['5','Sağ kol','−3','×½'],['6','Sol kol','−3','×½'],['7–8','Sağ bacak','−2','×½'],['9–10','Sol bacak','−2','×½']],['1d10','İnsansı','Nişan cezası','Hasar'])}
+ ${RUt([['1','Baş','−6','×3'],['2–4','Gövde','−1','×1'],['5–7','Sağ uzuv','−3','×½'],['8–9','Sol uzuv','−3','×½'],['10','Özel (kuyruk, kanat)','−2','×½']],['1d10','Canavar','Nişan cezası','Hasar'])}
+ <p class="note">Nişan almadan vuran zarla yer belirler; belirli bir yere vurmak için cezayı alıp o yeri seçer. Bomba ve patlayıcı tuzaklar her bölgeye ayrı ayrı tam hasar verir; ıskalayan bomba sapar.</p>
+ <p><b>Arbalet:</b> yeniden doldurmak bir eylem. <b>Yay:</b> germek ve ok takmak saldırının parçası (elf Nişancı: eylem harcamaz).</p>`);
+ add('savunma','Savunmalar','152',`
+ ${RUt([['Kaçınma','REF + Kaçınma','Saldırıdan kaçarsın.'],['Yer değiştirme','DEX + Atletizm','Kaçar ve SPD\'nin yarısı kadar hareket edersin.'],['Blok','REF + silah becerisi (kalkan: Yakın dövüş)','Silah 1 dayanıklılık, kalkan 1 SP kaybeder. Oku yalnızca kalkan bloklar.'],['Savuşturma','REF + silah becerisi −3','Başarırsan saldıran sendeler. Yay/arbalet savuşturamaz, fırlatılana −5.'],['Büyüye karşı','Kaçınma ya da büyülü kalkan','Bazı büyüler Büyüye direnç ile karşılanır.']],['Savunma','Atış','Not'])}
+ <p class="note">Saldırı savunmayı geçerse isabet. Fark 7 ve üzeri ise kritik yara (aşağıda). Savunmadaki fumble için Tablolar → Fumble.</p>`);
+ add('hasar','Hasar, zırh ve direnç','153',`
+ <p><b>Sıra:</b> hasar zarı → (direnç varsa ½) → bölgenin SP'si çıkarılır → kalan bölge çarpanıyla çarpılır → kritik bonusu eklenir.</p>
+ ${RUt([['K (Kesme)','Slashing'],['D (Delme)','Piercing'],['E (Ezme)','Bludgeoning'],['Element','Ateş, buz, şimşek, asit']],['Hasar türü',''])}
+ <p><b>Aşınma:</b> Zırhı delen her darbe o bölgenin SP'sini 1 düşürür. <b>Zırh delici:</b> hasardan zırhın o anki SP'sinin yalnızca yarısı düşülür. <b>Gelişmiş zırh delici:</b> buna ek olarak hasar direncini de yok sayar. <b>Sersemletici (x):</b> baş ya da gövdeye vurursa hedef x cezalı Stun save atar. <b>Öldürücü olmayan</b> hasar HP'yi 0'ın altına indirmez; hedef bayılır.</p>
+ <p><b>Katmanlama:</b> en fazla 3 katman, en fazla bir ağır ve bir orta. İki katmanın SP farkına göre büyük olana bonus:</p>
+ ${RUt([['0–4','+5'],['5–8','+4'],['9–14','+3'],['15–20','+2'],['21+','+0']],['SP farkı','Bonus'])}
+ <p class="note">Her hafif/orta ek katman EV'ye +1, ağır +2. EV (engel değeri) REF, DEX ve Büyü atışlarından düşülür. Conjunction kâğıdı sadeleştirerek her bölgede en güçlü zırhı sayar.</p>
+ <h4>Siper</h4>${RUt([['Taş duvar / büyük ağaç','30'],['Tuğla duvar','25'],['Çelik kapı','20'],['Ağır ahşap kapı','15'],['Araba / fıçı','10'],['Saman çatı / çalı','7'],['Ahşap duvar / çadır','5']],['Siper','SP'])}
+ <p class="note">Siperin arkasındaki hedefe vuran önce siperin SP'sini aşmalı; siper SP'si de aşınır. Biri canlı kalkan yapılırsa kalkan olanın HP'si siper sayılır.</p>
+ <p><b>Zaaf:</b> ×2 hasar, kurtarma atışlarına −2. <b>Direnç:</b> ½ hasar, +2. <b>Canavarlar çelikten yarım hasar alır</b> (kurtlar gibi sıradan hayvanlar hariç). Gümüş silahın gümüş hasarı canavara normal hasara eklenir; içeride kalan gümüş zehir gibi işler.</p>
+ <h4>Witcher yağları ${RUs(248)}</h4><p class="note">Bir yağ 30 dakika sürer ve ilgili canavar türüne +5 hasar verir: Canavar (beast), Lanetli, Drakonid, Elementa, Melez (hybrid), Böcek, Leşçil (necrophage), Ogroid, Kalıntı (relict), Hayalet (specter), Vampir; Asılmış Adam Zehri insansılara.</p>`);
+ const CX=W.CRITX||[];
+ add('kritik','Kritik yaralar','158',`
+ ${RUt([['7+','Basit','+3','12'],['10+','Karmaşık','+5','14'],['13+','Zor','+8','16'],['15+','Ölümcül','+10','18']],['Savunmayı geçme farkı','Seviye','Ek hasar','Stabilize DC'])}
+ <p>Kritik yara olunca hedef ayrıca <b>Stun save</b> atar. Yarayı 2d6 ile belirle (ya da vuruş yerine göre seç). Yara <b>taze</b> haldeyken tam etkilidir; İlk yardım ile <b>stabilize</b> edilince hafifler; Şifalı eller ya da büyüyle <b>tedavi</b> edilince en hafif hali kalır.</p>
+ ${RUt([['Basit','2 tur, DC 12','4 kullanım, DC 14'],['Karmaşık','4 tur, DC 14','6 kullanım, DC 16'],['Zor','6 tur, DC 16','8 kullanım, DC 18'],['Ölümcül','8 tur, DC 18','10 kullanım, DC 20']],['Seviye','Şifalı eller','İyileştirme büyüsü'])}
+ ${CX.map((L,i)=>`<h4>${esc(W.CRITLV?.[i]||'')}</h4>`+RUt(L.map((r,j)=>{const hi=j?L[j-1][0]-1:12;return[r[0]===hi?String(hi):r[0]+'–'+hi,`<b>${esc(r[1])}</b>`,esc(r[3]),esc(r[4]),esc(r[5])]}),['2d6','Yara','Taze','Stabilize','Tedavi'])).join('')}
+ <p class="note">Hayalet ve elementaların organ yaraları yerine ek hasar: Basit +5, Karmaşık +10, Zor +15, Ölümcül +20. Hayaletlerin bacağı yoktur.</p>`);
+ add('etki','Durum etkileri','161',RUt(Object.entries(W.EFFX||{}).map(([k,e])=>[`<b>${esc(k)}</b>`,esc(e[0]),esc(e[1])]),['Etki','Ne yapar','Nasıl biter'])+`<p class="note">Halüsinasyon: Çıkarım DC 15 ile gerçeği ayırt edersin. Boğulma / nefessizlik: her tur 3 hasar. Mide bulantısı: her eyleme −2 ve tur başında kusma riski.</p>`);
+ add('ozel','Dövüş, boğuşma ve özel saldırılar','163',RUt((W.MANV||[]).map(m=>[`<b>${esc(m[0])}</b>`,esc(m[1]+(m[3]?` (${m[3]})`:'')),esc(m[4])]),['Manevra','Atış','Etkisi'])+`
+ <p class="note">Boğuşma −2; tutulan kişi her turunda Fizik ya da Kaçınma ile kurtulmaya çalışır. Boğma: her tur yumruk hasarı ve STA kaybı. Fırlatma: hedef yere düşer, Stun save −1. Çelme: hedef yere düşer. Kalkanla vurma: kalkanın hasarı, sendeletir. Çift silah: iki saldırıya da −3.</p>`);
+ add('olum','Yara eşiği, ölüm ve iyileşme','157',`
+ <p><b>Yara eşiği:</b> HP maks HP'nin 1/5'inin altına inince REF, DEX, INT ve WILL yarıya iner.</p>
+ <p><b>Ölüm durumu (HP ≤ 0):</b> tüm statlar ⅓. Her turunun başında <b>Death save</b>: 1d10, Stun değerinin altında gelmeli; her yeni Death save'de hedef 1 daha küçülür. Başarısızlık ölümdür. <b>Kurtarmak:</b> İlk yardım, DC = HP'nin 0'ın kaç altında olduğu; başarıda hedef 1 HP'ye çıkar.</p>
+ <p><b>Stun save:</b> 1d10, Stun değerinin altında. Başarısızsan sersemlersin: eylem yapamazsın, sıran gelince tekrar atarsın. Sana yapılan saldırı DC 10'a karşıdır ve ilk darbe seni ayıltır.</p>
+ <p><b>Doğal iyileşme</b> ${RUs(173)}: biri İlk yardım ya da Şifalı eller atışı yaptıysa, dinlenen karakter günde REC kadar HP kazanır. Hareketli/çalışırken yarısı. Şifalı eller ile bakıldıysa günde +3 HP.</p>
+ <p><b>Büyüyle:</b> iyileştirme büyüsü zamanla HP verir; Yaşam ritüeli hemen iyileştirir. <b>Kırlangıç iksiri:</b> witcher olmayan Dayanıklılık DC 18 atar ya da zehirlenir.</p>
+ <p><b>Kritik yaranın kapanması:</b> tedavi edilen yara BODY'ye bağlı bir süre sonra tamamen geçer (tablo s.174).</p>`);
+ add('cevre','Işık, hava ve arazi','152',`
+ ${RUt([['Göz alıcı ışık (çöl güneşi, kar)','Farkındalık −3; güneşe dönükken saldırı ve savunma −3'],['Gün ışığı','Ceza yok'],['Loş ışık (ay ışığı)','Farkındalık −2'],['Karanlık (yeni ay, mağara)','Farkındalık −4; saldırı ve savunma −2']],['Işık','Etkisi'])}
+ <p class="note">Kar ve buz: koşmak ve ani hareket Atletizm DC 14, başarısızlıkta yere düşersin. Sıcak: her yorucu eylemde STA'nın ⅓'ü (zırhla ½). Bataklık: Kaçınma ve Atletizm −2. Su içinde: hareket yarıya, yakın dövüş −2 ve ezme hasarı yarım ${RUo}. Witcher eğitimi düşmanca arazi cezalarını yarıya indirir.</p>
+ <p class="note">Conjunction'daki hava etkileri (yağmur, sis, kar) kitapta yok; ekranda "Öneri" olarak gösterilir.</p>`);
+ add('binek','Binicilik ve binekli savaş','169',`
+ <p><b>Kontrol atışı:</b> REF + Binicilik + bineğin kontrol değiştiricisi. Zorluk: sakin 15, gergin (savaş, ateş) 20, panik 25. Başarısızlıkta binek kontrol kaybı tablosuna göre davranır (kaçar, şahlanır, atar).</p>
+ <p><b>At üstünde saldırı:</b> binekli savaşta her saldırıdan önce kontrol gerekebilir. Hücumda bineğin ağırlığına göre ek ezme hasarı (çiğneme) uygulanır. Binek de vurulabilir: vuruş yerinde 1–2 binici yerine bineğe denk gelir ${RUo}.</p>`);
+ add('buyu','Büyü','166',`
+ <p><b>Atış:</b> WILL + Büyü + 1d10. Saldırı büyüsü rakibin Kaçınma / Blok'una ya da Büyüye direncine karşı.</p>
+ <p><b>Vigor eşiği:</b> bedeli eşiği aşmayan büyüler zararsız. Aşan her STA puanı için 5 HP ödersin. STA biterse sersemlersin.</p>
+ ${RUt([['1–6','Büyü sekip çıtırdar: fumble kadar hasar alırsın ama büyü gerçekleşir.'],['7–9','Büyü başarısız ve element fumble etkisi.'],['10+','Felaket: element etkisi ve odak eşyası bomba gibi patlar (1d10, 2 m).']],['Büyü fumble','Sonuç'])}
+ ${RUt([['Toprak','Fumble kadar hasar + sersem'],['Hava','Fumble kadar hasar + 2 m geri fırlarsın'],['Ateş','Fumble kadar hasar + tutuşursun'],['Su','Fumble kadar hasar + donarsın'],['Karışık','Fumble kadar hasar + DM\'in seçtiği bir etki (rahipler hep bunu alır)']],['Element','Etkisi'])}
+ <p><b>Odak:</b> asa ya da tılsım bedeli düşürür (en az 1); elde olmalı, aynı anda biri. <b>Beceri 7–8:</b> sadece el hareketi; <b>9–10:</b> küçük bir hareket yeter.</p>
+ <p><b>Dimeritium</b> ${RUs(167)}: 5 m içindeki her birim Vigor'u 1 düşürür. Dokunursa Vigor 0 olur, Dayanıklılık DC 16: ≥18 kaşıntı · ≥16 hafif bulantı · ≥14 her 1d6 turda DC 15 ya da sendeleme · ≥12 mide bulantısı · ≥10 her tur Stun save · altı: her tur 1d6 hasar.</p>
+ <p><b>Ritüeller:</b> uzun sürer; bölünürse yeniden başlar. Her yardımcı DC'yi 1 düşürür (en fazla 4). <b>Lanetler:</b> fumble'da %50 ihtimalle lanet örenin kendisine döner.</p>
+ <p><b>Güç yerleri</b> ${RUs(122)}: bir saat çekilince Vigor +5 ve ilgili büyüye +2. Fazla çekmek: Dayanıklılık DC 20 ya da 5d6 hasar.</p>
+ <p><b>Büyü öğrenmek</b> ${RUs(123)}: yalnızca Vigor'u 0'dan büyük olanlar. Novis / Ara / Usta / Büyük: 10 / 20 / 30 / 40 I.P., 4 gün / 1 hafta / 3 hafta / 5 hafta, DC 14 / 18 / 22 / 24.</p>`);
+ add('isaret','Witcher işaretleri','114',RUt((W.SIGNS||[]).map(s=>[`<b>${esc(s[0])}</b>`,esc(s[1]),esc(s[2]),esc(s[3])]),['İşaret','Element','STA','Etkisi'])+`<p class="note">İşaret: WILL + Büyü. Bir işarete en fazla 7 STA harcanır. Axii, İkna yerine kullanılabilir.</p>`);
+ add('simya','Simya, zanaat, iksir ve mutajen','126',`
+ <p><b>Zanaat:</b> CRA + Zanaat, çizim (diagram) ile +2. Bileşenler hazır olmalı. Başarısızlıkta malzemenin yarısı kurtarılır. INT kadar tarif ezberlenebilir. <b>Onarım:</b> DC = eşyanın DC'si −5 (+2 her geliştirme için). <b>Söküm:</b> bileşenlerin yarısı geri gelir.</p>
+ <p><b>Simya:</b> CRA + Simya, formül ile +2. Simya seti gerekir. 9 temel madde: Vitriol, Rebis, Aether, Quebrith, Hydragenum, Vermilion, Sol, Caelum, Fulgur.</p>
+ <p><b>Witcher iksirleri</b> ${RUs(247)}: toplam toksisite %100'ü geçerse witcher zehirlenir; Dayanıklılık DC 18 hem zehri hem son iksiri bitirir. Witcher olmayanlar için iksirler zehirdir.</p>
+ ${RUt([['Kara Kan','20 tur','s.247','Kanını içen her tur 3 hasar alır, 2 m geri teper'],['Tipi (Blizzard)','10 tur','%75','Öldürdükten sonra REF +4'],['Kedi','2 saat','%25','Karanlık ve loş ışık cezası yok; hipnoza bağışık, illüzyona +2'],['Dolunay','½ saat','%75','+30 geçici HP'],['Altın Sarıasma','½ saat','%50','Zehirlere bağışık, zehri temizler'],['Katil Balina','½ saat','%25','Nefes tutma 1,5 kat, su altında görme cezası yok'],['Maribor Ormanı','15 tur','%50','Her adrenalin zarında bir tane daha'],['Petri\'nin Filtresi','15 tur','%75','Büyü, Lanet ve Ritüel +2'],['Kırlangıç','20 tur','%50','Tur başına 3 HP (vurulduğun turda yok)'],['Alaca Baykuş','20 tur','%50','Nefeslenme eylemine +2 STA'],['Yıldırım','15 tur','%75','Fiziksel saldırılara +3 hasar'],['Beyaz Bal','—','—','Toksisiteyi ve tüm iksir etkilerini temizler']],['İksir','Süre','Toks.','Etkisi'])}
+ <p class="note">Dekoksiyonlar %75 toksisite, 30 dakika. <b>Mutajen</b> ${RUs(251)}: canavarı öldürdükten sonra Witcher eğitimi DC 16 ile çıkarılır; 1 saat hazırlık ve Simya atışı; witcher en fazla 2 mutajen taşır, kalıcıdır. Witcher olmayan mutajen yerse zehirlenir (Dayanıklılık DC 18).</p>`);
+ add('sozlu','Sözlü çatışma (isteğe bağlı)','176',`
+ <p><b>Resolve</b> = ((WILL + INT) / 2) × 5. Saldıran sosyal beceriyle (Baştan çıkarma, İkna, Gözdağı, Aldatma, Karizma…) atar, savunan uygun savunma becerisiyle karşılar. Yüksek atan, saldırının hasarını rakibin Resolve'una verir; başarıyla savunan da saldırana hasar verir. Resolve'u önce 0'a inen kaybeder ve karşı tarafın savunduğu şeye ikna olur. Saldırmak yerine bir tam tur harcayıp araç kullanılabilir. Karşı tarafla dost olarak bitirmek onu tanıdık, ikinci kez yakın dost, üçüncü kez kan kardeşi yapar.</p>
+ <p class="note">Savunmalar: Aldatma ↔ İnsan sezgisi · İkna, Baştan çıkarma ↔ Baskıya direnç · Gözdağı ↔ Cesaret. Araçlar: Romantizm, İnceleme (INT × 3'e karşı), İma (−4), Rüşvet (her 50 kron +1). Ayrıntılı uygulama için Sözlü çatışma sekmesi.</p>`);
+ add('lanet','Lanetler','230',`<p>Lanet bir büyü değil, şiirsel bir adalettir: güçlü bir öfke ya da haksızlıktan doğar. Gezgin'in laneti, kurt adamlık, striga laneti gibi. Kaldırmak için genellikle lanetin nedenini anlamak ve bedelini ödemek gerekir; DM laneti bir görev olarak tasarlar. Lanet örme (Hex) ile atılan lanetler WILL + Lanet örme ile yapılır.</p>`);
+ add('ip','Deneyim (I.P.), itibar ve ödül','59',`
+ <p><b>Gelişim puanı (I.P.):</b> oturum sonunda DM verir (iyi oyun, hedefe ulaşma, karakteri canlandırma için 1–5 ${RUo}). Bir beceriyi bir seviye artırmak = şu anki seviyesi kadar I.P. (zor beceri ×2). Bir stat = yeni seviye × 10 I.P. (en fazla 10). Çalışarak yalnızca 0'dan 2'ye çıkılabilir; üstü için öğretmen gerekir.</p>
+ <p><b>İtibar:</b> Yeni biri 1d10 atar; itibarın kadar ya da altı gelirse seni tanır. Tanınınca ilgili etkileme atışlarına +3. Yüzleşme (face down): 1d10 + WILL + İtibar.</p>
+ <p><b>Ödüller</b> ${RUs(221)}: canavar kontratları kron, eşya, formül ya da iyilikle ödenir. Witcher kontratında pazarlık İkna ya da Ticaret ile yapılır.</p>`);
+ add('istege','İsteğe bağlı kurallar','175',`
+ <p><b>Adrenalin:</b> Her kritik vuruş 1d6 adrenalin zarı verir (en fazla BODY kadar). Harcamak: +1d6 hasar ya da 1d6 geçici HP; her biri 10 STA. Savaş bitince kaybolur.</p>
+ <p><b>Romanlardaki canavar zaafları:</b> DM kitap dışı zaaflar ekleyebilir (örneğin Sihirli çember, belirli bir isim, özel ot).</p>`);
+ return sec}
+
+function renderRules(){const box=$('#refBox');if(!box)return;const L=rulesHtml();
+ box.innerHTML=`<div class="rulhead"><h2>Kurallar</h2><input id="rulQ" type="search" placeholder="Kurallarda ara: kritik, zehir, işaret…" aria-label="Kurallarda ara"></div>
+ <div class="rtoc">${L.map(s=>`<button class="s" data-rj="${s.id}">${esc(s.t)}</button>`).join('')}</div>
+ <p class="note">Kaynak: The Witcher TRPG temel kitap. <span class="rsrc">s.X</span> kitabın sayfası, <span class="rsrc ro">Öneri</span> Conjunction'ın uyarlaması. Türkçe özet; tartışmalı bir durumda kitaba bak.</p>
+ <div class="rul">${L.map((s,i)=>`<details id="ru-${s.id}"${i===0?' open':''}><summary>${esc(s.t)} ${RUs(s.pg)}</summary><div class="rb">${s.body}</div></details>`).join('')}</div>
+ <p class="mut" id="rulNo" hidden>Eşleşen kural yok.</p>`;
+ box.querySelector('.rtoc').onclick=e=>{const b=e.target.closest('[data-rj]');if(!b)return;const d=$('#ru-'+b.dataset.rj);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
+ const q=$('#rulQ');q.oninput=()=>{const t=q.value.trim().toLocaleLowerCase('tr');let n=0;
+  box.querySelectorAll('.rul details').forEach(d=>{const rows=d.querySelectorAll('tr,p,h4');
+   if(!t){d.hidden=false;rows.forEach(r=>r.classList.remove('rhit','rdim'));return}
+   const hit=d.textContent.toLocaleLowerCase('tr').includes(t);d.hidden=!hit;if(hit){n++;d.open=true;rows.forEach(r=>{const m=r.textContent.toLocaleLowerCase('tr').includes(t);r.classList.toggle('rhit',m)})}});
+  $('#rulNo').hidden=!t||n>0}}
+(function(){const st=document.createElement('style');st.textContent=`
+.rpick select{width:100%}.rphint{margin-top:6px;font-size:13px;line-height:1.45;min-height:1em}.rphint b{color:var(--gold,#d8b25a)}
+.rulhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.rulhead h2{margin:0}.rulhead input{max-width:340px;flex:1}
+.rtoc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.rtoc .s{font-size:12px;padding:4px 9px;min-height:30px}
+.rul details{border:1px solid var(--line,#333);border-radius:10px;margin:8px 0;background:rgba(255,255,255,.02)}
+.rul summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:15px;list-style-position:inside}
+.rul details[open] summary{border-bottom:1px solid var(--line,#333)}.rul .rb{padding:8px 12px 12px}.rul h4{margin:12px 0 4px;font-size:14px;color:var(--gold,#d8b25a)}
+.rul p{margin:6px 0;line-height:1.5}.rul td small{font-size:11px}
+.rsrc{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;border:1px solid var(--line,#444);color:var(--mut,#999);vertical-align:middle;margin-left:4px}
+.rsrc.ro{border-color:#8a6d2c;color:#d8b25a}.rul .rhit{background:rgba(216,178,90,.14)}`;document.head.appendChild(st)})();
+renderRules();
+
+/*RUL-END*/
 async function connect(){
  const w=window.claude;if(!w?.use){role='dm';ready();$('#sync').textContent='Bağlantı: canlı paylaşım bu görünümde yok; aynı tarayıcıdaki pencereler yine de eşleşmeye çalışır.';renderTable();return}
  const to=ms=>new Promise(r=>setTimeout(()=>r('__t'),ms));
