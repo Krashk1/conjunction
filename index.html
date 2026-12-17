@@ -1713,7 +1713,7 @@ window.claude?.hot?.snapshot?.(()=>S);
 /* ================= YARDIMCILAR ================= */
 const derived=c=>{if(!c.st)return null;const s=c.st,bw=Math.floor(((+s.BODY||0)+(+s.WILL||0))/2);
  return{hp:bw*5,sta:bw*5,rec:bw,stun:Math.min(10,bw),wt:bw,res:Math.floor(((+s.WILL||0)+(+s.INT||0))/2)*5,run:(+s.SPD||0)*3,leap:Math.floor((+s.SPD||0)*3/5),enc:(+s.BODY||0)*10}};
-const skVal=(c,k)=>{const r=(c.sk||[]).find(x=>x.k===k);return r?+r.v||0:0};
+const skVal=(c,k)=>{const r=(c.sk||[]).find(x=>x.k===k);if(r)return +r.v||0;const b=c.mid&&BM[c.mid];return b?(+monSkills(b).s[k]||0):0};
 const statOf=(c,s)=>+(c.st?.[s]??0)||0;
 const defOf=c=>c.st&&c.side!=='npc'&&!c.mid?statOf(c,'REF')+skVal(c,'dod'):(c.def??10);
 const attacks=c=>{if(c.atk)return c.atk.map(a=>({n:a.n,d:a.d,stat:statOf(c,a.s),sv:a.v,x:a.x}));
@@ -2113,7 +2113,7 @@ function renderBest(){const q=$('#bQ').value.trim().toLocaleLowerCase('tr'),sr=$
  <div class="b"><div class="row" style="gap:4px"><span class="chip">HP ${b.hp}</span><span class="chip">SP ${b.sp}</span><span class="chip">Stun ${b.stun}</span><span class="chip">Savunma ${b.st[1]+b.dod}</span></div>
  <div class="stl">${['INT','REF','DEX','BODY','SPD','EMP','CRA','WILL'].map((k,i)=>`<div>${k}<b>${b.st[i]}</b></div>`).join('')}</div>
  ${b.atk.map(a=>`<p>⚔ <b>${esc(a[0])}</b> ${a[1]!=='—'?esc(a[1]):''} · +${b.st[['INT','REF','DEX','BODY','SPD','EMP','CRA','WILL'].indexOf(a[2])]+a[3]}${a[4]?` · <span class="mut">${esc(a[4])}</span>`:''}</p>`).join('')}
- <p class="mut">${esc(b.ab)}</p><p><span class="gd">Zayıflık:</span> ${esc(b.wk)}</p>${b.lore?`<details class="lore"><summary>Bilgi</summary><p>${esc(b.lore)}</p></details>`:''}</div>
+ ${mskLine(b)}<p class="mut">${esc(b.ab)}</p><p><span class="gd">Zayıflık:</span> ${esc(b.wk)}</p>${b.lore?`<details class="lore"><summary>Bilgi</summary><p>${esc(b.lore)}</p></details>`:''}</div>
  <footer><label class="mut" style="margin:0" for="n-${b.id}">Adet</label><select id="n-${b.id}">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select><button class="s p" data-add="${b.id}" style="flex:1">Savaşa ekle</button></footer></article>`).join('')||'<p class="mut">Eşleşen yaratık yok.</p>'}
 $('#best').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;addMon(b.dataset.add,+$('#n-'+b.dataset.add).value||1);b.textContent='Eklendi ✓';setTimeout(()=>b.textContent='Savaşa ekle',1200)};
 
@@ -3386,6 +3386,22 @@ document.addEventListener('click',e=>{const mb=e.target.closest('[data-met]');if
 
 /*STG-END*/
 /*RUL-START*/
+/* Canavar becerileri. Kitaptaki stat bloklarından (s.270-313) okundu; değer = yalnızca beceri (stat eklenir). */
+var MSK_BOOK={"bandit":{"swo":6,"cro":4,"smb":5,"bra":6,"dod":4,"ath":4,"awa":6,"ste":3,"wil":5,"rma":4,"rco":5,"end":5,"cou":7},"mage":{"sta":6,"spe":7,"hex":6,"rit":5,"dod":8,"ath":5,"awa":7,"ste":5,"wil":5,"rma":7,"rco":7,"end":5,"cou":6},"scoia":{"arc":8,"swo":6,"smb":6,"bra":4,"dod":7,"ath":7,"awa":9,"ste":8,"wil":10,"rma":4,"rco":6,"end":7,"cou":6},"drowner":{"mel":6,"bra":6,"dod":5,"ath":6,"awa":8,"ste":5,"wil":6,"rma":4,"end":6,"cou":8},"ghoul":{"mel":6,"bra":6,"dod":6,"ath":7,"awa":7,"ste":4,"wil":6,"rma":4,"end":6,"cou":7},"hag":{"mel":8,"bra":6,"dod":8,"ath":6,"awa":8,"ste":8,"wil":6,"rma":10,"rco":10,"end":7,"cou":9},"wraith":{"swo":7,"mel":6,"bra":6,"dod":6,"ath":5,"awa":8,"ste":9,"wil":6,"rma":6,"end":7},"noon":{"spe":8,"mel":8,"bra":7,"dod":9,"ath":4,"awa":10,"ste":10,"wil":5,"rma":7,"end":7},"wolf":{"mel":6,"bra":6,"dod":6,"ath":6,"awa":6,"ste":6,"wil":9,"rma":2,"end":5,"cou":6},"were":{"mel":9,"bra":8,"dod":8,"ath":8,"awa":10,"ste":9,"wil":9,"rma":9,"rco":10,"end":8,"cou":10},"siren":{"mel":7,"bra":7,"dod":6,"ath":8,"awa":7,"ste":8,"wil":7,"rma":6,"rco":6,"end":6,"cou":5},"griffin":{"mel":9,"bra":7,"dod":7,"ath":7,"awa":10,"ste":4,"wil":8,"rma":9,"end":3,"cou":10},"endrega":{"mel":6,"bra":5,"dod":6,"ath":5,"awa":5,"ste":7,"wil":6,"rma":6,"end":6,"cou":5},"arachas":{"mel":5,"bra":5,"dod":8,"ath":5,"awa":6,"ste":6,"wil":4,"rma":9,"end":5,"cou":10},"golem":{"bra":5,"dod":4,"ath":2,"awa":8,"ste":2,"wil":4,"rma":10,"phy":10},"fiend":{"mel":9,"bra":8,"dod":7,"ath":5,"awa":10,"ste":1,"wil":6,"rma":10,"end":7,"cou":10,"phy":10},"nekker":{"mel":5,"bra":5,"dod":6,"ath":7,"awa":8,"ste":8,"wil":8,"rma":4,"rco":9,"end":6,"cou":6},"troll":{"bra":8,"dod":5,"ath":3,"awa":9,"ste":3,"wil":7,"rma":8,"rco":6,"end":8,"cou":10},"wyvern":{"mel":8,"bra":7,"dod":6,"ath":8,"awa":10,"ste":6,"wil":9,"rma":8,"end":8,"cou":8},"katakan":{"mel":8,"bra":7,"dod":10,"ath":10,"awa":10,"ste":10,"wil":8,"rma":8,"rco":10,"end":8,"cou":8},"kedi":{"mel":4,"ste":6,"dod":6,"ath":8,"end":4,"awa":7,"cou":5},"dog":{"mel":7,"ste":3,"dod":6,"ath":3,"end":10,"awa":9,"cou":8},"kus":{"mel":5,"ste":6,"dod":6,"ath":6,"end":4,"awa":9,"cou":6},"snake":{"mel":6,"ste":9,"dod":5,"ath":4,"end":4,"awa":5,"cou":5},"horse":{"mel":6,"ste":3,"dod":8,"ath":6,"end":6,"awa":5,"cou":6},"warhorse":{"mel":8,"ste":2,"dod":6,"ath":6,"end":9,"awa":6,"cou":10},"okuz":{"mel":5,"ste":1,"dod":7,"ath":2,"end":6,"awa":3,"cou":10},"katir":{"mel":5,"ste":2,"dod":5,"ath":3,"end":7,"awa":3,"cou":7}},MSK_PG={"bandit":271,"mage":273,"scoia":275,"drowner":277,"ghoul":279,"hag":281,"wraith":283,"noon":285,"wolf":287,"were":289,"siren":291,"griffin":293,"endrega":295,"arachas":297,"golem":299,"fiend":301,"nekker":303,"troll":305,"wyvern":307,"katakan":309,"kedi":310,"dog":310,"kus":311,"snake":311,"horse":312,"warhorse":312,"okuz":313,"katir":313};
+var MSK_INT={drowner:7,ghoul:6,griffin:8,endrega:6,arachas:6,fiend:8,wyvern:7,kedi:7,dog:7,kus:7,snake:7,horse:7,warhorse:7,okuz:7,katir:7};
+MSK_BOOK.gelin=MSK_BOOK.gelin2=MSK_BOOK.noon;MSK_PG.gelin=MSK_PG.gelin2=285;
+function mskEst(b){const t=b.tr||0,D=b.st[2],o={},cap=v=>Math.max(1,Math.min(10,Math.round(v)));
+ const wsk=n=>/kılıç/i.test(n)?'swo':/arbalet/i.test(n)?'cro':/yay|ok\b/i.test(n)?'arc':/mızrak|asa|teber|kargı/i.test(n)?'sta':/hançer|bıçak/i.test(n)?'smb':/yumruk|tekme/i.test(n)?'bra':'mel';
+ (b.atk||[]).forEach(a=>{if(!a[3])return;const k=a[2]==='DEX'&&wsk(a[0])==='mel'?'ath':wsk(a[0]);o[k]=Math.max(o[k]||0,cap(a[3]))});
+ if(!o.bra)o.bra=cap(Math.max(...Object.values(o),4)-1);
+ Object.assign(o,{dod:b.dod||0,ath:o.ath||cap(4+t+(D>=8?1:0)),awa:cap(5+t*1.5),ste:cap(4+t),wil:cap(5+t),rma:cap(4+t*1.5),end:cap(5+t),cou:cap(6+t*1.5)});
+ if(['İnsan','Irk','Macera'].includes(b.cat))Object.assign(o,{rco:cap(4+t),hum:cap(3+t),per:cap(3+t)});
+ return o}
+function monSkills(b){if(!b)return{s:{},book:false};if(typeof MSK_BOOK==='undefined'||!MSK_BOOK)return{s:{},book:false};if(b._sk)return b._sk;
+ const bk=MSK_BOOK[b.id];return b._sk=bk?{s:Object.assign({},bk),book:true,pg:MSK_PG[b.id],via:['gelin','gelin2'].includes(b.id)?'Öğle hayaleti':'',inst:MSK_INT[b.id]||0}:{s:mskEst(b),book:false,inst:b.st[0]<=3&&!['İnsan','Irk','Macera'].includes(b.cat)?6:0}}
+function mskLine(b){const m=monSkills(b),L=Object.entries(m.s).filter(([k,v])=>v>0&&SKM[k]).sort((x,y)=>y[1]-x[1]);if(!L.length)return'';
+ return`<p class="msk"><span class="gd">Beceriler:</span> ${L.map(([k,v])=>`${esc(skNm(k))} ${v}`).join(' · ')}${m.inst?` · <span class="mut">Farkındalık ve hayatta kalmada içgüdü: INT ${m.inst}</span>`:''} <span class="mut">(${m.book?(m.via?m.via+' bloğundan, ':'kitaptan, ')+'s.'+m.pg:'tahmini, uyarlama'})</span></p>`}
+
 /* ================= ZAR SEÇİCİ + GENİŞ KURALLAR =================
    Kaynak: The Witcher TRPG temel kitap. "s.X" = kitabın sayfası. "Öneri" = kitapta olmayan, Conjunction'a ait uyarlama. */
 
@@ -3465,6 +3481,7 @@ function rpWhatOpts(){const sel=$('#rWhat');if(!sel)return;const cur=sel.value,c
  let h=o('','— Ne atılıyor? Listeden seç —');
  const A=c?attacks(c):[];
  if(A.length)h+=g(`⚔ ${c.name}: saldırılar`,A.map((w,i)=>o('atk:'+i,`${w.n} (${w.d||'—'})`)).join(''));
+ if(c&&c.mid&&BM[c.mid]){const m=monSkills(BM[c.mid]),L=Object.entries(m.s).filter(([k,v])=>v>0&&SKM[k]).sort((x,y)=>y[1]-x[1]);if(L.length)h+=g(`🐾 ${c.name}: becerileri (${m.book?'kitaptan':'tahmini'})`,L.map(([k,v])=>o('sk:'+k,`${skNm(k)} ${v}`)).join(''))}
  h+=g('★ Sık kullanılanlar',o('ini','İnisiyatif (REF)')+RP_COMMON.map(k=>o('sk:'+k,skNm(k))).join(''));
  h+=g('⚔ Savaş',o('ini','İnisiyatif (1d10 + REF)')+RP_DEF.map(x=>o('def:'+x[0],'Savunma: '+x[1]+(x[4]?` (${x[4]})`:''))).join('')+o('sk:ath','Fırlatma (Atletizm)')+o('sk:bra','Boğuşma / dövüş')+o('feint','Aldatmaca (Aldatma, Farkındalığa karşı)')+o('amb','Pusu (Gizlilik, Farkındalığa karşı)')+o('sk:tac','Taktik'));
  h+=g('🛡 Kurtarma atışları',o('sv:stun','Stun save (1d10 < Stun)')+o('sv:death','Death save (ölüm durumu)')+Object.entries(W.EFFX||{}).filter(([k,v])=>v[2]).map(([k,v])=>o('fx:'+k,`${k}: ${v[2][0]} DC ${v[2][3]}`)).join('')+o('sk:cou','Korkuya diren (Cesaret)')+o('dim','Dimeritium (Dayanıklılık DC 16)')+o('swl','Witcher iksiri, witcher olmayan (Dayanıklılık DC 18)')+o('tox','Toksisite > %100 (Dayanıklılık DC 18)'));
@@ -3496,7 +3513,7 @@ function rpApply(keepMode){const v=$('#rWhat').value,c=rpWho(),lb=$('#rLblBox');
  else if(v==='sv:stun'||v==='sv:death'){lbl=v==='sv:stun'?'Stun save':'Death save';mode='one';
   if(c){$('#rSt').value=c.stun;$('#rSk').value=0}
   desc=v==='sv:stun'?'1d10 at; Stun değerinin ALTINDA gelirse başarılı. "Stat" kutusu Stun değeridir.':'Ölüm durumunda her tur 1d10; Stun değeri eksi önceki Death save sayısının altında gelmeli. "Stat" kutusu Stun değeridir.'}
- if(stat&&c)$('#rSt').value=S_(stat)??0;if(sk!=null&&c)$('#rSk').value=sk;
+ if(stat&&c){let sv_=S_(stat)??0;const mi=c.mid&&BM[c.mid]?monSkills(BM[c.mid]).inst:0;if(mi&&stat==='INT'&&/^sk:(awa|wil)$/.test(v)&&mi>sv_){sv_=mi;desc=(desc?desc+' ':'')+`İçgüdü: bu atışta INT ${mi} sayılır.`}$('#rSt').value=sv_}if(sk!=null&&c)$('#rSk').value=sk;
  $('#rMod').value=mod;
  if(dc!=null){const o=[...$('#rDc').options].find(x=>x.value==dc);if(o){$('#rDc').value=String(dc);$('#rDcX').classList.add('hide')}else{$('#rDc').value='x';$('#rDcX').value=dc;$('#rDcX').classList.remove('hide')}}
  if(dmg&&dmg!=='—')$('#dX').value=String(dmg).replace(/\s/g,'');
@@ -3505,7 +3522,7 @@ function rpApply(keepMode){const v=$('#rWhat').value,c=rpWho(),lb=$('#rLblBox');
  if(mode==='op'&&c){const os=$('#oWho');if(os&&os.value==c.id)os.value=''}
  const sv=v.startsWith('sv:');
  const f=sv?`Stun ${$('#rSt').value}${v==='sv:death'&&c?` − ${c.ds||0}`:''}`:`${stat||(v.startsWith('atk:')?RP.stl:'')||'Stat'} ${$('#rSt').value}${skn?` + ${skn} ${$('#rSk').value}`:''}${+$('#rMod').value?` ${+$('#rMod').value>0?'+':''}${$('#rMod').value}`:''}`;
- hint.innerHTML=`<b>${esc(f)}</b>${!c&&!sv&&v!=='ini'?' <span class="mut">· Kim atıyor seçilirse değerler kendiliğinden dolar.</span>':''}${desc?`<br><span class="mut">${esc(desc)}</span>`:''}${c&&c.mid&&sk===0&&skn?'<br><span class="mut">Canavarların beceri listesi yok: gerekiyorsa Yetenek kutusunu elle yaz.</span>':''}`}
+ hint.innerHTML=`<b>${esc(f)}</b>${!c&&!sv&&v!=='ini'?' <span class="mut">· Kim atıyor seçilirse değerler kendiliğinden dolar.</span>':''}${desc?`<br><span class="mut">${esc(desc)}</span>`:''}${c&&c.mid&&BM[c.mid]&&skn&&!v.startsWith('atk:')?`<br><span class="mut">${sk===0?'Bu canavarda bu beceri yok; yalın stat sayılır. ':''}Canavar becerileri ${monSkills(BM[c.mid]).book?'kitaptan':'tahmini (uyarlama)'}.</span>`:''}`}
 
 function rpSave(kind){const c=rpWho();const stun=+$('#rSt').value||0,need=kind==='death'?stun-(c?.ds||0):stun,r=d(10),ok=r<need;
  const nm=c?c.name:'',lbl=(nm?nm+': ':'')+(kind==='death'?'Death save':'Stun save');
@@ -3622,9 +3639,19 @@ function rulesHtml(){
  ${RUt([['Göz alıcı ışık (çöl güneşi, kar)','Farkındalık −3; güneşe dönükken saldırı ve savunma −3'],['Gün ışığı','Ceza yok'],['Loş ışık (ay ışığı)','Farkındalık −2'],['Karanlık (yeni ay, mağara)','Farkındalık −4; saldırı ve savunma −2']],['Işık','Etkisi'])}
  <p class="note">Kar ve buz: koşmak ve ani hareket Atletizm DC 14, başarısızlıkta yere düşersin. Sıcak: her yorucu eylemde STA'nın ⅓'ü (zırhla ½). Bataklık: Kaçınma ve Atletizm −2. Su içinde: hareket yarıya, yakın dövüş −2 ve ezme hasarı yarım ${RUo}. Witcher eğitimi düşmanca arazi cezalarını yarıya indirir.</p>
  <p class="note">Conjunction'daki hava etkileri (yağmur, sis, kar) kitapta yok; ekranda "Öneri" olarak gösterilir.</p>`);
- add('binek','Binicilik ve binekli savaş','169',`
- <p><b>Kontrol atışı:</b> REF + Binicilik + bineğin kontrol değiştiricisi. Zorluk: sakin 15, gergin (savaş, ateş) 20, panik 25. Başarısızlıkta binek kontrol kaybı tablosuna göre davranır (kaçar, şahlanır, atar).</p>
- <p><b>At üstünde saldırı:</b> binekli savaşta her saldırıdan önce kontrol gerekebilir. Hücumda bineğin ağırlığına göre ek ezme hasarı (çiğneme) uygulanır. Binek de vurulabilir: vuruş yerinde 1–2 binici yerine bineğe denk gelir ${RUo}.</p>`);
+ add('binek','Binicilik, araçlar ve binekli savaş','169',`
+ <p><b>Kontrol atışı:</b> 1d10 + REF + Binicilik (gemide Denizcilik) + kontrol değiştiricisi. Her manevrada ve binekten yapılan her saldırıda atılır. Eyersiz binmek −2.</p>
+ ${RUt([['Basit','15','Araçla ani dönüş, atla alçak bir engeli atlamak'],['Zor','20','Kayan aracı toparlamak, ani duruş'],['Çok zor','25','Araçla sıçramak, atla yüksek bir engeli aşmak']],['Manevra','DC','Örnek'])}
+ ${RUt([['At','+2','3d6'],['Savaş atı','−2','4d6'],['Katır','0','2d6'],['Öküz','−2','4d6'],['Araba','0','3d6'],['Fayton','−1','4d6'],['Yelkenli tekne','−1','2d6'],['Yelkenli gemi','−1','4d6'],['Kotra','0','5d6']],['Binek / araç','Kontrol','Çarpma hasarı'])}
+ <h4>Kontrol kaybı</h4>
+ <p>Binekteyken başarısız olursan <b>Binekli kontrol kaybı</b> tablosunda iki kez 1d10 at: biri binici, biri binek için.</p>
+ ${RUt([['1–3','Dizgin kaçtı: toplayana kadar (1 tur) kontrol −1','Reddetti: istediğini yapmaz; sonraki tur yeniden kontrol'],['4','Ürktü, şaha kalktı: Atletizm DC 16 ile kal, Hayvan bakımı DC 18 ile sakinleştir','Silkti: Atletizm DC 15 ya da düşersin'],['5','Silkti: Atletizm DC 18 ya da düşersin (yerde sayılırsın)','Tökezledi: binek Atletizm DC 14 ya da düşer'],['6','Silkti: Atletizm DC 20','Tökezledi: binek Atletizm DC 18'],['7','Binek tökezledi: Atletizm DC 15 ya da rastgele bir bacağına 1d10','Silkti: Atletizm DC 25'],['8','Fırlatıldın: 1d6/2 metre uçarsın; boşluğa düşersen rastgele yere 1d6, bir şeye çarparsan uçtuğun metre kadar d6','Binek tökezledi: Atletizm DC 20 ya da bir bacağına 2d10'],['9','Fırlatıldın: 1d6 metre','Düştü: 1 m içindeysen Atletizm DC 18, olmazsa binek üstüne düşer: 2d10 ve altında kalırsın'],['10','Fırlatıldın: 1d10 metre','Bayıldı: düştü gibi; binek her tur Stun save atar']],['1d10','Binici','Binek'])}
+ <p class="note">Binek bacağı için 1d10: 1–3 sol ön, 4–6 sağ ön, 7–8 sol arka, 9–10 sağ arka. Bineğin altından çıkmak: başkası Fizik DC 25 ile kaldırır ya da sonraki tur kontrol atışı yaparsın.</p>
+ ${RUt([['1–2','Kayma: başka etki yok'],['3–4','Büyük kayma: 1d10 × 2 m yana kayar; bir şeye çarparsa çarpma kuralları'],['5–6','Takla: 1d10 × 3 m kayıp devrilir; sen, araç ve çeken hayvanlar 5d6. Teknedeysen alabora: yüzerek çıkmak DC 12']],['1d6','Araç kontrol kaybı'])}
+ <h4>Binekten saldırı ve çarpma ${RUs(171)}</h4>
+ <p>Binekten yakın dövüş saldırısı hücum sayılır. İsabet silah becerisiyle (çarpmada Binicilik ya da Denizcilik) atılır. Ek hasar: hedefe olan metre ÷ 2 kadar d6 (aşağı yuvarla, en fazla 5; dörtnalda 5). Bu ek hasar hedefin ağırlığına göre çarpılır. Hayvan çeken bir araçla çarpmak kontrole −10; araç da aynı hasarı alır.</p>
+ ${RUt([['Çok hafif (kutu, nekker, kedi)','×½'],['Hafif (insan boyu)','×1'],['Orta (kurt adam, araba, endrega)','×2'],['Ağır (arachas, trol, kale kapısı)','×3']],['Ağırlık','Çarpan'])}
+ <p class="note">Araçların da HP'si vardır; HP biten araç çöker ve hareket edemez. Binek hayvanlarının statları Canavarname'de (At, Savaş atı, Katır, Öküz).</p>`);
  add('buyu','Büyü','166',`
  <p><b>Atış:</b> WILL + Büyü + 1d10. Saldırı büyüsü rakibin Kaçınma / Blok'una ya da Büyüye direncine karşı.</p>
  <p><b>Vigor eşiği:</b> bedeli eşiği aşmayan büyüler zararsız. Aşan her STA puanı için 5 HP ödersin. STA biterse sersemlersin.</p>
@@ -3640,8 +3667,8 @@ function rulesHtml(){
  <p><b>Zanaat:</b> CRA + Zanaat, çizim (diagram) ile +2. Bileşenler hazır olmalı. Başarısızlıkta malzemenin yarısı kurtarılır. INT kadar tarif ezberlenebilir. <b>Onarım:</b> DC = eşyanın DC'si −5 (+2 her geliştirme için). <b>Söküm:</b> bileşenlerin yarısı geri gelir.</p>
  <p><b>Simya:</b> CRA + Simya, formül ile +2. Simya seti gerekir. 9 temel madde: Vitriol, Rebis, Aether, Quebrith, Hydragenum, Vermilion, Sol, Caelum, Fulgur.</p>
  <p><b>Witcher iksirleri</b> ${RUs(247)}: toplam toksisite %100'ü geçerse witcher zehirlenir; Dayanıklılık DC 18 hem zehri hem son iksiri bitirir. Witcher olmayanlar için iksirler zehirdir.</p>
- ${RUt([['Kara Kan','20 tur','s.247','Kanını içen her tur 3 hasar alır, 2 m geri teper'],['Tipi (Blizzard)','10 tur','%75','Öldürdükten sonra REF +4'],['Kedi','2 saat','%25','Karanlık ve loş ışık cezası yok; hipnoza bağışık, illüzyona +2'],['Dolunay','½ saat','%75','+30 geçici HP'],['Altın Sarıasma','½ saat','%50','Zehirlere bağışık, zehri temizler'],['Katil Balina','½ saat','%25','Nefes tutma 1,5 kat, su altında görme cezası yok'],['Maribor Ormanı','15 tur','%50','Her adrenalin zarında bir tane daha'],['Petri\'nin Filtresi','15 tur','%75','Büyü, Lanet ve Ritüel +2'],['Kırlangıç','20 tur','%50','Tur başına 3 HP (vurulduğun turda yok)'],['Alaca Baykuş','20 tur','%50','Nefeslenme eylemine +2 STA'],['Yıldırım','15 tur','%75','Fiziksel saldırılara +3 hasar'],['Beyaz Bal','—','—','Toksisiteyi ve tüm iksir etkilerini temizler']],['İksir','Süre','Toks.','Etkisi'])}
- <p class="note">Dekoksiyonlar %75 toksisite, 30 dakika. <b>Mutajen</b> ${RUs(251)}: canavarı öldürdükten sonra Witcher eğitimi DC 16 ile çıkarılır; 1 saat hazırlık ve Simya atışı; witcher en fazla 2 mutajen taşır, kalıcıdır. Witcher olmayan mutajen yerse zehirlenir (Dayanıklılık DC 18).</p>`);
+ ${RUt([['Kara Kan','20 tur','%25*','Kanını içen her tur 3 hasar alır, 2 m geri teper'],['Tipi (Blizzard)','10 tur','%75','Öldürdükten sonra REF +4'],['Kedi','2 saat','%25','Karanlık ve loş ışık cezası yok; hipnoza bağışık, illüzyona +2'],['Dolunay','½ saat','%75','+30 geçici HP'],['Altın Sarıasma','½ saat','%50','Zehirlere bağışık, zehri temizler'],['Katil Balina','½ saat','%25','Nefes tutma 1,5 kat, su altında görme cezası yok'],['Maribor Ormanı','15 tur','%50','Her adrenalin zarında bir tane daha'],['Petri\'nin Filtresi','15 tur','%75','Büyü, Lanet ve Ritüel +2'],['Kırlangıç','20 tur','%50','Tur başına 3 HP (vurulduğun turda yok)'],['Alaca Baykuş','20 tur','%50','Nefeslenme eylemine +2 STA'],['Yıldırım','15 tur','%75','Fiziksel saldırılara +3 hasar'],['Beyaz Bal','—','—','Toksisiteyi ve tüm iksir etkilerini temizler']],['İksir','Süre','Toks.','Etkisi'])}
+ <p class="note">* Kara Kan'ın değeri PDF tablosunda yerinden kaymış; sıralamadan %25 olarak okudum, kitaptan kontrol et. Dekoksiyonlar %75 toksisite, 30 dakika. <b>Mutajen</b> ${RUs(251)}: canavarı öldürdükten sonra Witcher eğitimi DC 16 ile çıkarılır; 1 saat hazırlık ve Simya atışı; witcher en fazla 2 mutajen taşır, kalıcıdır. Witcher olmayan mutajen yerse zehirlenir (Dayanıklılık DC 18).</p>`);
  add('sozlu','Sözlü çatışma (isteğe bağlı)','176',`
  <p><b>Resolve</b> = ((WILL + INT) / 2) × 5. Saldıran sosyal beceriyle (Baştan çıkarma, İkna, Gözdağı, Aldatma, Karizma…) atar, savunan uygun savunma becerisiyle karşılar. Yüksek atan, saldırının hasarını rakibin Resolve'una verir; başarıyla savunan da saldırana hasar verir. Resolve'u önce 0'a inen kaybeder ve karşı tarafın savunduğu şeye ikna olur. Saldırmak yerine bir tam tur harcayıp araç kullanılabilir. Karşı tarafla dost olarak bitirmek onu tanıdık, ikinci kez yakın dost, üçüncü kez kan kardeşi yapar.</p>
  <p class="note">Savunmalar: Aldatma ↔ İnsan sezgisi · İkna, Baştan çıkarma ↔ Baskıya direnç · Gözdağı ↔ Cesaret. Araçlar: Romantizm, İnceleme (INT × 3'e karşı), İma (−4), Rüşvet (her 50 kron +1). Ayrıntılı uygulama için Sözlü çatışma sekmesi.</p>`);
