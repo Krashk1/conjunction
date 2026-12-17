@@ -110,6 +110,7 @@ function Net(code,isHost,name){
  /* ---------- gelen mesajlar ---------- */
  async function onMsg(topic,payload){
   const t=topic.slice(B.length);const m=await open(payload);if(!m||dup(m.i))return;
+  if(isHost&&t.startsWith('m/'))return;
   if(isHost){
    if(t==='h'&&m.t==='docs'){ // önceki bir kaydı devral (başka bilgisayardan açılırsa)
     if(!adopted){adopted=true;let ch=false;for(const k in m.d)if(store[k]===undefined){store[k]=m.d[k];ch=true}if(ch)hostChanged()}return}
@@ -138,11 +139,25 @@ function Net(code,isHost,name){
    if(m.t==='ev'){hostSeen=Date.now();if(m.by!==uid)fire(m.topic,m.data,m.by);return}
    if(m.t==='down'){hostSeen=0;emitPeers(true);setStatus();return}
    return}
+  if(t.startsWith('m/')&&m.t==='mc'){onChunk(m);return}
   if(t==='r/'+uid&&m.t==='ack'){const f=pend[m.r];if(f){delete pend[m.r];f()}}
  }
  let adopted=false,docsAt=0;
 
- this.close=async()=>{try{if(isHost){await pub('h',{t:'down'});clients.forEach(c=>{if(c.connected)c.publish(B+'h',new Uint8Array(0),{retain:true,qos:1})})}
+ /* ---------- görseller: büyük veri ayrı kanalda, parça parça ve kalıcı ---------- */
+ const media={},parts={},mediaN={},mediaSubs=new Set();const CH=60000;
+ this.mediaGet=id=>media[id];
+ this.onMedia=f=>{mediaSubs.add(f);return()=>mediaSubs.delete(f)};
+ async function pubMedia(id,only){const d=media[id];if(!d)return;const n=Math.ceil(d.length/CH);mediaN[id]=n;
+  for(let i=0;i<n;i++){const p=await seal({t:'mc',id,k:i,n,d:d.slice(i*CH,(i+1)*CH),i:rid(12)});
+   (only?[only]:clients).forEach(c=>{if(c.connected)c.publish(B+'m/'+id+'/'+i,p,{qos:1,retain:true})})}}
+ this.mediaPut=async(id,data)=>{if(!isHost||!/^[a-z0-9]{6,24}$/.test(id)||typeof data!=='string')return;if(media[id]===data&&mediaN[id])return;media[id]=data;await pubMedia(id)};
+ function onChunk(m){const id=String(m.id||'');if(!/^[a-z0-9]{6,24}$/.test(id)||media[id])return;const n=+m.n|0,k=+m.k|0;if(n<1||n>40||k<0||k>=n||typeof m.d!=='string')return;
+  const P=parts[id]=parts[id]||{n,got:{},c:0};if(P.got[k]===undefined){P.got[k]=m.d;P.c++}
+  if(P.c===P.n){let s='';for(let i=0;i<P.n;i++)s+=P.got[i];delete parts[id];if(/^data:image\/(jpeg|png|webp);base64,/.test(s)){media[id]=s;mediaSubs.forEach(f=>{try{f(id)}catch(e){}})}}}
+
+ this.close=async()=>{try{if(isHost){await pub('h',{t:'down'});clients.forEach(c=>{if(!c.connected)return;c.publish(B+'h',new Uint8Array(0),{retain:true,qos:1});
+   for(const id in mediaN)for(let i=0;i<mediaN[id];i++)c.publish(B+'m/'+id+'/'+i,new Uint8Array(0),{retain:true,qos:1})})}
   await new Promise(r=>setTimeout(r,350));clients.forEach(c=>{try{c.end(true)}catch(e){}})}catch(e){}};
  /* ---------- bağlan ---------- */
  this.start=async()=>{
@@ -153,10 +168,10 @@ function Net(code,isHost,name){
    const c=mq.connect(url,{clientId:'wm_'+rid(12),clean:true,keepalive:30,reconnectPeriod:4000,connectTimeout:8000,
     will:{topic:B+(isHost?'h':'c/'+uid),payload:will,qos:0,retain:false}});
    c.on('connect',()=>{
-    const tp=isHost?[B+'h',B+'c/+']:[B+'h',B+'r/'+uid];
+    const tp=isHost?[B+'h',B+'c/+']:[B+'h',B+'r/'+uid,B+'m/#'];
     c.subscribe(tp,{qos:0},()=>{});
     connN=clients.filter(x=>x.connected).length;setStatus();
-    if(isHost){pub('h',{t:'peers',l:hostPeers()});setTimeout(sendDocs,600)}
+    if(isHost){pub('h',{t:'peers',l:hostPeers()});setTimeout(sendDocs,600);setTimeout(()=>{for(const id in media)pubMedia(id,c)},1500)}
     else pub('c/'+uid,{t:'hello',u:uid,n:name,p:myPres})});
    c.on('close',()=>{connN=clients.filter(x=>x.connected).length;setStatus()});
    c.on('error',e=>console.warn('mqtt',url,e&&e.message));

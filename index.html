@@ -494,6 +494,171 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
 @media(max-width:600px){.dollw{grid-template-columns:80px 1fr}.doll{width:80px}.lookcard .lookrow{flex-direction:column;align-items:center}.optg{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.calc .tot{margin-left:0}}
 
 /*BCSS-END*/
+/*STC-START*/
+/* ---- sahne stüdyosu ---- */
+.sthead{align-items:center;gap:10px}
+.sthead h2{margin:0}
+.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:10px}
+.scc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#17171b;overflow:hidden;transition:border-color .15s,transform .15s}
+.scc:hover{border-color:#55555f}
+.scc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 24px #d9b25f22}
+.scth{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:16/9;background:#0e0e10;overflow:hidden}
+.scth:focus-visible{outline:2px solid var(--sil);outline-offset:-2px}
+.scimg{width:100%;height:100%;object-fit:cover;display:block}
+.scimg.ld,.nowimg.ld,.scprev.ld{display:grid;place-items:center;color:var(--mut);font-size:13px;background:#101013}
+.onb{position:absolute;left:8px;top:8px;background:var(--gold);color:#1a1408;font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px;letter-spacing:.02em}
+.scb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.scb h3{margin:0;font-size:16px}
+.scb .chips{display:flex;flex-wrap:wrap}
+.scb .ra{margin:0;font-style:italic;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+.scb .dm{margin:0;font-size:13.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scact{margin-top:auto;padding-top:4px;gap:6px}
+.scempty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+.scempty p{margin:4px 0}
+.scene .row button{margin-left:4px}
+details.ogdet>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details.ogdet>summary::-webkit-details-marker{display:none}
+details.ogdet>summary::after{content:"▸";color:var(--mut);margin-left:auto;transition:transform .15s}
+details.ogdet[open]>summary::after{transform:rotate(90deg)}
+
+/* ekranda şu an */
+.stnow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center}
+.nowth{width:150px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0e0e10;border:1px solid var(--line);display:grid;place-items:center}
+.nowth.map{font-size:34px}
+.nowimg{width:100%;height:100%;object-fit:cover;display:block}
+.nowth .nowpt{width:auto;height:100%;max-width:100%}
+.nowb h3{margin:2px 0 0;font-size:18px}
+.nowt{margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic}
+.nowact{flex-direction:column;align-items:stretch}
+@media(max-width:700px){.stnow{grid-template-columns:96px minmax(0,1fr)}.nowth{width:96px}.nowact{grid-column:1/-1;flex-direction:row}}
+
+/* pencere */
+.stmod{position:fixed;inset:0;z-index:70;background:#000c;display:grid;place-items:center;padding:14px}
+.stmod.hide{display:none!important}
+#drMod{z-index:75}
+.stbox{width:min(900px,100%);max-height:calc(100vh - 28px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 60px #000}
+.sthd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.sthd h2{margin:0}
+.sthd>.s{margin-left:auto}
+body.stopen{overflow:hidden}
+.sced{display:grid;gap:12px}
+.g2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.g2s,.g3s{grid-template-columns:minmax(0,1fr)}}
+.scimgbox{display:grid;gap:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#101013}
+.scimgbox .scprev,.scprevw{width:100%;max-height:300px;aspect-ratio:16/9;object-fit:contain;border-radius:8px;display:block;background:#0b0b0d}
+.scprevw{position:relative;overflow:hidden}
+.scprevw .scprev{position:absolute;inset:0;height:100%;opacity:.55}
+.scnone{position:absolute;inset:auto 0 0 0;padding:8px 10px;background:linear-gradient(transparent,#000c);font-size:13px;color:#ddd}
+textarea.dmta{background:#141418;border-style:dashed;color:#cfcfd6}
+#stModB.drop .stbox,#stModB.drop{outline:2px dashed var(--gold);outline-offset:4px;border-radius:12px}
+#stToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);opacity:0;z-index:90;background:#26262b;border:1px solid var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px #000a;transition:.25s;pointer-events:none;max-width:min(560px,92vw);text-align:center}
+#stToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* çizim */
+.drbox{width:min(1240px,100%)}
+.drtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.drtools .seg{display:flex;flex-wrap:wrap;gap:4px}
+.drcols{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.drc{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid #0008;box-shadow:0 0 0 1px #ffffff22}
+.drc[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+#drCus{width:34px;height:30px;min-height:30px;padding:1px;border-radius:6px}
+.drsz{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--mut)}
+.drsz input{width:120px;min-height:auto;padding:0}
+.drbg{display:flex;align-items:center;gap:6px;margin:0;font-size:14px}
+.drbg select{width:auto;min-height:34px;padding:3px 8px;font-size:14px}
+.drwrap{position:relative;width:100%;aspect-ratio:16/10;max-height:calc(100vh - 210px);margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0b0d}
+.drwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+#drLive{touch-action:none;cursor:crosshair}
+
+/* NPC */
+.npgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:10px}
+.npk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-left:4px solid #6b6b74;border-radius:12px;padding:12px;background:#17171b}
+.npk.ok{border-left-color:var(--ok)}.npk.warn{border-left-color:var(--warn)}.npk.bad{border-left-color:var(--red)}
+.npk.on{box-shadow:0 0 0 1px var(--gold),0 8px 24px #d9b25f22}
+.npp{position:relative}
+.nppt{width:120px;height:120px;border-radius:10px;display:block;object-fit:cover;background:#101013}
+span.nppt,span.nped,span.pnpt,span.metpt,span.lbptc,span.nowpt{display:grid;place-items:center;font-family:Cinzel,serif;font-size:32px;color:var(--mut);background:#202026}
+span.ld{background:linear-gradient(100deg,#1a1a1f 30%,#26262c 50%,#1a1a1f 70%);background-size:200% 100%;animation:stld 1.2s linear infinite}
+@keyframes stld{to{background-position:-200% 0}}
+.npb{display:flex;flex-direction:column;gap:4px}
+.npb h3{margin:0;font-size:19px}
+.npb .chips{display:flex;flex-wrap:wrap}
+.chip.ok{border-color:#7fb06988;color:#b9dca9}.chip.warn{border-color:#e0b84c88;color:#f0d68e}.chip.bad{border-color:#c8322b99;color:#f1a29d}
+.npq{margin:4px 0 0;font-style:italic;font-size:15.5px;color:#e9e1cf}
+.npd{margin:0}
+.npdm{font-size:14px;border-top:1px dashed var(--line);padding-top:4px}
+.npdm summary{cursor:pointer;color:var(--mut)}
+.npdm dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:6px 0 0}
+.npdm dt{color:var(--mut)}.npdm dd{margin:0}
+.npact{gap:6px;margin-top:auto;padding-top:4px}
+@media(max-width:480px){.npk{grid-template-columns:84px minmax(0,1fr)}.nppt{width:84px;height:84px}}
+.nped{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px}
+.nedl{display:grid;gap:10px;align-content:start}
+.nedr{display:grid;gap:10px}
+.nedf{grid-column:1/-1}
+.npedp{display:grid;place-items:center}
+.nped .nped,.npedp .nped{width:200px;height:200px;border-radius:14px;object-fit:cover;display:block;background:#101013;border:2px solid #c9ccd455}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:0}
+.chk input{width:auto;min-height:auto}
+.dmset{border:1px dashed var(--line);border-radius:10px;padding:8px 10px 10px;display:grid;gap:8px;background:#141418}
+.dmset legend{color:var(--mut);font-size:13px;padding:0 6px}
+@media(max-width:700px){.nped{grid-template-columns:minmax(0,1fr)}}
+
+/* oyuncu ekranı: görsel ve NPC kartı */
+#pv .hero.withimg{height:clamp(260px,62vh,760px)}
+body.player #pv .hero.withimg{height:clamp(240px,56vh,700px)}
+.pimg{position:absolute;inset:0;background:#0b0b0d;z-index:1}
+.pimg .pibg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.45);transform:scale(1.05)}
+.pimain{all:unset;position:absolute;inset:0;display:grid;place-items:center;cursor:zoom-in}
+.pimain img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px #000c}
+.pimain:focus-visible{outline:2px solid var(--sil);outline-offset:-4px}
+.pild{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+#pv .hero .ttl{z-index:2}
+#pv .hero.withimg .ttl{pointer-events:none;padding-top:40px}
+#pv .hero .wx{z-index:1}
+.pnpc{position:relative;padding:clamp(18px,3vw,34px) max(16px,4vw);background:radial-gradient(900px 400px at 20% 0,#3a171566,transparent 70%),linear-gradient(#141417,#0b0b0d);border-bottom:1px solid var(--line)}
+.pnin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;max-width:1100px}
+.pnfr{all:unset;cursor:zoom-in;padding:8px;border-radius:18px;background:linear-gradient(145deg,#d9b25f,#6b5226 45%,#c9ccd4 55%,#4a4a52);box-shadow:0 14px 40px #000c;line-height:0}
+.pnfr:focus-visible{outline:2px solid var(--sil);outline-offset:3px}
+.pnpt{width:clamp(150px,22vw,280px);height:clamp(150px,22vw,280px);border-radius:12px;object-fit:cover;display:block;background:#101013}
+.pnk{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pninfo h1{font-size:clamp(30px,5vw,56px);margin:4px 0 2px;text-shadow:0 2px 14px #000}
+.pnt{font-size:clamp(16px,1.8vw,21px);color:#cfc8b8}
+.pninfo blockquote{margin:14px 0 0;padding:6px 0 6px 16px;border-left:3px solid var(--red);font-style:italic;font-size:clamp(18px,2vw,24px);color:#efe7d6;max-width:46ch}
+@media(max-width:560px){.pnin{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.pninfo blockquote{text-align:left}}
+
+/* tanıdıklar */
+.metc{margin-bottom:10px;padding:10px 12px}
+.metc summary{cursor:pointer;list-style:none;display:flex;align-items:center}
+.metc summary::-webkit-details-marker{display:none}
+.metc summary h3{margin:0;font-size:15px}
+.metc summary::after{content:"▸";margin-left:auto;color:var(--mut);transition:transform .15s}
+.metc[open] summary::after{transform:rotate(90deg)}
+.metl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.metb{display:flex;align-items:center;gap:8px;text-align:left;padding:6px;min-height:52px;border-radius:10px}
+.metb span{display:flex;flex-direction:column;line-height:1.2}
+.metb small{color:var(--mut);font-size:12px}
+.metb small.bad{color:#f1a29d}
+.metb.dead .metpt{filter:grayscale(1) brightness(.7)}
+.metpt{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;display:block;background:#101013}
+span.metpt{font-size:16px}
+
+/* yakından bak */
+#lbx{position:fixed;inset:0;z-index:80;background:#000e;display:grid;place-items:center;padding:16px}
+#lbx.hide{display:none!important}
+.lbxc{position:absolute;top:12px;right:12px;z-index:2}
+.lbxb{max-width:min(1400px,100%);max-height:100%;display:grid;gap:8px;justify-items:center}
+.lbxb>img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain;border-radius:6px;cursor:zoom-out}
+.lbcap{font-family:Cinzel,serif;font-size:20px}
+.lbnpc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:720px}
+.lbnpc h2{margin:0}
+.lbnpc blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--red);font-style:italic}
+.lbnpc p{margin:8px 0 0;white-space:pre-line}
+.lbptc{width:200px;height:200px;border-radius:12px;object-fit:cover;display:block}
+@media(max-width:560px){.lbnpc{grid-template-columns:minmax(0,1fr);justify-items:center}}
+
+/*STC-END*/
 </style>
 <script src="mqtt.min.js"></script>
 <script src="net.js"></script>
@@ -691,19 +856,30 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
   </section>
 
   <section data-p="sahne" class="hide">
+    <div class="card stnow" id="stNow"></div>
     <div class="card">
-      <h2>Sahne kartları: Öğle Gelini</h2>
-      <p class="mut">"Göster" metni ve manzarayı oyuncu ekranına gönderir. Gri notları sadece sen görürsün.</p>
-      <div id="scenes"></div>
+      <div class="row sthead"><h2>Sahnelerim</h2><span class="mut" id="scCount"></span>
+        <span class="row" style="margin-left:auto"><button class="p" id="scNew">+ Yeni sahne</button><button id="scPic">🖼 Resim göster</button><button id="scDraw">✎ Çiz ve göster</button></span></div>
+      <p class="note" style="margin:6px 0 0">Kendi sahnelerini yaz: oyunculara okunacak metin, sadece senin göreceğin notlar, saat, hava ve istersen bir resim ya da çizim. Kartın resmine ya da "Göster"e basınca oyuncuların ekranına gider.</p>
+      <div class="row" style="margin-top:8px"><div style="flex:2 1 200px"><label for="scQ">Ara</label><input id="scQ" placeholder="başlık, metin ya da not"></div><div style="flex:1 1 160px"><label for="scCh">Bölüm</label><select id="scCh"><option value="">Hepsi</option></select></div></div>
+      <div class="scgrid" id="scList"></div>
     </div>
     <div class="card">
-      <h2>Serbest sahne</h2>
+      <details class="ogdet"><summary><h2>Hazır macera: Öğle Gelini</h2><span class="mut">7 sahne</span></summary>
+        <p class="mut">"Göster" metni ve manzarayı oyuncu ekranına gönderir. Gri notları sadece sen görürsün. "Kopyala" sahneyi Sahnelerim'e alır; orada değiştirip resim ekleyebilirsin.</p>
+        <div class="row" style="margin-bottom:10px"><button id="scImport">Hepsini Sahnelerim'e kopyala</button></div>
+        <div id="scenes"></div>
+      </details>
+    </div>
+    <div class="card">
+      <h2>Hızlı metin</h2>
+      <p class="note" style="margin-top:0">Kaydetmeden, o an aklına gelen bir şeyi göstermek için.</p>
       <div class="row">
         <div style="flex:2 1 200px"><label for="cT">Başlık</label><input id="cT" placeholder="Kırık Tırpan meyhanesi"></div>
-        <div style="flex:1 1 130px"><label for="cBg">Manzara</label><select id="cBg"><option value="koy">Köy</option><option value="tarla">Tarla</option><option value="orman">Orman</option></select></div>
+        <div style="flex:1 1 130px"><label for="cBg">Manzara</label><select id="cBg"><option value="koy">Köy</option><option value="tarla">Tarla</option><option value="orman">Orman</option><option value="yok">Yalnız gökyüzü</option></select></div>
       </div>
       <div style="margin-top:6px"><label for="cX">Metin</label><textarea id="cX" placeholder="Oyunculara gösterilecek metin"></textarea></div>
-      <div class="row" style="margin-top:8px"><button class="p" id="cShow">Göster</button><button id="blank">Ekranı karart</button></div>
+      <div class="row" style="margin-top:8px"><button class="p" id="cShow">Göster</button><button id="cSave">Sahnelerim'e kaydet</button><button id="blank">Ekranı karart</button></div>
     </div>
   </section>
 
@@ -731,6 +907,13 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
 
   <section data-p="npc" class="hide">
     <div class="card">
+      <div class="row sthead"><h2>Önemli kişiler</h2><span class="mut" id="npCount"></span><span class="row" style="margin-left:auto"><button class="p" id="npNew">+ Yeni NPC</button></span></div>
+      <p class="note" style="margin:6px 0 0">"Oyunculara göster" kişinin kartını (portresi, adı, unvanı ve repliği) ekrana yollar ve onu oyuncuların <b>Tanıdıklar</b> listesine ekler. Tutumu, sırrı ve notları sadece sen görürsün.</p>
+      <div class="row" style="margin-top:8px"><div style="flex:2 1 200px"><label for="npQ">Ara</label><input id="npQ" placeholder="ad, unvan, köken"></div>
+        <div style="flex:1 1 160px"><label for="npAtt">Göster</label><select id="npAtt"><option value="">Hepsi</option><option value="known">Oyuncuların tanıdıkları</option><option value="d">Dostlar</option><option value="n">Nötrler</option><option value="s">Şüpheliler</option><option value="k">Düşmanlar</option><option value="b">Tutumu bilinmeyenler</option></select></div></div>
+      <div class="npgrid" id="nSaved"></div>
+    </div>
+    <div class="card">
       <h2>NPC üretici</h2>
       <div class="row">
         <div style="flex:1 1 150px"><label for="nCul">Köken</label><select id="nCul"></select></div>
@@ -739,8 +922,6 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
         <button id="nName">Sadece isim</button>
       </div>
       <div id="nOut"></div>
-      <h3 style="margin-top:16px">Kayıtlı NPC'ler</h3>
-      <div id="nSaved" class="mut">Henüz kayıtlı NPC yok.</div>
     </div>
     <div class="card">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">Söylenti</h2><button id="rumGo">Söylenti çek</button></div>
@@ -945,8 +1126,10 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
         <g fill="#1b1b1d" id="crows"><path d="M300 120 q10 -8 20 0 q10 -8 20 0 q-10 -2 -20 4 q-10 -6 -20 -4z"/><path d="M380 150 q8 -6 16 0 q8 -6 16 0 q-8 -2 -16 3 q-8 -5 -16 -3z"/><path d="M880 132 q9 -7 18 0 q9 -7 18 0 q-9 -2 -18 4 q-9 -6 -18 -4z"/></g>
       </svg>
       <div class="wx" id="wx1"></div><div class="wx" id="wx2"></div>
+      <div class="pimg hide" id="pImg"></div>
       <div class="ttl"><h1 id="pTitle">Öğle Gelini</h1><div><span class="envtag" id="pEnv"></span> <span id="pRound" class="mut"></span></div></div>
     </div>
+    <div class="pnpc hide" id="pNpc"></div>
     <div class="pmap hide" id="pMapBox">
       <div class="pmh"><h1 id="pMapTitle">Savaş</h1><div class="pmtools" id="pmTools"><button class="s" id="pReach" aria-pressed="true" title="Karakterinin gidebileceği kareleri göster">👣 Hareket alanım</button><button class="s" id="pPing" aria-pressed="false" title="Haritaya herkesin göreceği bir işaret at">📍 İşaret at</button></div></div>
       <div class="mapwrap"><svg id="pMap" aria-label="Savaş haritası"></svg></div>
@@ -967,6 +1150,7 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
   <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Karakterim</h2><span class="row" style="align-items:center"><span class="mut" id="meConn"></span><button class="s" id="meWide" aria-pressed="false" title="Karakter kâğıdını genişlet">⤢ Geniş</button><button class="s" id="toLobby2">Lobi</button></span></div>
   <div class="peers" id="plPeers" style="margin-bottom:10px"></div>
   <div id="meNote"></div>
+  <div id="meMet"></div>
   <div id="meCreate" class="hide">
     <div class="card createcta"><svg class="med" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#232328" stroke="#c9ccd4" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c9ccd455" stroke-width="1"/><path d="M14 22l10 6 8-12 8 12 10-6-6 22-12 8-12-8z" fill="#c9ccd4"/><path d="M26 44l6 4 6-4-2 4h-8z" fill="#8a8d96"/><circle cx="25" cy="33" r="2.6" fill="#e5534b"/><circle cx="39" cy="33" r="2.6" fill="#e5534b"/></svg>
       <h3>Karakterini oluştur</h3>
@@ -1547,7 +1731,7 @@ function mkMon(mid,id,name){const b=BM[mid];const st=Object.fromEntries(['INT','
 function norm(o){
  if(!o.v){if(o.sample){const s=sample();s.log=o.log||[];return s}o.v=2}
  o.env=o.env||{tod:'ogle',wx:'acik',day:1};o.map=o.map||{bg:'tarla',cells:presetCells('tarla')};o.map.cells=o.map.cells||{};o.map.fog=o.map.fog||{};o.map.notes=o.map.notes||{};o.map.aoe=Array.isArray(o.map.aoe)?o.map.aoe:[];
- o.pv=o.pv||'sahne';o.vc=o.vc||{ids:[]};o.npcs=o.npcs||[];o.screen=o.screen||{title:'',text:''};o.log=o.log||[];
+ o.pv=o.pv||'sahne';o.vc=o.vc||{ids:[]};o.npcs=o.npcs||[];o.scn=Array.isArray(o.scn)?o.scn:[];o.screen=o.screen||{title:'',text:''};o.log=o.log||[];
  o.cbt.forEach(c=>{c.cond=c.cond||[];c.vs=c.vs||{};if(c.x===undefined){c.x=null;c.y=null}});return o}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -1595,7 +1779,7 @@ try{bc=new BroadcastChannel('wdm')}catch(e){bc=null}
 function pubCells(){const o={},f=S.map.fog||{};for(const k in S.map.cells)if(S.map.cells[k]!=='trap'&&!f[k])o[k]=S.map.cells[k];return o}
 function darkLv(){return({safak:.3,aksam:.35,gece:.72,dolunay:.5})[S.env?.tod]||0}
 const pub=()=>{const L=sorted();const curId=S.turn>=0?L[S.turn]?.id:null;
- return{ses:S.session||null,screen:S.screen,round:S.round,last:S.last,env:S.env,pv:S.pv,
+ return{ses:S.session||null,screen:S.screen,met:metPub(),round:S.round,last:S.last,env:S.env,pv:S.pv,
   rolls:S.rolls||[],
   ord:L.map(c=>({n:c.name,side:c.side,cur:c.id===curId,st:status(c,true),col:tokCol(c),i:ini(c.name),hid:!!c.hid,u:c.uid||null})).filter(o=>!o.hid),
   map:{bg:S.map.bg,cells:pubCells(),fog:S.map.fog||{},aoe:S.map.aoe||[],notes:Object.fromEntries(Object.entries(S.map.notes||{}).filter(([k,n])=>n.v&&!(S.map.fog||{})[k])),dk:S.map.dk!==false,dark:darkLv(),cmb:S.turn>=0,tok:S.cbt.filter(c=>!c.hid&&c.x!=null&&(c.side==='pc'||!(S.map.fog||{})[c.x+','+c.y])).map(c=>({id:c.id,n:c.name,i:ini(c.name),x:c.x,y:c.y,col:tokCol(c),side:c.side,cur:c.id===curId,dead:c.hp<=0,u:c.uid||null,spd:spdOf(c),mu:mvUsed(c),pt:c.pt&&!c.img?c.pt:null,rk:c.pt?raceKey(c):null,sx:c.sex||''}))}}};
@@ -1731,10 +1915,11 @@ $('#dayP').onclick=()=>{S.env.day++;renderEnv();log(`Gün ${S.env.day} başladı
 $('#dayM').onclick=()=>{S.env.day=Math.max(1,S.env.day-1);renderEnv();save()};
 
 /* ================= SAHNELER ================= */
-$('#scenes').innerHTML=SCENES.map((s,i)=>`<div class="scene"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.t)}</h3><span class="mut">${esc(TOD.find(t=>t.k===s.tod).n)} · ${s.bg==='koy'?'Köy':s.bg==='orman'?'Orman':'Tarla'}</span><button class="s p" data-sc="${i}">Göster</button></div><p class="ra">${esc(s.ra)}</p><p class="dm">${esc(s.dm)}</p></div>`).join('');
-$('#scenes').onclick=e=>{const i=e.target.dataset.sc;if(i==null)return;const s=SCENES[i];S.screen={title:s.t,text:s.ra,bg:s.bg};S.env.tod=s.tod;S.pv='sahne';renderEnv();renderMapBtn();log(`Oyuncu ekranı: ${s.t}`);save()};
-$('#cShow').onclick=()=>{S.screen={title:$('#cT').value.trim()||'Öğle Gelini',text:$('#cX').value,bg:$('#cBg').value};S.pv='sahne';renderMapBtn();log(`Oyuncu ekranı: ${S.screen.title}`);save()};
-$('#blank').onclick=()=>{S.screen={title:'',text:'',bg:S.screen.bg};S.last=null;S.pv='sahne';renderMapBtn();log('Oyuncu ekranı karartıldı');save()};
+$('#scenes').innerHTML=SCENES.map((s,i)=>`<div class="scene"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.t)}</h3><span class="mut">${esc(TOD.find(t=>t.k===s.tod).n)} · ${s.bg==='koy'?'Köy':s.bg==='orman'?'Orman':'Tarla'}</span><span class="row"><button class="s p" data-sc="${i}">Göster</button><button class="s" data-scc="${i}">Kopyala ve düzenle</button></span></div><p class="ra">${esc(s.ra)}</p><p class="dm">${esc(s.dm)}</p></div>`).join('');
+$('#scenes').onclick=e=>{const i=e.target.dataset.sc;if(i==null)return;const s=SCENES[i];S.screen={title:s.t,text:s.ra,bg:s.bg};S.env.tod=s.tod;S.pv='sahne';renderEnv();renderMapBtn();log(`Oyuncu ekranı: ${s.t}`);save();renderStage()};
+$('#cShow').onclick=()=>{S.screen={title:$('#cT').value.trim(),text:$('#cX').value,bg:$('#cBg').value};S.pv='sahne';renderMapBtn();log(`Oyuncu ekranı: ${S.screen.title||'metin'}`);save();renderStage()};
+$('#cSave').onclick=()=>{const t=$('#cT').value.trim(),x=$('#cX').value;if(!t&&!x.trim()){toastSt('Önce bir başlık ya da metin yaz.');return}S.scn=S.scn||[];S.scn.unshift(scNew({t,ra:x,bg:$('#cBg').value}));save();renderStage();toastSt('Sahnelerim\'e kaydedildi.')};
+$('#blank').onclick=()=>{S.screen={title:'',text:'',bg:S.screen.bg};S.last=null;S.pv='sahne';renderMapBtn();log('Oyuncu ekranı karartıldı');save();renderStage()};
 $('#refBox').innerHTML=REF;
 
 /* ================= HARİTA ================= */
@@ -2004,20 +2189,17 @@ function genName(){const N=NAMES[$('#nCul').value],g=$('#nGen').value==='r'?(Mat
 let curNpc=null;
 function npcHtml(p,saved,i){return`<div class="npc"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(p.n)}</h3><span class="mut">${esc(p.cul)} · ${p.g==='m'?'erkek':'kadın'}</span></div>
  <dl>${p.role?`<dt>Meslek</dt><dd>${esc(p.role)}</dd><dt>Görünüş</dt><dd>${esc(p.look)}</dd><dt>Tavır</dt><dd>${esc(p.tic)}</dd><dt>Ses</dt><dd>${esc(p.voice)}</dd><dt>İstediği</dt><dd>${esc(p.want)}</dd><dt>Sırrı</dt><dd>${esc(p.secret)}</dd>`:''}</dl>
- <div class="row" style="margin-top:8px">${saved?`<button class="s" data-nadd="${i}">Savaşa ekle</button><button class="s" data-nshow="${i}">Oyunculara adını göster</button><button class="s" data-ndel="${i}">Sil</button>`:`<button class="s p" data-nsave>Kaydet</button><button class="s" data-nadd>Savaşa ekle (köylü statı)</button>`}</div></div>`}
+ <div class="row" style="margin-top:8px"><button class="s p" data-nsave>Kaydet</button><button class="s" data-nedit>Düzenle ve kaydet</button><button class="s" data-nadd>Savaşa ekle (köylü statı)</button></div></div>`}
 $('#nGo').onclick=()=>{const{n,g}=genName();curNpc={n,g,cul:NAMES[$('#nCul').value].n,role:pick(NPC.role),look:pick(NPC.look),tic:pick(NPC.tic),voice:pick(NPC.voice),want:pick(NPC.want),secret:pick(NPC.secret)};$('#nOut').innerHTML=npcHtml(curNpc,false)};
 $('#nName').onclick=()=>{const a=[...Array(6)].map(()=>genName().n);$('#nOut').innerHTML=`<div class="npc"><h3>İsimler</h3><p>${a.map(esc).join(' · ')}</p></div>`;curNpc=null};
-function renderNpcs(){$('#nSaved').innerHTML=S.npcs.length?S.npcs.map((p,i)=>npcHtml(p,true,i)).join(''):'Henüz kayıtlı NPC yok.'}
 const npcToCbt=p=>{const m=mkMon('koylu',S.nid++,uniqName(p.n.split(' ')[0]));m.side='ally';m.note=`${p.role||''}${p.tic?'. '+p.tic:''}`;S.cbt.push(m);placeTokens(false);log(`${m.name} savaş listesine eklendi`);renderAll();save()};
-$('#nOut').onclick=e=>{if(!curNpc)return;if(e.target.hasAttribute('data-nsave')){S.npcs.unshift(curNpc);renderNpcs();save();e.target.textContent='Kaydedildi ✓';e.target.disabled=true}if(e.target.hasAttribute('data-nadd'))npcToCbt(curNpc)};
-$('#nSaved').onclick=e=>{const t=e.target;if(t.dataset.ndel!=null){S.npcs.splice(+t.dataset.ndel,1);renderNpcs();save()}if(t.dataset.nadd!=null)npcToCbt(S.npcs[+t.dataset.nadd]);
- if(t.dataset.nshow!=null){const p=S.npcs[+t.dataset.nshow];S.screen={title:p.n,text:p.role?`${p.role}. ${p.look[0].toUpperCase()+p.look.slice(1)}.`:'',bg:S.screen.bg||'koy'};S.pv='sahne';log(`Oyuncu ekranı: ${p.n}`);save()}};
+$('#nOut').onclick=e=>{if(!curNpc)return;if(e.target.hasAttribute('data-nsave')){S.npcs.unshift(npcNorm(Object.assign({},curNpc)));renderNpcs();save();e.target.textContent='Kaydedildi ✓';e.target.disabled=true}if(e.target.hasAttribute('data-nadd'))npcToCbt(curNpc)};
 $('#rumGo').onclick=()=>{const r=pick(RUMORS);$('#rumOut').innerHTML=`<p style="margin:0;font-style:italic">"${esc(r)}"</p><div class="row" style="margin-top:8px"><button class="s" id="rumShow">Oyunculara göster</button></div>`;$('#rumShow').onclick=()=>{S.screen={title:'Söylenti',text:'"'+r+'"',bg:'koy'};S.pv='sahne';log('Oyuncu ekranı: söylenti');save()}};
 
 /* ================= SEKMELER ================= */
 const tabs=$$('[role=tab]');
 function openTab(b){tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});$$('[data-p]').forEach(p=>p.classList.toggle('hide',p.dataset.p!==b.dataset.t));
- if(b.dataset.t==='kar')renderChars();if(b.dataset.t==='harita')renderMap();if(b.dataset.t==='sozlu')renderVC();if(b.dataset.t==='best')renderBest();if(b.dataset.t==='npc')renderNpcs()}
+ if(b.dataset.t==='kar')renderChars();if(b.dataset.t==='harita')renderMap();if(b.dataset.t==='sozlu')renderVC();if(b.dataset.t==='best')renderBest();if(b.dataset.t==='npc'||b.dataset.t==='sahne')renderStage()}
 tabs.forEach((b,i)=>{b.onclick=()=>openTab(b);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();openTab(n)}}});
 
 /* ================= GÜNLÜK, YEDEK ================= */
@@ -2061,6 +2243,7 @@ function renderPV(p){if(!p)return;if(pDrag||(pRuler&&pRuler.on&&p!==pvData)){pvL
   if(p.last.n!==lastN){const first=lastN===0;lastN=p.last.n;if(first){$('#pD10').innerHTML=d10svg(p.last.r||'⚔');$('#pD10').setAttribute('class','d10'+(p.last.k?' '+p.last.k:''));$('#pdVal').textContent=p.last.v}else{$('#pdVal').textContent='…';spinDie($('#pD10'),p.last.r||'⚔',p.last.k,900);const v=p.last.v;setTimeout(()=>{if(lastN===p.last.n)$('#pdVal').textContent=v},matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)}}
   else if(!$('#pD10').innerHTML){$('#pD10').innerHTML=d10svg(p.last.r||'⚔');$('#pdVal').textContent=p.last.v}}
  else dd.classList.add('hide');
+ stagePV(p,isMap);
 }
 const isPV=()=>location.hash==='#oyuncu';
 let pvLocal=false,pvData=null;
@@ -2074,7 +2257,7 @@ window.addEventListener('hashchange',route);
 if(bc)bc.onmessage=e=>{if(role==='pc')return;if(isPV()){if(e.data&&e.data!=='hi'){pvData=e.data;renderPV(pvData)}}else if(e.data==='hi')send()};
 window.addEventListener('storage',e=>{if(e.key!==KEY||!isPV()||role==='pc')return;try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.cbt)){S=norm(o);pvData=pub();renderPV(pvData)}}catch(_){}});
 
-function renderAll(){renderCbt();renderEnv();if(csId!=null){const ae=document.activeElement;if(!($('#csmBody').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))renderCsModal()}if(!$('[data-p=harita]').classList.contains('hide'))renderMap();if(!$('[data-p=kar]').classList.contains('hide'))renderChars();if(!$('[data-p=sozlu]').classList.contains('hide'))renderVC()}
+function renderAll(){renderCbt();renderEnv();if(csId!=null){const ae=document.activeElement;if(!($('#csmBody').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))renderCsModal()}if(!$('[data-p=harita]').classList.contains('hide'))renderMap();if(!$('[data-p=kar]').classList.contains('hide'))renderChars();if(!$('[data-p=sozlu]').classList.contains('hide'))renderVC();if(role==='dm'&&(!$('[data-p=sahne]').classList.contains('hide')||!$('[data-p=npc]').classList.contains('hide')))renderNow()}
 function boot(){setMode(S.mode||'dc');placeTokens(false);renderAll();renderLog();renderMapBtn();route()}
 /*BLD-START*/
 /* ================= PORTRE ================= */
@@ -2717,7 +2900,7 @@ function pushFeed(r){S.rolls=[{l:r.l,v:r.v,k:r.k||'',s:r.s||''},...(S.rolls||[])
 /* ---- DM tarafı ---- */
 let pubT=0,dmT=0,pubStr='',dmStr='';
 function syncOut(){if(role!=='dm'||!db)return;
- clearTimeout(pubT);pubT=setTimeout(()=>{const p=pub(),s=JSON.stringify(p);if(s!==pubStr){pubStr=s;dbPut('table/pub',clone(p),'set')}
+ clearTimeout(pubT);pubT=setTimeout(()=>{const p=pub(),s=JSON.stringify(p);if(s!==pubStr){pubStr=s;dbPut('table/pub',clone(p),'set');medShare(p)}
   S.cbt.forEach(c=>{if(!c.uid||!charDocs[c.uid])return;const o=pickF(c),prev=lastSync[c.uid]||{},ch={};for(const k in o)if(JSON.stringify(o[k])!==JSON.stringify(prev[k]))ch[k]=o[k];
    if(Object.keys(ch).length){lastSync[c.uid]=o;dbPut('chars/'+c.uid,ch)}})},300);
  clearTimeout(dmT);dmT=setTimeout(()=>{const s=JSON.stringify(S);if(s!==dmStr){dmStr=s;dbPut('dm/state',JSON.parse(s),'set')}},2500)}
@@ -2943,6 +3126,295 @@ $('#lobNew').onclick=async()=>{const n=$('#lobName').value.trim();if(!n){$('#lob
 $('#lobGoPc').onclick=()=>enterPC();$('#lobLeave').onclick=()=>{if(confirm('Masadan çıkıp giriş ekranına dönülsün mü?'))NET.leave()};$('#lobGoPcO').onclick=()=>enterPC();
 const backLobby=()=>{ssSet('');setPicked(false);location.reload()};$('#toLobby').onclick=backLobby;$('#toLobby2').onclick=backLobby;
 
+/*STG-START*/
+/* ================= SAHNE STÜDYOSU: DM'in kendi sahneleri, NPC kartları, görseller ve çizim ================= */
+/* ---------- görsel deposu: DM'de IndexedDB, oyuncular ağdan parça parça alır ---------- */
+const MED={},medWant=new Set();let medDbP=null,medHooked=false,medT=0;
+const okImg=s=>typeof s==='string'&&s.length<2e6&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+function medOpen(){if(medDbP)return medDbP;medDbP=new Promise(res=>{try{const r=indexedDB.open('conj-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});return medDbP}
+async function idbDo(mode,f){const d=await medOpen();if(!d)return null;return new Promise(res=>{try{const tx=d.transaction('m',mode),st=tx.objectStore('m'),q=f(st);tx.oncomplete=()=>res(q&&q.result!==undefined?q.result:true);tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})}
+const idbGet=id=>idbDo('readonly',st=>st.get(id)),idbPut=(id,v)=>idbDo('readwrite',st=>st.put(v,id)),idbDel=id=>idbDo('readwrite',st=>st.delete(id));
+const medId=()=>{const a='abcdefghijkmnopqrstuvwxyz23456789';let s='m';for(const x of crypto.getRandomValues(new Uint8Array(11)))s+=a[x%a.length];return s};
+async function medPut(data){const id=medId();MED[id]=data;const ok=await idbPut(id,data);if(!ok)toastSt('Görsel tarayıcıya kaydedilemedi (yer dolmuş olabilir). Bu oturumda yine gösterilir.');return id}
+function medGet(id){if(!id||typeof id!=='string')return null;if(MED[id])return MED[id];
+ const n=window.NET?.net;if(n?.mediaGet){if(!medHooked&&n.onMedia){medHooked=true;n.onMedia(medArrived)}const v=n.mediaGet(id);if(okImg(v)){MED[id]=v;return v}}
+ if(!medWant.has(id)){medWant.add(id);idbGet(id).then(v=>{if(okImg(v)){MED[id]=v;medArrived(id)}})}
+ return null}
+function medArrived(){clearTimeout(medT);medT=setTimeout(()=>{try{if(!pv.classList.contains('hide'))route()}catch(e){}if(role==='dm'){renderStage()}renderMet()},60)}
+const pubMediaIds=p=>[p?.screen?.img,p?.screen?.npc?.img,...(p?.met||[]).map(m=>m.img)].filter(x=>typeof x==='string'&&x);
+function medShare(p){const n=window.NET?.net;if(!n?.mediaPut||!NET.host)return;
+ for(const id of new Set(pubMediaIds(p))){const d=MED[id];if(d)n.mediaPut(id,d);else idbGet(id).then(v=>{if(okImg(v)){MED[id]=v;n.mediaPut(id,v)}})}}
+function medUsed(){const u=new Set();(S.scn||[]).forEach(s=>s.img&&u.add(s.img));(S.npcs||[]).forEach(p=>p.img&&u.add(p.img));if(S.screen?.img)u.add(S.screen.img);if(S.screen?.npc?.img)u.add(S.screen.npc.img);return u}
+function medGc(id){if(id&&!medUsed().has(id)){delete MED[id];idbDel(id)}}
+
+/* ---------- resim dosyası: küçült ve sıkıştır ---------- */
+function shrinkImg(src,maxSide,budget){const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height;const k=Math.min(1,maxSide/Math.max(w,h));
+ let W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k)),u='';
+ for(let t=0;t<5;t++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#141416';g.fillRect(0,0,W,H);g.drawImage(src,0,0,W,H);
+  let q=.86;u=cv.toDataURL('image/jpeg',q);while(u.length>budget&&q>.5){q-=.08;u=cv.toDataURL('image/jpeg',q)}if(u.length<=budget)return u;W=Math.round(W*.8);H=Math.round(H*.8)}
+ return u}
+function fileToImg(file,maxSide,budget){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type||'')){rej(new Error('Bu bir resim dosyası değil.'));return}
+ const rd=new FileReader();rd.onerror=()=>rej(new Error('Dosya okunamadı.'));
+ rd.onload=()=>{const im=new Image();im.onload=()=>{try{res(shrinkImg(im,maxSide,budget))}catch(e){rej(e)}};im.onerror=()=>rej(new Error('Resim açılamadı.'));im.src=rd.result};rd.readAsDataURL(file)})}
+function pickFile(){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>res(i.files[0]||null);i.click()})}
+const IMGSZ={scene:[1600,420000],npc:[800,170000]};
+async function askImage(kind){const f=await pickFile();if(!f)return null;try{return await fileToImg(f,...IMGSZ[kind])}catch(e){toastSt(e.message);return null}}
+function toastSt(m){let t=$('#stToast');if(!t){t=document.createElement('div');t.id='stToast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3800)}
+
+/* ---------- ortak pencere ---------- */
+document.body.insertAdjacentHTML('beforeend',`
+<div id="stMod" class="stmod hide" role="dialog" aria-modal="true" aria-labelledby="stModT"><div class="stbox"><div class="sthd"><h2 id="stModT">Sahne</h2><button class="s" id="stModX">Kapat ✕</button></div><div id="stModB"></div></div></div>
+<div id="drMod" class="stmod hide" role="dialog" aria-modal="true" aria-label="Çizim"><div class="stbox drbox">
+ <div class="sthd"><h2>Çizim tahtası</h2><span class="mut" id="drHint">Parmağınla ya da fareyle çiz. Ctrl+Z geri alır.</span><span class="row" style="margin-left:auto"><button class="s" id="drCancel">Vazgeç</button><button class="s p" id="drDone">Bitti</button></span></div>
+ <div class="drtools">
+  <div class="seg" id="drTool" role="group" aria-label="Araç"></div>
+  <div class="drcols" id="drCols" role="group" aria-label="Renk"></div>
+  <label class="drsz">Kalınlık <input type="range" id="drSize" min="1" max="60" value="6"></label>
+  <span class="row"><button class="s" id="drUndo" title="Geri al">↶</button><button class="s" id="drRedo" title="Yinele">↷</button><button class="s" id="drClear">Temizle</button></span>
+  <label class="drbg">Zemin <select id="drBg"><option value="parch">Parşömen</option><option value="grid">Kareli parşömen</option><option value="dark">Koyu</option><option value="white">Beyaz kâğıt</option><option value="img">Resim yükle…</option></select></label>
+ </div>
+ <div class="drwrap" id="drWrap"><canvas id="drBgC" width="1280" height="800"></canvas><canvas id="drInk" width="1280" height="800"></canvas><canvas id="drLive" width="1280" height="800" aria-label="Çizim alanı"></canvas></div>
+</div></div>
+<div id="lbx" class="hide" role="dialog" aria-modal="true" aria-label="Yakından bak"><button class="s lbxc" id="lbxX">Kapat ✕</button><div class="lbxb" id="lbxB"></div></div>`);
+let stOnClose=null;
+function openMod(title,html,onClose){$('#stModT').textContent=title;$('#stModB').innerHTML=html;$('#stMod').classList.remove('hide');document.body.classList.add('stopen');stOnClose=onClose||null;setTimeout(()=>{const f=$('#stModB').querySelector('input,textarea,select');if(f)f.focus()},30)}
+function closeMod(){$('#stMod').classList.add('hide');document.body.classList.remove('stopen');const f=stOnClose;stOnClose=null;if(f)f()}
+$('#stModX').onclick=closeMod;
+$('#stMod').addEventListener('pointerdown',e=>{if(e.target.id==='stMod')closeMod()});
+function openLbx(html){$('#lbxB').innerHTML=html;$('#lbx').classList.remove('hide');$('#lbxX').focus()}
+const closeLbx=()=>$('#lbx').classList.add('hide');
+$('#lbxX').onclick=closeLbx;$('#lbx').onclick=e=>{if(e.target.id==='lbx'||e.target.closest('.lbxb img'))closeLbx()};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#lbx').classList.contains('hide')){closeLbx();e.stopPropagation()}else if(!$('#drMod').classList.contains('hide')){drClose(null)}else if(!$('#stMod').classList.contains('hide'))closeMod()},true);
+
+/* ---------- çizim tahtası ---------- */
+const DR={tool:'pen',col:'#2b1d12',size:6,undo:[],redo:[],bg:'parch',base:null,res:null,pts:null,dirty:false};
+const DTOOLS=[['pen','✒ Kalem'],['mark','🖍 Fırça'],['line','／ Çizgi'],['arrow','➚ Ok'],['rect','▭ Kutu'],['circ','◯ Daire'],['text','A Yazı'],['erase','⌫ Silgi']];
+const DCOLS=['#2b1d12','#6b4a2e','#9b2c25','#c8322b','#d9b25f','#3e6b35','#2f5f8f','#5a3f7a','#f4efe4','#111114'];
+$('#drTool').innerHTML=DTOOLS.map(t=>`<button class="s" data-dt="${t[0]}" aria-pressed="${t[0]==='pen'}">${t[1]}</button>`).join('');
+$('#drCols').innerHTML=DCOLS.map(c=>`<button class="drc" data-dc="${c}" style="background:${c}" aria-label="Renk ${c}" aria-pressed="${c===DR.col}"></button>`).join('')+`<input type="color" id="drCus" value="#2b1d12" aria-label="Başka renk" title="Başka renk">`;
+const drC=()=>({bg:$('#drBgC'),ink:$('#drInk'),live:$('#drLive')});
+function seeded(n){let x=n;return()=>{x=(x*16807)%2147483647;return(x-1)/2147483646}}
+function paintBg(){const{bg}=drC(),g=bg.getContext('2d'),W=bg.width,H=bg.height;g.clearRect(0,0,W,H);
+ if(DR.bg==='img'&&DR.base){g.fillStyle='#111114';g.fillRect(0,0,W,H);const im=DR.base,k=Math.min(W/im.width,H/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);return}
+ if(DR.bg==='dark'){g.fillStyle='#1b1a1e';g.fillRect(0,0,W,H);const r=seeded(7);g.fillStyle='#ffffff08';for(let i=0;i<2600;i++)g.fillRect(r()*W,r()*H,1.5,1.5);return}
+ if(DR.bg==='white'){g.fillStyle='#f4f1ea';g.fillRect(0,0,W,H);return}
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#eadcb9');gr.addColorStop(.5,'#e2d0a6');gr.addColorStop(1,'#d6c193');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const r=seeded(11);for(let i=0;i<5200;i++){g.fillStyle=`rgba(${90+r()*60|0},${60+r()*40|0},${20+r()*30|0},${r()*.07})`;const s=r()*3+.5;g.fillRect(r()*W,r()*H,s,s)}
+ g.strokeStyle='rgba(120,90,50,.06)';g.lineWidth=1;for(let i=0;i<90;i++){const x=r()*W,y=r()*H;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+r()*60-30,y+r()*20-10,x+r()*120-60,y+r()*30-15);g.stroke()}
+ for(let i=0;i<7;i++){const x=r()*W,y=r()*H,rad=40+r()*120,sp=g.createRadialGradient(x,y,0,x,y,rad);sp.addColorStop(0,'rgba(140,100,40,.10)');sp.addColorStop(1,'rgba(140,100,40,0)');g.fillStyle=sp;g.fillRect(x-rad,y-rad,rad*2,rad*2)}
+ if(DR.bg==='grid'){g.strokeStyle='rgba(70,50,25,.22)';g.lineWidth=1;for(let x=40;x<W;x+=40){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.stroke()}for(let y=40;y<H;y+=40){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke()}}
+ const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.72);v.addColorStop(0,'rgba(60,35,10,0)');v.addColorStop(1,'rgba(60,35,10,.38)');g.fillStyle=v;g.fillRect(0,0,W,H)}
+function drSnap(){const{ink}=drC();DR.undo.push(ink.getContext('2d').getImageData(0,0,ink.width,ink.height));if(DR.undo.length>12)DR.undo.shift();DR.redo=[];drBtns()}
+function drBtns(){$('#drUndo').disabled=!DR.undo.length;$('#drRedo').disabled=!DR.redo.length}
+function drUndo(){const{ink}=drC(),g=ink.getContext('2d');if(!DR.undo.length)return;DR.redo.push(g.getImageData(0,0,ink.width,ink.height));g.putImageData(DR.undo.pop(),0,0);drBtns()}
+function drRedo(){const{ink}=drC(),g=ink.getContext('2d');if(!DR.redo.length)return;DR.undo.push(g.getImageData(0,0,ink.width,ink.height));g.putImageData(DR.redo.pop(),0,0);drBtns()}
+function drPos(e){const r=$('#drLive').getBoundingClientRect(),c=$('#drLive');return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+function strokeStyle(g,tool){g.lineCap='round';g.lineJoin='round';g.strokeStyle=DR.col;g.fillStyle=DR.col;g.lineWidth=tool==='mark'?DR.size*3:DR.size;g.globalAlpha=tool==='mark'?.38:1}
+function drawPath(g,pts){if(pts.length<2){const[x,y]=pts[0];g.beginPath();g.arc(x,y,g.lineWidth/2,0,Math.PI*2);g.fill();return}
+ g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;g.quadraticCurveTo(pts[i][0],pts[i][1],mx,my)}const l=pts[pts.length-1];g.lineTo(l[0],l[1]);g.stroke()}
+function drawShape(g,tool,a,b){g.beginPath();if(tool==='line'||tool==='arrow'){g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+  if(tool==='arrow'){const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=Math.max(14,DR.size*3.2);g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(b[0]-L*Math.cos(ang-.45),b[1]-L*Math.sin(ang-.45));g.lineTo(b[0]-L*Math.cos(ang+.45),b[1]-L*Math.sin(ang+.45));g.closePath();g.fill()}}
+ else if(tool==='rect'){g.strokeRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))}
+ else if(tool==='circ'){g.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,Math.PI*2);g.stroke()}}
+const drLv=$('#drLive');
+drLv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();const p=drPos(e),t=DR.tool;
+ if(t==='text'){const s=prompt('Yazılacak metin:');if(!s)return;drSnap();const g=$('#drInk').getContext('2d');g.globalAlpha=1;g.fillStyle=DR.col;g.font=`700 ${Math.max(16,DR.size*4)}px Cinzel, Georgia, serif`;g.textBaseline='middle';g.fillText(s.slice(0,80),p[0],p[1]);DR.dirty=true;return}
+ drLv.setPointerCapture(e.pointerId);drSnap();DR.pts=[p];DR.start=p;
+ if(t==='erase'){const g=$('#drInk').getContext('2d');g.save();g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineJoin='round';g.lineWidth=DR.size*3;g.beginPath();g.arc(p[0],p[1],DR.size*1.5,0,Math.PI*2);g.fill();g.restore()}
+ else{const g=drLv.getContext('2d');g.clearRect(0,0,drLv.width,drLv.height);strokeStyle(g,t);if(t==='pen'||t==='mark')drawPath(g,DR.pts)}});
+drLv.addEventListener('pointermove',e=>{if(!DR.pts)return;const p=drPos(e),t=DR.tool;
+ if(t==='erase'){const g=$('#drInk').getContext('2d'),l=DR.pts[DR.pts.length-1];g.save();g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=DR.size*3;g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(p[0],p[1]);g.stroke();g.restore();DR.pts.push(p);return}
+ const g=drLv.getContext('2d');g.clearRect(0,0,drLv.width,drLv.height);strokeStyle(g,t);
+ if(t==='pen'||t==='mark'){DR.pts.push(p);drawPath(g,DR.pts)}else{DR.end=p;drawShape(g,t,DR.start,p)}});
+function drEnd(){if(!DR.pts)return;const t=DR.tool;if(t!=='erase'){const g=$('#drInk').getContext('2d');g.save();g.globalAlpha=1;g.drawImage(drLv,0,0);g.restore()}
+ drLv.getContext('2d').clearRect(0,0,drLv.width,drLv.height);DR.pts=null;DR.end=null;DR.dirty=true}
+drLv.addEventListener('pointerup',drEnd);drLv.addEventListener('pointercancel',drEnd);
+$('#drTool').onclick=e=>{const b=e.target.closest('[data-dt]');if(!b)return;DR.tool=b.dataset.dt;$$('#drTool [data-dt]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#drHint').textContent={text:'Yazının yerine dokun. Boyutu kalınlık belirler.',erase:'Sildiğin yerden zemin görünür.',mark:'Yarı saydam geniş fırça: alanları boyamak için.',arrow:'Sürükleyerek ok çiz.'}[DR.tool]||'Parmağınla ya da fareyle çiz. Ctrl+Z geri alır.'};
+$('#drCols').onclick=e=>{const b=e.target.closest('[data-dc]');if(!b)return;DR.col=b.dataset.dc;$('#drCus').value=DR.col;$$('#drCols [data-dc]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#drCus').oninput=()=>{DR.col=$('#drCus').value;$$('#drCols [data-dc]').forEach(x=>x.setAttribute('aria-pressed','false'))};
+$('#drSize').oninput=()=>{DR.size=+$('#drSize').value};
+$('#drUndo').onclick=drUndo;$('#drRedo').onclick=drRedo;
+$('#drClear').onclick=()=>{if(DR.dirty&&!confirm('Tüm çizim silinsin mi?'))return;drSnap();const{ink}=drC();ink.getContext('2d').clearRect(0,0,ink.width,ink.height)};
+$('#drBg').onchange=async()=>{const v=$('#drBg').value;if(v==='img'){const f=await pickFile();if(!f){$('#drBg').value=DR.bg;return}
+  const u=await fileToImg(f,1600,2e6).catch(()=>null);if(!u){toastSt('Resim açılamadı.');$('#drBg').value=DR.bg;return}const im=new Image();im.onload=()=>{DR.base=im;DR.bg='img';paintBg()};im.src=u;return}
+ DR.bg=v;paintBg()};
+document.addEventListener('keydown',e=>{if($('#drMod').classList.contains('hide'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?drRedo():drUndo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();drRedo()}});
+function openDraw(baseUrl){return new Promise(res=>{DR.res=res;DR.undo=[];DR.redo=[];DR.dirty=false;DR.pts=null;const{ink,live:lv}=drC();ink.getContext('2d').clearRect(0,0,ink.width,ink.height);lv.getContext('2d').clearRect(0,0,lv.width,lv.height);drBtns();
+ if(baseUrl){const im=new Image();im.onload=()=>{DR.base=im;DR.bg='img';$('#drBg').value='img';paintBg()};im.src=baseUrl}else{DR.base=null;if(DR.bg==='img')DR.bg='parch';$('#drBg').value=DR.bg;paintBg()}
+ $('#drMod').classList.remove('hide');document.body.classList.add('stopen');$('#drDone').focus()})}
+function drClose(val){if(val===null&&DR.dirty&&!confirm('Çizimden vazgeçilsin mi? Çizdiklerin kaybolur.'))return;$('#drMod').classList.add('hide');if($('#stMod').classList.contains('hide'))document.body.classList.remove('stopen');const r=DR.res;DR.res=null;if(r)r(val)}
+$('#drCancel').onclick=()=>drClose(null);
+$('#drDone').onclick=()=>{const{bg,ink}=drC(),cv=document.createElement('canvas');cv.width=bg.width;cv.height=bg.height;const g=cv.getContext('2d');g.drawImage(bg,0,0);g.drawImage(ink,0,0);DR.dirty=false;drClose(shrinkImg(cv,...IMGSZ.scene))};
+
+/* ---------- sahnelerim ---------- */
+const BGN={koy:'Köy',tarla:'Tarla',orman:'Orman',yok:'Yalnız gökyüzü'};
+const scNew=o=>Object.assign({id:'s'+medId().slice(1,9),t:'',ch:'',bg:'koy',tod:'',wx:'',ra:'',dm:'',img:''},o||{});
+function stNorm(){S.scn=Array.isArray(S.scn)?S.scn:[];S.npcs=Array.isArray(S.npcs)?S.npcs:[];S.npcs.forEach(npcNorm)}
+function thumbHtml(s,cls){const src=s.img?medGet(s.img):null;if(s.img)return src?`<img class="${cls}" src="${src}" alt="">`:`<div class="${cls} ld">Görsel yükleniyor…</div>`;
+ const t=TOD.find(x=>x.k===(s.tod||'ogle'))||TOD[2],bg=s.bg||'koy';
+ const land=bg==='tarla'?'<path d="M0 58 Q40 50 80 56 T160 54 V90 H0Z" fill="#a48541"/><path d="M70 56 V44 L80 38 L90 44 V56Z" fill="#5c554c"/><path d="M0 66 Q80 60 160 64 V90 H0Z" fill="#7a5a22"/>':
+  bg==='orman'?'<path d="M0 60 Q80 50 160 58 V90 H0Z" fill="#2f3b2b"/><g fill="#1d2a1b"><path d="M14 64 L24 30 L34 64Z"/><path d="M40 66 L52 24 L64 66Z"/><path d="M110 64 L122 28 L134 64Z"/><path d="M136 66 L146 38 L156 66Z"/></g>':
+  bg==='koy'?'<path d="M0 58 Q80 48 160 56 V90 H0Z" fill="#545b4a"/><g fill="#3d3a35"><path d="M20 64 V50 L32 42 L44 50 V64Z"/><path d="M104 64 V48 L118 38 L132 48 V64Z"/><path d="M72 64 V34 L80 24 L88 34 V64Z"/></g><path d="M0 66 Q80 62 160 66 V90 H0Z" fill="#4a4031"/>':'';
+ return`<svg class="${cls}" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tg${esc(s.id||'x')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.sky[0]}"/><stop offset="1" stop-color="${t.sky[1]}"/></linearGradient></defs><rect width="160" height="90" fill="url(#tg${esc(s.id||'x')})"/>${t.sun?'<circle cx="120" cy="22" r="7" fill="#fffbe8" opacity=".9"/>':t.moon!=null?'<circle cx="124" cy="20" r="6" fill="#eef1fb"/>':''}${land}</svg>`}
+const onScreen=s=>S.screen&&S.screen.sid===s.id&&S.pv!=='harita';
+function scCard(s,i){const t=TOD.find(x=>x.k===s.tod);return`<article class="scc${onScreen(s)?' on':''}" data-i="${i}">
+ <button class="scth" data-sa="show" title="Oyunculara göster">${thumbHtml(s,'scimg')}${onScreen(s)?'<span class="onb">Ekranda</span>':''}</button>
+ <div class="scb"><div class="row" style="align-items:center;gap:6px"><h3>${esc(s.t||'Adsız sahne')}</h3></div>
+ <div class="chips">${s.ch?`<span class="chip">${esc(s.ch)}</span>`:''}<span class="chip">${esc(BGN[s.bg]||'Köy')}</span>${t?`<span class="chip">${esc(t.n)}</span>`:''}${s.wx?`<span class="chip">${esc(WX.find(w=>w.k===s.wx)?.n||'')}</span>`:''}${s.img?'<span class="chip">🖼 Görsel</span>':''}</div>
+ ${s.ra?`<p class="ra">${esc(s.ra)}</p>`:''}${s.dm?`<p class="dm">${esc(s.dm)}</p>`:''}
+ <div class="row scact"><button class="s p" data-sa="show">Göster</button><button class="s" data-sa="edit">Düzenle</button><button class="s" data-sa="up" title="Yukarı taşı" aria-label="Yukarı taşı">↑</button><button class="s" data-sa="dn" title="Aşağı taşı" aria-label="Aşağı taşı">↓</button><button class="s" data-sa="dup">Çoğalt</button><button class="s" data-sa="del">Sil</button></div></div></article>`}
+function renderScn(){if(!$('#scList'))return;stNorm();const q=($('#scQ').value||'').toLocaleLowerCase('tr'),ch=$('#scCh').value;
+ const chs=[...new Set(S.scn.map(s=>s.ch).filter(Boolean))];const cur=$('#scCh').value;$('#scCh').innerHTML=`<option value="">Hepsi</option>`+chs.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+ const L=S.scn.map((s,i)=>[s,i]).filter(([s])=>(!ch||s.ch===ch)&&(!q||(s.t+' '+s.ra+' '+s.dm+' '+s.ch).toLocaleLowerCase('tr').includes(q)));
+ $('#scCount').textContent=S.scn.length?`${S.scn.length} sahne`:'';
+ $('#scList').innerHTML=L.length?L.map(([s,i])=>scCard(s,i)).join(''):`<div class="scempty"><p><b>${S.scn.length?'Aramana uyan sahne yok.':'Henüz kendi sahnen yok.'}</b></p>${S.scn.length?'':'<p class="mut">"+ Yeni sahne" ile başlık, okunacak metin, sadece senin göreceğin notlar ve istersen bir resim ya da çizim ekle. Hazır macera sahnelerini de aşağıdan kopyalayıp düzenleyebilirsin.</p>'}</div>`}
+function showScene(s){S.screen={title:s.t||'',text:s.ra||'',bg:s.bg||'koy',img:s.img||'',kind:'scene',sid:s.id};if(s.tod)S.env.tod=s.tod;if(s.wx)S.env.wx=s.wx;S.pv='sahne';
+ renderEnv();renderMapBtn();log(`Oyuncu ekranı: ${s.t||'görsel'}`);save();renderStage()}
+function scEditor(s,isNew){const chs=[...new Set(S.scn.map(x=>x.ch).filter(Boolean))];const w=Object.assign({},s);let done=false;
+ const imgBox=()=>`<div class="scimgbox">${w.img?thumbHtml(w,'scprev'):`<div class="scprevw">${thumbHtml(Object.assign({},w,{img:'',id:'ed'}),'scprev')}<span class="scnone">Görsel yok: oyuncular seçtiğin manzarayı görür.</span></div>`}
+  <div class="row"><button class="s" data-se="up">🖼 Resim yükle</button><button class="s" data-se="draw">✎ ${w.img?'Üstüne çiz':'Çiz'}</button>${w.img?'<button class="s" data-se="rm">Görseli kaldır</button>':''}</div>
+  <p class="note" style="margin:4px 0 0">Resmi buraya sürükleyip bırakabilir ya da kopyalayıp yapıştırabilirsin (Ctrl+V).</p></div>`;
+ openMod(isNew?'Yeni sahne':'Sahneyi düzenle',`<div class="sced">
+  <div class="g2s"><div><label for="seT">Başlık</label><input id="seT" value="${esc(w.t)}" placeholder="ör. Kırık Tırpan meyhanesi"></div>
+   <div><label for="seCh">Bölüm (isteğe bağlı)</label><input id="seCh" list="seChL" value="${esc(w.ch)}" placeholder="ör. 1. Oturum"><datalist id="seChL">${chs.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div></div>
+  <div class="g3s"><div><label for="seBg">Manzara</label><select id="seBg">${Object.entries(BGN).map(([k,v])=>`<option value="${k}" ${w.bg===k?'selected':''}>${v}</option>`).join('')}</select></div>
+   <div><label for="seTod">Saat</label><select id="seTod"><option value="">Değiştirme</option>${TOD.map(t=>`<option value="${t.k}" ${w.tod===t.k?'selected':''}>${t.n}</option>`).join('')}</select></div>
+   <div><label for="seWx">Hava</label><select id="seWx"><option value="">Değiştirme</option>${WX.map(t=>`<option value="${t.k}" ${w.wx===t.k?'selected':''}>${t.n}</option>`).join('')}</select></div></div>
+  <div><label>Görsel</label><div id="seImg">${imgBox()}</div></div>
+  <div><label for="seRa">Oyunculara okunacak metin</label><textarea id="seRa" rows="6" placeholder="Kapıyı ittiğinizde içeriden sıcak bir ekmek kokusu ve bir ozanın akortsuz lavtası geliyor…">${esc(w.ra)}</textarea></div>
+  <div><label for="seDm">DM notu: sadece sen görürsün</label><textarea id="seDm" rows="3" class="dmta" placeholder="İpuçları, zar zorlukları, gizli bilgiler">${esc(w.dm)}</textarea></div>
+  <div class="row" style="justify-content:space-between"><span class="row">${isNew?'':'<button class="s" data-se="del">Sahneyi sil</button>'}</span><span class="row"><button data-se="peek">Kaydetmeden göster</button><button data-se="save">Kaydet</button><button class="p" data-se="go">Kaydet ve göster</button></span></div></div>`,()=>{if(!done&&w.img&&w.img!==s.img)medGc(w.img)});
+ const read=()=>{w.t=$('#seT').value.trim().slice(0,90);w.ch=$('#seCh').value.trim().slice(0,40);w.bg=$('#seBg').value;w.tod=$('#seTod').value;w.wx=$('#seWx').value;w.ra=$('#seRa').value.slice(0,4000);w.dm=$('#seDm').value.slice(0,3000)};
+ const reImg=()=>{$('#seImg').innerHTML=imgBox()};
+ const setImg=async u=>{if(!u)return;const old=w.img;w.img=await medPut(u);reImg();if(old&&old!==s.img)medGc(old)};
+ const box=$('#stModB');
+ box.onclick=async e=>{const b=e.target.closest('[data-se]');if(!b)return;const a=b.dataset.se;
+  if(a==='up'){setImg(await askImage('scene'))}
+  if(a==='draw'){const u=await openDraw(w.img?medGet(w.img):null);if(u)setImg(u)}
+  if(a==='rm'){const o=w.img;w.img='';reImg();if(o&&o!==s.img)medGc(o)}
+  if(a==='del'){if(!confirm(`"${w.t||'Adsız sahne'}" silinsin mi?`))return;const i=S.scn.indexOf(s);if(i>=0)S.scn.splice(i,1);closeMod();medGc(s.img);medGc(w.img);save();renderStage()}
+  if(a==='peek'){read();if(!w.t&&!w.ra&&!w.img){toastSt('Göstermek için bir başlık, metin ya da görsel ekle.');return}showScene(Object.assign({},w,{id:'tmp'}))}
+  if(a==='save'||a==='go'){read();if(!w.t&&!w.ra&&!w.img){toastSt('Sahneye en az bir başlık, metin ya da görsel ekle.');$('#seT').focus();return}
+   const old=s.img;Object.assign(s,w);done=true;if(isNew&&!S.scn.includes(s))S.scn.unshift(s);isNew=false;closeMod();if(old&&old!==s.img)medGc(old);if(a==='go')showScene(s);else{save();renderStage()}toastSt(a==='go'?'Kaydedildi ve oyunculara gösterildi.':'Sahne kaydedildi.')}};
+ box.ondragover=e=>{if([...(e.dataTransfer?.items||[])].some(i=>i.kind==='file')){e.preventDefault();box.classList.add('drop')}};
+ box.ondragleave=()=>box.classList.remove('drop');
+ box.ondrop=async e=>{box.classList.remove('drop');const f=[...(e.dataTransfer?.files||[])].find(f=>/^image\//.test(f.type));if(!f)return;e.preventDefault();try{setImg(await fileToImg(f,...IMGSZ.scene))}catch(x){toastSt(x.message)}};
+ box.onpaste=async e=>{const it=[...(e.clipboardData?.items||[])].find(i=>/^image\//.test(i.type));if(!it)return;e.preventDefault();try{setImg(await fileToImg(it.getAsFile(),...IMGSZ.scene))}catch(x){toastSt(x.message)}}}
+$('#scNew').onclick=()=>scEditor(scNew(),true);
+$('#scPic').onclick=async()=>{const u=await askImage('scene');if(!u)return;const s=scNew({img:await medPut(u)});scEditor(s,true)};
+$('#scDraw').onclick=async()=>{const u=await openDraw(null);if(!u)return;const s=scNew({img:await medPut(u),bg:'yok'});scEditor(s,true)};
+$('#scQ').oninput=renderScn;$('#scCh').onchange=renderScn;
+$('#scList').onclick=e=>{const b=e.target.closest('[data-sa]');if(!b)return;const i=+b.closest('[data-i]').dataset.i,s=S.scn[i];if(!s)return;const a=b.dataset.sa;
+ if(a==='show')showScene(s);if(a==='edit')scEditor(s,false);
+ if(a==='up'&&i>0){S.scn.splice(i-1,0,S.scn.splice(i,1)[0]);save();renderScn()}
+ if(a==='dn'&&i<S.scn.length-1){S.scn.splice(i+1,0,S.scn.splice(i,1)[0]);save();renderScn()}
+ if(a==='dup'){S.scn.splice(i+1,0,Object.assign({},s,{id:scNew().id,t:(s.t||'Sahne')+' (kopya)'}));save();renderScn()}
+ if(a==='del'){if(!confirm(`"${s.t||'Adsız sahne'}" silinsin mi?`))return;S.scn.splice(i,1);medGc(s.img);save();renderScn()}};
+const ogToMine=s=>scNew({t:s.t,ra:s.ra,dm:s.dm,bg:s.bg,tod:s.tod,ch:'Öğle Gelini'});
+$('#scImport').onclick=()=>{const have=new Set(S.scn.filter(s=>s.ch==='Öğle Gelini').map(s=>s.t));const add=SCENES.filter(s=>!have.has(s.t)).map(ogToMine);if(!add.length){toastSt('Öğle Gelini sahneleri zaten Sahnelerim\'de.');return}S.scn.push(...add);save();renderStage();toastSt(`${add.length} sahne Sahnelerim'e kopyalandı.`)};
+$('#scenes').addEventListener('click',e=>{const i=e.target.dataset.scc;if(i==null)return;const s=ogToMine(SCENES[+i]);S.scn.unshift(s);save();renderStage();scEditor(s,false)});
+
+/* ---------- ekranda şu an ---------- */
+function renderNow(){const box=$('#stNow');if(!box)return;const sc=S.screen||{},isMap=S.pv==='harita';
+ const kind=isMap?'Harita':sc.kind==='npc'?'NPC kartı':sc.img?'Görsel':(sc.title||sc.text)?'Sahne':'Karartıldı';
+ const th=isMap?`<div class="nowth map">🗺</div>`:sc.kind==='npc'&&sc.npc?`<div class="nowth">${npcPortrait(sc.npc,'nowpt')}</div>`:`<div class="nowth">${thumbHtml({id:'now',img:sc.img,bg:sc.bg,tod:S.env.tod},'nowimg')}</div>`;
+ box.innerHTML=`${th}<div class="nowb"><div class="mut">Oyuncu ekranında şu an · ${kind}</div><h3>${esc(isMap?'Savaş haritası':sc.title||(sc.img?'Görsel':'—'))}</h3>${!isMap&&sc.text?`<p class="mut nowt">${esc(sc.text)}</p>`:''}</div>
+ <div class="row nowact"><button class="s" id="nowPv">Oyuncu ekranını önizle</button><button class="s" id="nowBlank">Ekranı karart</button></div>`;
+ $('#nowPv').onclick=()=>$('#pvBtn').click();$('#nowBlank').onclick=()=>$('#blank').click()}
+
+/* ---------- NPC'ler ---------- */
+const ATT={d:['Dost','ok'],n:['Nötr',''],s:['Şüpheli','warn'],k:['Düşman','bad'],b:['Bilinmiyor','']};
+const RKN={insan:'İnsan',elf:'Elf',cuce:'Cüce',witcher:'Witcher'};
+function npcNorm(p){if(!p.id)p.id='n'+medId().slice(1,9);
+ if(p.ttl==null)p.ttl=p.role||'';if(p.pd==null)p.pd=p.look?p.look[0].toLocaleUpperCase('tr')+p.look.slice(1)+'.':'';
+ p.rk=RKN[p.rk]?p.rk:'insan';if(!p.sx)p.sx=p.g==='f'?'k':'e';p.att=ATT[p.att]?p.att:'b';p.q=p.q||'';p.dmn=p.dmn||'';
+ if(!p.img&&!p.pt)p.pt=randPt(p.rk,p.sx);return p}
+function npcPub(p){return{id:p.id,n:p.n,ttl:p.ttl||'',q:p.q||'',pd:p.pd||'',img:p.img||'',pt:p.img?null:p.pt||null,rk:p.rk,sx:p.sx,dead:!!p.dead}}
+function npcPortrait(p,cls){if(p.img){const s=medGet(p.img);return s?`<img class="${cls}" src="${s}" alt="">`:`<span class="${cls} ld" aria-label="Portre yükleniyor"></span>`}
+ if(p.pt){try{return portraitSvg(p.pt,p.rk||'insan',p.sx||'e',cls)}catch(e){}}
+ return`<span class="${cls} ini">${esc(ini(p.n||'?'))}</span>`}
+function npcCard(p,i){const a=ATT[p.att]||ATT.b,sh=S.screen?.kind==='npc'&&S.screen.npc?.id===p.id&&S.pv!=='harita';
+ const dl=[['Tavır',p.tic],['Ses',p.voice],['İstediği',p.want],['Sırrı',p.secret],['Notlar',p.dmn]].filter(x=>x[1]);
+ return`<article class="npk ${a[1]}${sh?' on':''}" data-i="${i}"><div class="npp">${npcPortrait(p,'nppt')}${sh?'<span class="onb">Ekranda</span>':''}</div>
+ <div class="npb"><h3>${esc(p.n)}</h3><div class="mut">${esc([p.ttl,RKN[p.rk],p.cul].filter(Boolean).join(' · '))}</div>
+ <div class="chips"><span class="chip ${a[1]}">${a[0]}</span>${p.known?'<span class="chip ok">Oyuncular tanıyor</span>':'<span class="chip">Henüz tanışmadılar</span>'}${p.dead?'<span class="chip bad">Öldü</span>':''}</div>
+ ${p.q?`<p class="npq">“${esc(p.q)}”</p>`:''}${p.pd?`<p class="mut npd">${esc(p.pd)}</p>`:''}
+ ${dl.length?`<details class="npdm"><summary>Sadece sen: tavrı, sırrı, notlar</summary><dl>${dl.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></details>`:''}
+ <div class="row npact"><button class="s p" data-na="show">Oyunculara göster</button><button class="s" data-na="edit">Düzenle</button><button class="s" data-na="known">${p.known?'Tanıdıklardan çıkar':'Tanıdıklara ekle'}</button><button class="s" data-na="cbt">Savaşa ekle</button><button class="s" data-na="del">Sil</button></div></div></article>`}
+function renderNpcs(){if(!$('#nSaved'))return;stNorm();const q=($('#npQ')?.value||'').toLocaleLowerCase('tr'),f=$('#npAtt')?.value||'';
+ const L=S.npcs.map((p,i)=>[p,i]).filter(([p])=>(!f||(f==='known'?p.known:p.att===f))&&(!q||[p.n,p.ttl,p.cul,p.pd,p.q,p.dmn].join(' ').toLocaleLowerCase('tr').includes(q)));
+ $('#npCount').textContent=S.npcs.length?`${S.npcs.length} kişi · ${S.npcs.filter(p=>p.known).length} tanınıyor`:'';
+ $('#nSaved').innerHTML=L.length?L.map(([p,i])=>npcCard(p,i)).join(''):`<div class="scempty"><p><b>${S.npcs.length?'Aramana uyan kişi yok.':'Henüz kayıtlı NPC yok.'}</b></p>${S.npcs.length?'':'<p class="mut">"+ Yeni NPC" ile kendi kişini yaz ya da aşağıdaki üreticiyle rastgele birini oluşturup kaydet. Portre için resim yükleyebilir, çizebilir ya da yüz üretebilirsin.</p>'}</div>`}
+function showNpc(p){p.known=true;S.screen={title:p.n,text:p.pd||'',bg:S.screen?.bg||'koy',kind:'npc',npc:npcPub(p)};S.pv='sahne';renderMapBtn();log(`Oyuncu ekranı: ${p.n} (NPC kartı)`);save();renderStage()}
+function npcEditor(p,isNew){const w=Object.assign({},p);let done=false;const ptBox=()=>`<div class="npedp">${npcPortrait(w,'nped')}</div><div class="row" style="justify-content:center"><button class="s" data-ne="rnd">🎲 ${w.img?'Yüz üret':'Başka yüz'}</button><button class="s" data-ne="up">Resim yükle</button><button class="s" data-ne="draw">✎ Çiz</button>${w.img?'<button class="s" data-ne="rm">Resmi kaldır</button>':''}</div>`;
+ openMod(isNew?'Yeni NPC':'NPC\'yi düzenle',`<div class="nped">
+  <div class="nedl"><div id="neP">${ptBox()}</div>
+   <div class="g2s"><div><label for="neRk">Irk</label><select id="neRk">${Object.entries(RKN).map(([k,v])=>`<option value="${k}" ${w.rk===k?'selected':''}>${v}</option>`).join('')}</select></div>
+   <div><label for="neSx">Cinsiyet</label><select id="neSx"><option value="e" ${w.sx==='e'?'selected':''}>Erkek</option><option value="k" ${w.sx==='k'?'selected':''}>Kadın</option></select></div></div>
+   <label class="chk"><input type="checkbox" id="neKn" ${w.known?'checked':''}> Oyuncular tanıyor (Tanıdıklar listesinde görünür)</label>
+   <label class="chk"><input type="checkbox" id="neDd" ${w.dead?'checked':''}> Öldü</label></div>
+  <div class="nedr">
+   <div class="g2s"><div><label for="neN">Ad</label><input id="neN" value="${esc(w.n||'')}" placeholder="ör. Bożydar Wierzba"></div><div><label for="neT">Unvan ya da rol</label><input id="neT" value="${esc(w.ttl||'')}" placeholder="ör. Wierzbna muhtarı"></div></div>
+   <div class="g2s"><div><label for="neC">Köken</label><input id="neC" value="${esc(w.cul||'')}" placeholder="ör. Temerya"></div><div><label for="neA">Tutumu (sadece sen)</label><select id="neA">${Object.entries(ATT).map(([k,v])=>`<option value="${k}" ${w.att===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>
+   <div><label for="neQ">Repliği: kartta tırnak içinde görünür</label><input id="neQ" value="${esc(w.q||'')}" placeholder="ör. Lafı uzatmayacağım. Tarlalarda bir şey var."></div>
+   <div><label for="nePd">Oyuncuların gördüğü</label><textarea id="nePd" rows="3" placeholder="Görünüşü, ilk izlenim">${esc(w.pd||'')}</textarea></div>
+   <fieldset class="dmset"><legend>Sadece sen görürsün</legend>
+    <div class="g2s"><div><label for="neTc">Tavır</label><input id="neTc" value="${esc(w.tic||'')}"></div><div><label for="neV">Ses</label><input id="neV" value="${esc(w.voice||'')}"></div></div>
+    <div class="g2s"><div><label for="neW">İstediği</label><input id="neW" value="${esc(w.want||'')}"></div><div><label for="neS">Sırrı</label><input id="neS" value="${esc(w.secret||'')}"></div></div>
+    <div><label for="neDm">Notlar</label><textarea id="neDm" rows="2" placeholder="Statları, ilişkileri, ne zaman ortaya çıkacağı">${esc(w.dmn||'')}</textarea></div></fieldset>
+  </div>
+  <div class="row nedf" style="justify-content:space-between"><span>${isNew?'':'<button class="s" data-ne="del">NPC\'yi sil</button>'}</span><span class="row"><button data-ne="save">Kaydet</button><button class="p" data-ne="go">Kaydet ve göster</button></span></div></div>`,()=>{if(!done&&w.img&&w.img!==p.img)medGc(w.img)});
+ const read=()=>{w.n=$('#neN').value.trim().slice(0,60);w.ttl=$('#neT').value.trim().slice(0,80);w.cul=$('#neC').value.trim().slice(0,40);w.att=$('#neA').value;w.q=$('#neQ').value.trim().slice(0,240);w.pd=$('#nePd').value.slice(0,1200);
+  w.tic=$('#neTc').value.slice(0,200);w.voice=$('#neV').value.slice(0,200);w.want=$('#neW').value.slice(0,300);w.secret=$('#neS').value.slice(0,400);w.dmn=$('#neDm').value.slice(0,2000);w.known=$('#neKn').checked;w.dead=$('#neDd').checked;w.rk=$('#neRk').value;w.sx=$('#neSx').value};
+ const re=()=>{$('#neP').innerHTML=ptBox()};
+ const setImg=async u=>{if(!u)return;const old=w.img;w.img=await medPut(u);re();if(old&&old!==p.img)medGc(old)};
+ $('#neRk').onchange=$('#neSx').onchange=()=>{w.rk=$('#neRk').value;w.sx=$('#neSx').value;if(!w.img){w.pt=randPt(w.rk,w.sx);re()}};
+ const box=$('#stModB');
+ box.onclick=async e=>{const b=e.target.closest('[data-ne]');if(!b)return;const a=b.dataset.ne;
+  if(a==='rnd'){w.img='';w.pt=randPt(w.rk,w.sx);re()}
+  if(a==='up')setImg(await askImage('npc'));
+  if(a==='draw'){const u=await openDraw(w.img?medGet(w.img):null);if(u){const im=new Image();im.onload=()=>setImg(shrinkImg(im,...IMGSZ.npc));im.src=u}}
+  if(a==='rm'){const o=w.img;w.img='';if(!w.pt)w.pt=randPt(w.rk,w.sx);re();if(o&&o!==p.img)medGc(o)}
+  if(a==='del'){if(!confirm(`${w.n||'Bu NPC'} silinsin mi?`))return;const i=S.npcs.indexOf(p);if(i>=0)S.npcs.splice(i,1);closeMod();medGc(p.img);medGc(w.img);save();renderStage()}
+  if(a==='save'||a==='go'){read();if(!w.n){toastSt('NPC\'ye bir ad ver.');$('#neN').focus();return}const old=p.img;Object.assign(p,w);done=true;if(isNew&&!S.npcs.includes(p))S.npcs.unshift(p);isNew=false;closeMod();if(old&&old!==p.img)medGc(old);syncKnown(p);if(a==='go')showNpc(p);else{save();renderStage()}toastSt(a==='go'?`${w.n} oyunculara gösterildi.`:'NPC kaydedildi.')}};
+ box.ondragover=e=>{if([...(e.dataTransfer?.items||[])].some(i=>i.kind==='file')){e.preventDefault();box.classList.add('drop')}};box.ondragleave=()=>box.classList.remove('drop');
+ box.ondrop=async e=>{box.classList.remove('drop');const f=[...(e.dataTransfer?.files||[])].find(f=>/^image\//.test(f.type));if(!f)return;e.preventDefault();try{setImg(await fileToImg(f,...IMGSZ.npc))}catch(x){toastSt(x.message)}};
+ box.onpaste=async e=>{const it=[...(e.clipboardData?.items||[])].find(i=>/^image\//.test(i.type));if(!it)return;e.preventDefault();try{setImg(await fileToImg(it.getAsFile(),...IMGSZ.npc))}catch(x){toastSt(x.message)}}}
+$('#npNew').onclick=()=>npcEditor(npcNorm({n:'',att:'n'}),true);
+$('#npQ').oninput=renderNpcs;$('#npAtt').onchange=renderNpcs;
+$('#nSaved').onclick=e=>{const b=e.target.closest('[data-na]');if(!b)return;const i=+b.closest('[data-i]').dataset.i,p=S.npcs[i];if(!p)return;const a=b.dataset.na;
+ if(a==='show')showNpc(p);if(a==='edit')npcEditor(p,false);if(a==='cbt')npcToCbt(p);
+ if(a==='known'){p.known=!p.known;save();renderStage()}
+ if(a==='del'){if(!confirm(`${p.n} silinsin mi?`))return;S.npcs.splice(i,1);medGc(p.img);save();renderStage()}};
+$('#nOut').addEventListener('click',e=>{if(curNpc&&e.target.hasAttribute('data-nedit'))npcEditor(npcNorm(Object.assign({},curNpc)),true)});
+/* ekrandaki NPC kartı düzenlenince güncellensin */
+function syncKnown(p){if(S.screen?.kind==='npc'&&S.screen.npc?.id===p.id){S.screen.npc=npcPub(p);S.screen.title=p.n;S.screen.text=p.pd||''}}
+function metPub(){return(S.npcs||[]).filter(p=>p&&p.known&&p.n).map(npcPub)}
+function renderStage(){if(role!=='dm')return;renderScn();renderNpcs();renderNow()}
+
+/* ---------- oyuncu ekranı ---------- */
+let metOpen=null;
+function stagePV(p,isMap){const sc=p.screen||{},npc=!isMap&&sc.kind==='npc'&&sc.npc?sc.npc:null,img=!isMap&&!npc&&sc.img?sc.img:'';
+ const hero=$('#pHero'),box=$('#pNpc'),pi=$('#pImg');
+ box.classList.toggle('hide',!npc);if(npc){hero.classList.add('hide');
+  box.innerHTML=`<div class="pnin"><button class="pnfr" data-lb="npc" aria-label="${esc(npc.n)} portresini büyüt">${npcPortrait(npc,'pnpt')}</button><div class="pninfo"><div class="pnk">${npc.dead?'Hatıra':'Karşınızda'}</div><h1>${esc(npc.n)}</h1>${npc.ttl?`<div class="pnt">${esc(npc.ttl)}</div>`:''}${npc.q?`<blockquote>“${esc(npc.q)}”</blockquote>`:''}</div></div>`}
+ hero.classList.toggle('withimg',!!img);
+ if(img){const s=medGet(img);pi.classList.remove('hide');pi.innerHTML=s?`<img class="pibg" src="${s}" alt=""><button class="pimain" data-lb="img" aria-label="Görseli büyüt"><img src="${s}" alt="${esc(sc.title||'Sahne görseli')}"></button>`:'<div class="pild">Görsel yükleniyor…</div>'}else{pi.classList.add('hide');pi.innerHTML=''}
+ renderMet(p.met)}
+let metLast=null;
+function renderMet(list){const box=$('#meMet');if(!box)return;if(list!==undefined)metLast=list;const L=Array.isArray(metLast)?metLast:[];
+ if(role!=='pc'||!L.length){box.innerHTML='';return}
+ const open=metOpen??false;
+ box.innerHTML=`<details class="card metc" ${open?'open':''}><summary><h3>Tanıdıklar <span class="mut">(${L.length})</span></h3></summary><div class="metl">${L.map((m,i)=>`<button class="metb${m.dead?' dead':''}" data-met="${i}">${npcPortrait(m,'metpt')}<span><b>${esc(m.n)}</b>${m.ttl?`<small>${esc(m.ttl)}</small>`:''}${m.dead?'<small class="bad">Öldü</small>':''}</span></button>`).join('')}</div></details>`;
+ box.querySelector('details').ontoggle=e=>{metOpen=e.target.open}}
+function npcLbx(m){openLbx(`<div class="lbnpc"><div class="lbpt">${npcPortrait(m,'lbptc')}</div><div><h2>${esc(m.n)}</h2>${m.ttl?`<div class="mut">${esc(m.ttl)}</div>`:''}${m.q?`<blockquote>“${esc(m.q)}”</blockquote>`:''}${m.pd?`<p>${esc(m.pd)}</p>`:''}</div></div>`)}
+document.addEventListener('click',e=>{const mb=e.target.closest('[data-met]');if(mb){const m=(metLast||[])[+mb.dataset.met];if(m)npcLbx(m);return}
+ const lb=e.target.closest('#pv [data-lb]');if(!lb)return;const d=role==='pc'?pvData:(isPV()&&!pvLocal?pvData:pub());const sc=d?.screen||{};
+ if(lb.dataset.lb==='img'){const s=medGet(sc.img);if(s)openLbx(`<img src="${s}" alt="">${sc.title?`<div class="lbcap">${esc(sc.title)}</div>`:''}`)}
+ if(lb.dataset.lb==='npc'&&sc.npc)npcLbx(sc.npc)});
+
+/*STG-END*/
 async function connect(){
  const w=window.claude;if(!w?.use){role='dm';ready();$('#sync').textContent='Bağlantı: canlı paylaşım bu görünümde yok; aynı tarayıcıdaki pencereler yine de eşleşmeye çalışır.';renderTable();return}
  const to=ms=>new Promise(r=>setTimeout(()=>r('__t'),ms));
