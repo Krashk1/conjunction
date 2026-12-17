@@ -3682,18 +3682,30 @@ function rulesHtml(){
  <p><b>Romanlardaki canavar zaafları:</b> DM kitap dışı zaaflar ekleyebilir (örneğin Sihirli çember, belirli bir isim, özel ot).</p>`);
  return sec}
 
-function renderRules(){const box=$('#refBox');if(!box)return;const L=rulesHtml();
- box.innerHTML=`<div class="rulhead"><h2>Kurallar</h2><input id="rulQ" type="search" placeholder="Kurallarda ara: kritik, zehir, işaret…" aria-label="Kurallarda ara"></div>
+function renderRules(box,px){box=box||$('#refBox');px=px||'';if(!box)return;const L=rulesHtml();
+ box.innerHTML=`<div class="rulhead"><h2>Kurallar</h2><input class="rulQ" type="search" placeholder="Kurallarda ara: kritik, zehir, işaret…" aria-label="Kurallarda ara">${px?'<button class="s rulX" aria-label="Kuralları kapat">✕ Kapat</button>':''}</div>
  <div class="rtoc">${L.map(s=>`<button class="s" data-rj="${s.id}">${esc(s.t)}</button>`).join('')}</div>
  <p class="note">Kaynak: The Witcher TRPG temel kitap. <span class="rsrc">s.X</span> kitabın sayfası, <span class="rsrc ro">Öneri</span> Conjunction'ın uyarlaması. Türkçe özet; tartışmalı bir durumda kitaba bak.</p>
- <div class="rul">${L.map((s,i)=>`<details id="ru-${s.id}"${i===0?' open':''}><summary>${esc(s.t)} ${RUs(s.pg)}</summary><div class="rb">${s.body}</div></details>`).join('')}</div>
- <p class="mut" id="rulNo" hidden>Eşleşen kural yok.</p>`;
- box.querySelector('.rtoc').onclick=e=>{const b=e.target.closest('[data-rj]');if(!b)return;const d=$('#ru-'+b.dataset.rj);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
- const q=$('#rulQ');q.oninput=()=>{const t=q.value.trim().toLocaleLowerCase('tr');let n=0;
+ <div class="rul">${L.map((s,i)=>`<details id="${px}ru-${s.id}"${i===0?' open':''}><summary>${esc(s.t)} ${RUs(s.pg)}</summary><div class="rb">${s.body}</div></details>`).join('')}</div>
+ <p class="mut rulNo" hidden>Eşleşen kural yok.</p>`;
+ box.querySelector('.rtoc').onclick=e=>{const b=e.target.closest('[data-rj]');if(!b)return;const d=box.querySelector('#'+px+'ru-'+b.dataset.rj);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
+ const q=box.querySelector('.rulQ');q.id=px+'rulQ';box.querySelector('.rulNo').id=px+'rulNo';
+ q.oninput=()=>{const t=q.value.trim().toLocaleLowerCase('tr');let n=0;
   box.querySelectorAll('.rul details').forEach(d=>{const rows=d.querySelectorAll('tr,p,h4');
-   if(!t){d.hidden=false;rows.forEach(r=>r.classList.remove('rhit','rdim'));return}
-   const hit=d.textContent.toLocaleLowerCase('tr').includes(t);d.hidden=!hit;if(hit){n++;d.open=true;rows.forEach(r=>{const m=r.textContent.toLocaleLowerCase('tr').includes(t);r.classList.toggle('rhit',m)})}});
-  $('#rulNo').hidden=!t||n>0}}
+   if(!t){d.hidden=false;rows.forEach(r=>r.classList.remove('rhit'));return}
+   const hit=d.textContent.toLocaleLowerCase('tr').includes(t);d.hidden=!hit;if(hit){n++;d.open=true;rows.forEach(r=>r.classList.toggle('rhit',r.textContent.toLocaleLowerCase('tr').includes(t)))}});
+  box.querySelector('.rulNo').hidden=!t||n>0}}
+/* oyuncu: kurallar penceresi */
+function openPlRules(focusQ){let m=$('#plRul');
+ if(!m){m=document.createElement('div');m.id='plRul';m.className='rulmod hide';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Kurallar');
+  m.innerHTML='<div class="rulpanel card"></div>';document.body.appendChild(m);renderRules(m.firstChild,'p');
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.rulX'))closePlRules()});
+  m.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closePlRules()}})}
+ m.classList.remove('hide');document.body.classList.add('rulopen');
+ if(typeof focusQ==='string'){const q=m.querySelector('.rulQ');q.value=focusQ;q.dispatchEvent(new Event('input'))}
+ setTimeout(()=>m.querySelector('.rulQ').focus(),30)}
+function closePlRules(){const m=$('#plRul');if(!m)return;m.classList.add('hide');document.body.classList.remove('rulopen');$('#meRules')?.focus()}
+(function(){const w=$('#meWide');if(!w||$('#meRules'))return;w.insertAdjacentHTML('beforebegin','<button class="s" id="meRules" title="Oyunun kurallarını aç">📖 Kurallar</button>');$('#meRules').onclick=()=>openPlRules()})();
 (function(){const st=document.createElement('style');st.textContent=`
 .rpick select{width:100%}.rphint{margin-top:6px;font-size:13px;line-height:1.45;min-height:1em}.rphint b{color:var(--gold,#d8b25a)}
 .rulhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.rulhead h2{margin:0}.rulhead input{max-width:340px;flex:1}
@@ -3703,7 +3715,9 @@ function renderRules(){const box=$('#refBox');if(!box)return;const L=rulesHtml()
 .rul details[open] summary{border-bottom:1px solid var(--line,#333)}.rul .rb{padding:8px 12px 12px}.rul h4{margin:12px 0 4px;font-size:14px;color:var(--gold,#d8b25a)}
 .rul p{margin:6px 0;line-height:1.5}.rul td small{font-size:11px}
 .rsrc{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;border:1px solid var(--line,#444);color:var(--mut,#999);vertical-align:middle;margin-left:4px}
-.rsrc.ro{border-color:#8a6d2c;color:#d8b25a}.rul .rhit{background:rgba(216,178,90,.14)}`;document.head.appendChild(st)})();
+.rsrc.ro{border-color:#8a6d2c;color:#d8b25a}
+.rulmod{position:fixed;inset:0;z-index:80;background:#000b;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px;overflow:auto}.rulmod.hide{display:none!important}
+.rulpanel{width:min(980px,100%);margin:0 auto}.rulopen{overflow:hidden}.rulX{margin-left:auto}.rul .rhit{background:rgba(216,178,90,.14)}`;document.head.appendChild(st)})();
 renderRules();
 
 /*RUL-END*/
