@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conjunction</title>
-<meta name="claude:search" content="Witcher masaüstü rol yapma oyunu için Türkçe, çok oyunculu sanal masa ve oyun yöneticisi ekranı. Açılışta bir lobi ekranı var: sahibi DM olarak girer ya da yeni oturum başlatır; davet edilen oyuncular aynı sayfayı açınca kendi karakter kâğıdını oluşturur, kendi zarını atar, haritada jetonunu taşır ve sahneyi canlı izler. Kurallara göre patlayan d10 zar atıcı ve animasyonlu zar, inisiyatif ve can takibi, tek tıkla saldırı düğmeleri, hasar hesaplayıcı, sürüklenebilir jetonlu taktik savaş haritası (tarla, köy, orman, ambar, bataklık), kitaptan canavar kitabı (bestiyer), statlı ve yetenekli karakter kâğıtları, sözlü çatışma ve Resolve takibi, NPC ve isim üretici, söylentiler, gün saati ve hava durumu, kritik yara ve fumble tabloları, Öğle Gelini macerasının sahne kartları ve kural özeti. Ayrı oyuncu ekranı yayında sahneyi, gökyüzünü, haritayı, sırayı ve zarları gösterir. Koyu, kan kırmızısı ve gümüş tonlarında bir GM screen.">
+<meta name="claude:search" content="Conjunction: Witcher masaüstü rol yapma oyunu için Türkçe, çok oyunculu sanal masa ve oyun yöneticisi ekranı. Açılışta bir lobi ekranı var: sahibi DM olarak girer ya da yeni oturum başlatır; davet edilen oyuncular aynı sayfayı açınca kendi karakter kâğıdını oluşturur, kendi zarını atar, haritada jetonunu taşır ve sahneyi canlı izler. Kurallara göre patlayan d10 zar atıcı ve animasyonlu zar, inisiyatif ve can takibi, tek tıkla saldırı düğmeleri, hasar hesaplayıcı, sürüklenebilir jetonlu taktik savaş haritası (tarla, köy, orman, ambar, bataklık), kitaptan canavar kitabı (Canavarname), statlı ve yetenekli karakter kâğıtları, sözlü çatışma ve Resolve takibi, NPC ve isim üretici, söylentiler, gün saati ve hava durumu, kritik yara ve fumble tabloları, Öğle Gelini macerasının sahne kartları ve kural özeti. Ayrı oyuncu ekranı yayında sahneyi, gökyüzünü, haritayı, sırayı ve zarları gösterir. Koyu, kan kırmızısı ve gümüş tonlarında bir GM screen. Oyuncu katılırken kendi karakter defterinden karakterini seçer; her yeni oturum yeni bir masa kodu alır. Canavarname: 100'den fazla yaratık ve ırk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,7 +126,7 @@ details summary{cursor:pointer;color:var(--sil);font-weight:600;min-height:32px}
 .skr .tot{text-align:center;font-weight:700;color:var(--gold)}
 .wpr{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr) auto;gap:4px;margin-bottom:4px}
 .wpr input,.wpr select{min-height:34px;padding:3px 6px;font-size:15px}
-/* bestiyer */
+/* canavarname */
 .best{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .mon{border:1px solid var(--line);border-radius:10px;background:#17171a;overflow:hidden;display:flex;flex-direction:column}
 .mon header{display:flex;gap:10px;align-items:center;padding:10px 12px;background:linear-gradient(90deg,#2a1513,#17171a)}
@@ -136,6 +136,10 @@ details summary{cursor:pointer;color:var(--sil);font-weight:600;min-height:32px}
 .mon .stl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center;font-size:12px;border:1px solid var(--line);border-radius:6px;margin:6px 0}
 .mon .stl div{padding:2px 0;border-right:1px solid var(--line)}.mon .stl div:last-child{border:0}
 .mon .stl b{display:block;font-size:15px}
+.srcl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 12px 0;font-size:12px}
+.src{border-radius:999px;padding:1px 8px;border:1px solid;font-weight:600}
+.src.sk{color:var(--gold);border-color:#d9b25f88;background:#d9b25f14}.src.su{color:#8fc3d6;border-color:#8fc3d688;background:#8fc3d614}.src.sm{color:var(--red2);border-color:#e5534b88;background:#e5534b14}
+.mon .lore{margin-top:6px;border-top:1px dashed var(--line);padding-top:4px}.mon .lore summary{cursor:pointer;color:var(--gold);font-size:13px}.mon .lore p{font-style:italic;color:#d8d3c8}
 .mon footer{display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
 .mon footer select{width:70px;min-height:34px;padding:2px 6px}
 /* sözlü */
@@ -151,6 +155,28 @@ details summary{cursor:pointer;color:var(--sil);font-weight:600;min-height:32px}
 #splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;font-family:Cinzel,serif;font-size:22px;color:var(--mut)}
 body:not(.booting) #splash,body.lobby #splash{display:none}
 #lobby{display:none}
+#pick{display:none}
+body.picking #pick{display:grid;position:fixed;inset:0;overflow:auto;place-items:center;padding:24px 16px;z-index:45;background:radial-gradient(900px 500px at 50% -10%,#3a1715 0,transparent 60%),radial-gradient(700px 400px at 50% 110%,#1a1d26 0,transparent 60%),var(--bg)}
+body.picking #splash,body.picking #lobby{display:none!important}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,210px));justify-content:center;gap:14px;margin-top:20px;text-align:left}
+.pkc{position:relative;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#202026,#141418);overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .15s}
+.pkc:hover{transform:translateY(-2px);box-shadow:0 12px 28px #000a}
+.pkc.on{border-color:var(--gold);box-shadow:0 0 0 2px #d9b25f66,0 14px 34px #000c}
+.pksel{display:grid;gap:2px;width:100%;padding:0 0 12px;background:none;border:0;border-radius:0;text-align:left;color:inherit;cursor:pointer;min-height:0;font:inherit}
+.pksel:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.pkpor{aspect-ratio:1/1;width:100%;display:grid;place-items:center;background:#0c0c0e;border-bottom:1px solid var(--line);overflow:hidden}
+.pkpor>svg,.pkpor>img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.pkpor>span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:700 28px Cinzel,serif;color:#111}
+.pksel b{font-family:Cinzel,Georgia,serif;font-size:17px;padding:8px 12px 0;line-height:1.2}
+.pksel .mut{padding:0 12px;font-size:14px}
+.pkhp{margin:6px 12px 0;height:6px;border-radius:4px;background:#0008;overflow:hidden}.pkhp i{display:block;height:100%;background:linear-gradient(90deg,#8e1f1a,var(--red2))}
+.pkbadge{position:absolute;top:8px;left:8px;background:#0b0b0dd9;border:1px solid var(--gold);color:var(--gold);font-size:12px;padding:2px 8px;border-radius:999px}
+.pkchk{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#111;display:none;place-items:center;font-weight:700}
+.pkc.on .pkchk{display:grid}.pkc.on .pkbadge{left:40px}
+.pkdel{position:absolute;top:8px;right:8px;min-height:28px;padding:1px 9px;font-size:13px;background:#0b0b0dd9}
+.pkempty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;color:var(--mut)}
+.pkbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.pkbar>button{min-height:52px;font-size:17px;flex:1 1 220px;max-width:340px}
 body.lobby #lobby{display:grid;position:fixed;inset:0;overflow:auto;place-items:center;padding:24px 16px;z-index:40;background:radial-gradient(900px 500px at 50% -10%,#3a1715 0,transparent 60%),radial-gradient(700px 400px at 50% 110%,#1a1d26 0,transparent 60%),var(--bg)}
 .lob{width:min(560px,100%);text-align:center}
 .lob .med{width:84px;height:84px;filter:drop-shadow(0 0 18px #c8322b66)}
@@ -173,6 +199,7 @@ body.gating #splash,body.gating #lobby{display:none!important}
 #gErr{color:#e5534b;min-height:1.2em;margin-top:10px}
 .lob .lob-wide{width:min(720px,100%)}
 @media(max-width:640px){.gcols{grid-template-columns:1fr}}
+.card.flash{animation:flash 2.6s ease-out}@keyframes flash{0%,55%{box-shadow:0 0 0 3px var(--gold),0 0 30px #d9b25f55}100%{box-shadow:none}}
 .codebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .codebox code{font-size:20px;letter-spacing:.12em;color:var(--gold);background:#0006;padding:4px 10px;border-radius:8px}
 .codebox input{flex:1;min-width:160px;font-size:12px}
@@ -495,7 +522,7 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
    <button class="p" id="lobGoDm">DM olarak masayı aç</button>
    <details class="card" id="lobNewBox" style="margin-top:0"><summary>Yeni oturum başlat</summary>
     <div style="margin-top:8px"><label for="lobName">Oturumun adı</label><input id="lobName" placeholder="Öğle Gelini, 1. bölüm"></div>
-    <p class="note">Günlük, tur sayacı ve son zarlar temizlenir. Karakterler, düşmanlar, harita ve sahneler olduğu gibi kalır.</p>
+    <p class="note" id="lobNewNote">Günlük, tur sayacı ve son zarlar temizlenir. Karakterler, düşmanlar, harita ve sahneler olduğu gibi kalır.</p>
     <button class="p" id="lobNew" style="width:100%">Oturumu başlat ve DM olarak gir</button>
    </details>
    <button id="lobGoPcO">Oyuncu olarak katıl (deneme)</button>
@@ -506,6 +533,20 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
    <button class="p" id="lobGoPc">Masaya katıl</button>
    <p class="note" id="lobPnote">Karakterin yoksa önce onu oluşturacaksın.</p>
   </div>
+ </div>
+</section>
+<section id="pick" aria-labelledby="pkTitle">
+ <div class="lob" style="width:min(880px,100%)">
+  <svg class="med" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#232328" stroke="#c9ccd4" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c9ccd455" stroke-width="1"/><path d="M14 22l10 6 8-12 8 12 10-6-6 22-12 8-12-8z" fill="#c9ccd4"/><path d="M26 44l6 4 6-4-2 4h-8z" fill="#8a8d96"/><circle cx="25" cy="33" r="2.6" fill="#e5534b"/><circle cx="39" cy="33" r="2.6" fill="#e5534b"/></svg>
+  <h1 id="pkTitle">Karakterini seç</h1>
+  <div class="mut" id="pkSes"></div>
+  <div class="pkgrid" id="pkList" role="listbox" aria-label="Karakterlerin"></div>
+  <div class="pkbar">
+   <button class="p" id="pkGo" disabled>Oturuma gir</button>
+   <button id="pkNew">＋ Yeni karakter oluştur</button>
+  </div>
+  <p class="note" id="pkNote">Karakterlerin bu tarayıcıda saklanır. Seçtiğin karakter masaya oturur; diğerleri kaldığı yerden bekler.</p>
+  <button class="s" id="pkBack">Giriş ekranına dön</button>
  </div>
 </section>
 <section id="bld" role="dialog" aria-modal="true" aria-labelledby="bldTitle">
@@ -535,7 +576,7 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
     <button role="tab" data-t="savas" aria-selected="true"><svg class="ic"><use href="#i-sword"/></svg>Savaş</button>
     <button role="tab" data-t="harita" aria-selected="false"><svg class="ic"><use href="#i-map"/></svg>Harita</button>
     <button role="tab" data-t="kar" aria-selected="false"><svg class="ic"><use href="#i-user"/></svg>Karakterler</button>
-    <button role="tab" data-t="best" aria-selected="false"><svg class="ic"><use href="#i-skull"/></svg>Bestiyer</button>
+    <button role="tab" data-t="best" aria-selected="false"><svg class="ic"><use href="#i-skull"/></svg>Canavarname</button>
     <button role="tab" data-t="sahne" aria-selected="false"><svg class="ic"><use href="#i-scroll"/></svg>Sahneler</button>
     <button role="tab" data-t="sozlu" aria-selected="false"><svg class="ic"><use href="#i-talk"/></svg>Sözlü</button>
     <button role="tab" data-t="npc" aria-selected="false"><svg class="ic"><use href="#i-mask"/></svg>NPC</button>
@@ -581,7 +622,7 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
         <div class="row" style="margin-top:8px"><button class="p" id="addC">Ekle</button></div>
         <h3 style="margin-top:14px">Maceradakiler</h3>
         <div class="row" id="presets"></div>
-        <p class="note">Tüm canavarlar için "Bestiyer" sekmesine bak.</p>
+        <p class="note">Tüm yaratıklar için "Canavarname" sekmesine bak.</p>
       </details>
     </div>
   </section>
@@ -625,10 +666,14 @@ details.cscard>summary h3::before{content:'▸ ';color:var(--mut)}details.cscard
 
   <section data-p="best" class="hide">
     <div class="card">
-      <h2>Bestiyer</h2>
-      <div class="row"><div style="flex:1 1 200px"><label for="bQ">Ara</label><input id="bQ" placeholder="ör. hayalet, kurt, nekrofaj"></div></div>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Canavarname</h2><span class="mut" id="bCount"></span></div>
+      <p class="mut" style="margin:4px 0 10px">Kuzey'in yaratıkları, lanetlileri ve kadim ırkları: kitaptan, romanlardan ve oyunlardan.</p>
+      <div class="row"><div style="flex:2 1 220px"><label for="bQ">Ara</label><input id="bQ" placeholder="ör. hayalet, striga, Igni, Skellige"></div>
+       <div style="flex:1 1 150px"><label for="bSrc">Kaynak</label><select id="bSrc"><option value="">Hepsi</option><option value="k">Kitaptan</option><option value="u">Uyarlama</option><option value="m">Bu macera</option></select></div>
+       <div style="flex:1 1 150px"><label for="bThr">Tehlike</label><select id="bThr"><option value="">Hepsi</option><option value="0">Kolay</option><option value="1">Orta</option><option value="2">Zor</option><option value="3">Ölümcül</option></select></div>
+       <div style="flex:1 1 150px"><label for="bSort">Sırala</label><select id="bSort"><option value="cat">Türe göre</option><option value="ad">Ada göre</option><option value="thr">Tehlikeye göre</option></select></div></div>
       <div class="row" id="bCat" style="margin:8px 0"></div>
-      <p class="note">Değerler kitabın canavar bölümünden (s.270–313). Saldırı = REF ya da DEX + yetenek; savunma = REF + Dodge. "Uyarlama" yazanlar bu macera için benim önerim.</p>
+      <p class="note">"Kitaptan" yazanlar çekirdek kitabın canavar bölümündeki değerlerdir (s.270–313). "Uyarlama" yazanların kitapta stat bloğu yok: değerler romanlara ve oyunlara göre benim önerimdir, masanda dengele. Saldırı = REF ya da DEX + yetenek; savunma = REF + Dodge.</p>
       <div class="best" id="best"></div>
     </div>
   </section>
@@ -1096,6 +1141,139 @@ return {WSTAT,WFXN,wfx,ARMCLS,CRITX,CRITLV,CRITBON,CRITSTAB,EFFX,MANV,ATKMOD,RAC
 
 </script>
 <!--WD-END-->
+<!--BX-START-->
+<script>
+/* Canavarname ek kayıtları.
+   st: INT REF DEX BODY SPD EMP CRA WILL · atk: [ad, zar, stat, yetenek, not]
+   src: 'k' kitaptan (pg sayfa), 'u' uyarlama (kitapta stat bloğu yok; değerler öneridir)
+   from: yaratığın evrende geçtiği yer */
+window.BX=[
+/* ---------- Kitaptan: sıradan hayvanlar (s.310–313) ---------- */
+{id:"kedi",n:"Kedi",cat:"Hayvan",tr:0,sp:0,st:[1,4,6,1,6,3,1,4],stun:2,hp:10,dod:6,atk:[["Pençe","1d6/2","REF",4,""]],ab:"Gece görüşü. Atılmak için koşu gerekmez. Büyüye duyarlı: görünmez yaratıkları görür, 20 m içindeki büyüyü ve büyücüyü sezer.",wk:"Canavar yağı",src:"k",pg:310,from:"Kitap",lore:"Köy evlerinin ve büyücü kulelerinin sessiz gözcüsü. Bir kedinin tıslayıp kaçtığı yerde çoğu zaman görünmeyen bir şey vardır."},
+{id:"kus",n:"Kuş (karga, kuzgun)",cat:"Hayvan",tr:0,sp:0,st:[1,3,4,1,2,3,1,4],stun:2,hp:10,dod:6,atk:[["Pençe","1d6/2","REF",5,""]],ab:"Uçar (uçarken SPD 7). Ancak sersemletilerek ya da vurularak düşürülür; düşen kuş Athletics DC 16 ya da düştüğü metre kadar hasar alır.",wk:"Canavar yağı",src:"k",pg:311,from:"Kitap",lore:"Savaş alanlarının ilk misafirleri. Leşen'in ve cadıların casusu olduğuna inanılır."},
+{id:"okuz",n:"Öküz",cat:"Hayvan",tr:0,sp:0,st:[1,3,3,14,6,2,1,6],stun:10,hp:50,dod:7,atk:[["Toynak","4d6","REF",5,""],["Boynuz","5d6","REF",5,"Kanama %50"]],ab:"Hücum: hedef 10 m'den uzaktaysa -4 ile boynuz darbesi 8d6, hedefi 3 m geri fırlatır (çarptığı yerde ek çarpma hasarı).",wk:"Canavar yağı",src:"k",pg:313,from:"Kitap",lore:"Kuzey köylerinin sabana koşulan gücü. Ürkünce bir haydut kadar tehlikelidir."},
+{id:"katir",n:"Katır",cat:"Hayvan",tr:0,sp:0,st:[1,4,4,11,9,3,1,7],stun:9,hp:45,dod:5,atk:[["Toynak","2d6+2","REF",5,""]],ab:"Yük hayvanı: ENC 110. İnatçı; Courage +7.",wk:"Canavar yağı",src:"k",pg:313,from:"Kitap",lore:"Tüccar kervanlarının ve cücelerin vazgeçilmezi."},
+{id:"warg",n:"Warg",cat:"Hayvan",tr:1,sp:0,st:[3,7,8,8,9,1,1,6],stun:7,hp:45,dod:6,atk:[["Isırık","4d6","REF",6,"Kanama %25"]],ab:"Sürünün kızıl gözlü lideri. Warg hayattayken sürü tek vücut gibi savaşır: kurtlar hedefi kuşatır ve +1 saldırı alır. Warg avı zayıflayana kadar geride bekler. Önce onu öldürün.",wk:"Canavar yağı · ateş",src:"u",pg:287,from:"Kitap s.287 (stat bloğu uyarlama)",lore:"Kalın kahverengi tüylü, iri bir kurt. Wargın sürüden mi doğduğu, yoksa büyük sürülerin mi bir warg çektiği witcherlar arasında bile tartışmalıdır."},
+/* ---------- Hayvanlar ---------- */
+{id:"ayi",n:"Ayı",cat:"Hayvan",tr:1,sp:2,st:[1,6,6,12,6,1,1,6],stun:9,hp:60,dod:4,atk:[["Pençe ×2","4d6","REF",6,"Kanama %25, turda 2"],["Isırık","5d6","REF",6,""]],ab:"Arka ayakları üstüne kalkınca 3 metreyi bulur. Pençe darbesi isabet ederse hedef Physique DC 14 ya da yere düşer.",wk:"Canavar yağı · ateş",src:"u",from:"Witcher 3",lore:"Velen'in ormanlarından Skellige'nin karlı yamaçlarına kadar her yerde. Kutup ayısı daha iridir: HP 75, BODY 14."},
+{id:"domuz",n:"Yaban domuzu",cat:"Hayvan",tr:0,sp:2,st:[1,5,4,8,7,1,1,5],stun:6,hp:35,dod:4,atk:[["Diş","3d6","REF",5,"Kanama %25"],["Hücum","5d6","REF",3,"-2, yere devirir"]],ab:"Yaralanınca kaçmaz, saldırır: 10 HP altında +2 saldırı.",wk:"Canavar yağı",src:"u",from:"Witcher 3",lore:"Soylu avlarının gözdesi, köylünün tarla belası."},
+{id:"panter",n:"Panter",cat:"Hayvan",tr:0,sp:0,st:[1,8,8,5,10,1,1,4],stun:4,hp:25,dod:8,atk:[["Pençe","3d6","REF",7,"Kanama %25"]],ab:"Pusu: fark edilmeden saldırırsa ilk saldırısı +5 ve hasar ×2. Ağaca tırmanır.",wk:"Canavar yağı",src:"u",from:"Witcher 3: Blood and Wine",lore:"Toussaint'in sıcak ormanlarında, kara tüylü ve sessiz bir avcı."},
+{id:"sican",n:"Sıçan sürüsü",cat:"Hayvan",tr:0,sp:0,st:[1,6,6,4,6,1,1,4],stun:4,hp:20,dod:0,atk:[["Isırıklar","2d6","REF",6,"Zehir %25 (hastalık)"]],ab:"Sürü tek varlık sayılır, kaçınamaz. Kesme ve delmeden yarım hasar; alan etkileri ve ateş çift hasar verir.",wk:"Ateş · Igni · bombalar",src:"u",from:"Witcher 3 · Kitaplar",lore:"Salgın zamanlarının habercisi. Pesta'nın geldiği yerde sıçanlar çoğalır."},
+/* ---------- Nekrofajlar ---------- */
+{id:"sucadisi",n:"Su cadısı",cat:"Nekrofaj",tr:1,sp:5,st:[4,8,7,9,6,2,2,6],stun:7,hp:50,dod:6,atk:[["Pençe ×2","4d6","REF",7,"turda 2"],["Çamur topu","3d6","DEX",7,"10 m, Kör %50"]],ab:"Suya dalıp 10 m ötede çıkar (hareket eylemi). Çamur topu isabet ederse hedef bir tur Kör. Bataklıkta Stealth +8.",wk:"Nekrofaj yağı · Igni · Ejderha Rüyası",src:"u",from:"Witcher 3",lore:"Bataklık cadısı da denir. Göl ve bataklık kıyılarında leşle beslenir; yalnız gezenleri suya çekip boğar. Zekidir, kurbanını haftalarca izler."},
+{id:"sis",n:"Sis canavarı",cat:"Nekrofaj",tr:1,sp:0,st:[4,9,8,5,8,1,1,6],stun:6,hp:35,dod:8,atk:[["Pençe","3d6+2","REF",8,""]],ab:"20 m yarıçaplı sis yaratır (Awareness -4). Sisin içinde görünmezdir ve 10 m ışınlanır; görünmezken yaptığı saldırı pusu sayılır. Fener ışığıyla yolcuları bataklığa çeker.",wk:"Nekrofaj yağı · Yrden (görünür kılar) · Ejderha Rüyası (sisi yakar)",src:"u",from:"Witcher 3",lore:"Fogling ya da sis cini. Bataklıkta uzaktan görünen bir fener ışığı genellikle odur. Yaşlıları, ancient foglet olarak, sisi saatlerce tutabilir."},
+{id:"alghoul",n:"Alghoul",cat:"Nekrofaj",tr:1,sp:5,st:[2,8,8,8,7,1,1,6],stun:7,hp:50,dod:6,atk:[["Pençe","4d6","REF",7,"Kanama %25"],["Isırık","4d6+2","REF",7,"Kanama %50"]],ab:"Gulyabani sürüsünün lideri. Öfkelenince sırtında kemik dikenler çıkar: SP 10 olur ve ona çıplak elle ya da kısa silahla vuran 1d6 hasar alır. Çığlık: 10 m içindekiler Stun save -1.",wk:"Nekrofaj yağı · Kuzey Rüzgârı · Samum",src:"u",from:"Witcher 3 · Witcher 1",lore:"Yaşlanmış, iri ve kurnaz bir gulyabani. Savaş alanlarının artmasıyla Kuzey'de sayıları korkunç biçimde arttı."},
+{id:"rotfiend",n:"Çürük iblis",cat:"Nekrofaj",tr:0,sp:0,st:[1,6,6,6,5,1,1,5],stun:5,hp:25,dod:5,atk:[["Pençe","3d6","REF",6,""]],ab:"Ölünce patlar: 3 m içindekiler 4d6 hasar ve Zehir %50 (Dodge DC 15 ile yarıya). Leş çukurlarında sürüyle gezer.",wk:"Nekrofaj yağı · uzaktan öldürün",src:"u",from:"Witcher 3 · Witcher 1",lore:"Rotfiend. Toplu mezarların ve leş çukurlarının şişkin, kokuşmuş bekçisi."},
+{id:"bogulmus",n:"Boğulmuş ölü",cat:"Nekrofaj",tr:0,sp:0,st:[1,7,6,6,6,1,1,4],stun:5,hp:25,dod:5,atk:[["Pençe","3d6","REF",6,"Zehir %25"]],ab:"Su altında Stealth +6. Bir saldırı yerine boğazdan yakalayıp suya çekebilir (Grapple; hedef her tur Endurance DC 14 ya da 1d6 boğulma hasarı).",wk:"Nekrofaj yağı · Igni",src:"u",from:"Witcher 3",lore:"Skellige kıyılarında ve batık gemilerde, boğulanların daha yaşlı ve iri akrabası."},
+/* ---------- Hayaletler ---------- */
+{id:"gecehay",n:"Gece hayaleti",cat:"Hayalet",tr:1,sp:0,st:[5,8,7,7,6,1,1,9],stun:7,hp:60,dod:9,atk:[["Pençe ×2","5d6","REF",8,"turda 2"]],ab:"Maddesiz: Yrden ya da Ay Tozu olmadan fiziksel saldırı işlemez. Yalnızca geceleri belirir; dolunayda +2. Üç yanılsama kopyası yaratır, her biri ilk isabette dağılır.",wk:"Hayalet yağı · Yrden · Ay Tozu",src:"u",from:"Witcher 3",lore:"Öğle hayaletinin gece yarısı ikizi. Genellikle zorla evlendirilmiş ya da düğünden önce öldürülmüş bir gelinin, ayışığında savrulan yası."},
+{id:"pesta",n:"Pesta (Veba Kızı)",cat:"Hayalet",tr:2,sp:0,st:[6,8,6,7,6,2,2,10],stun:8,hp:70,dod:8,atk:[["Dokunuş","4d6","REF",8,"Zehir %75 (hastalık)"]],ab:"Maddesiz. Çevresindeki 5 m veba bulutu: içindekiler her tur Endurance DC 16 ya da 1d6 hasar ve STA -5. 1d6 sıçan sürüsü çağırır.",wk:"Hayalet yağı · Yrden · Ay Tozu · Igni (sıçanları yakar)",src:"u",from:"Witcher 3 · halk inancı",lore:"Salgının bedenleşmiş hali olduğuna inanılan, çürümüş elbiseli kadın. Bir köyde veba başladıysa köylüler önce onu görür."},
+{id:"barghest",n:"Barghest",cat:"Hayalet",tr:1,sp:0,st:[2,8,8,7,9,1,1,6],stun:7,hp:45,dod:7,atk:[["Isırık","4d6","REF",8,"Ateş %25"]],ab:"Hayalet köpek, sürüyle gelir. Ateş soluğu: 5 m koni, 3d6 ve Ateş %50. Maddesizleşebilir.",wk:"Hayalet yağı · Yrden · Ay Tozu",src:"u",from:"Witcher 3: Hearts of Stone · Witcher 1",lore:"Yeşil alevli gözleri olan, ölmüş efendisinin malikânesini bekleyen hayalet tazılar."},
+{id:"hym",n:"Hym",cat:"Hayalet",tr:2,sp:0,st:[7,8,7,8,7,4,2,10],stun:9,hp:70,dod:7,atk:[["Pençe ×2","4d6+2","REF",8,"turda 2"]],ab:"Görünmezdir; vicdan azabı çeken birine yapışıp onu yavaş yavaş delirtir (her gece WILL DC 18). Kurban suçunu itiraf ederse ya da Yrden ile çevrelenmiş bir ritüelle (Ritual Crafting DC 16) bedenden çıkarılırsa savaşılabilir hale gelir.",wk:"Hayalet yağı · Yrden · itiraf ritüeli",src:"u",from:"Witcher 3: Blood and Wine",lore:"Suçluluğun beslediği bir lanet ruhu. 'Öğle Gelini' gibi itiraf temalı maceralar için biçilmiş kaftan."},
+{id:"banshee",n:"Ağıtçı (Beann'shie)",cat:"Hayalet",tr:1,sp:0,st:[5,8,7,6,7,2,2,9],stun:7,hp:50,dod:8,atk:[["Pençe","3d6+2","REF",8,""],["Çığlık","5d6","WILL",8,"10 m koni, Stun save -2"]],ab:"Maddesiz. Çığlığını duyan bir sonraki gün kötü haber alacağına inanır (Courage DC 15).",wk:"Hayalet yağı · Yrden · Ay Tozu",src:"u",from:"Witcher 3: Blood and Wine · halk inancı",lore:"Ölümü haber veren ağıtçı ruh. Çığlığının ardından gelen cenaze kaçınılmaz sayılır."},
+/* ---------- Lanetliler ---------- */
+{id:"dusuk",n:"Düşük (Botchling)",cat:"Lanetli",tr:1,sp:0,st:[3,6,6,6,5,2,1,8],stun:7,hp:40,dod:5,atk:[["Isırık","3d6","REF",7,"Kanama %50"]],ab:"Hamile kadınların gücünü emer. Uygun bir cenaze töreni yapılırsa (Ritual Crafting DC 14, bir isim ve kurban edilen kan) evi koruyan iyi bir ruha, lubberkine dönüşür. Gece en güçlüdür.",wk:"Lanetli yağı · Yrden · cenaze töreni",src:"u",from:"Witcher 3 (Kanlı Baron)",lore:"Doğmadan ölmüş ve adı konmadan gömülmüş bir bebeğin lanetli ruhu. Witcher'ın en hüzünlü kontratlarından biri."},
+{id:"striga",n:"Striga",cat:"Lanetli",tr:2,sp:5,st:[3,12,10,10,10,1,1,8],stun:9,hp:80,dod:9,atk:[["Pençe ×2","5d6","REF",9,"Kanama %50, turda 2"],["Isırık","6d6","REF",9,""]],ab:"Geceleri lahitten çıkar. Lanet, striga şafağa kadar lahitin dışında tutulursa (üçüncü horoz) kırılır; ölürse lanet sonsuza dek kalır. Bu yüzden öldürmek değil, oyalamak gerekir.",wk:"Lanetli yağı · Ay Tozu · Kuzey Rüzgârı · sabah",src:"u",from:"Kitaplar ('Witcher' öyküsü) · Witcher 1 ve 3",lore:"Kral Foltest ile kız kardeşinin yasak aşkından doğan ve rahimde lanetlenen prenses Adda. Geralt'ın en ünlü kontratı."},
+{id:"berserker",n:"Ayı-adam (Berserker)",cat:"Lanetli",tr:2,sp:8,st:[5,8,7,12,8,2,2,6],stun:9,hp:80,dod:6,atk:[["Pençe ×2","5d6+2","REF",8,"Kanama %25, turda 2"]],ab:"Turda 3 HP yeniler. Öfke: savunma -2, hasar zarı +2. Dönüşüm mantar iksiriyle de tetiklenebilir.",wk:"Lanetli yağı · Ay Tozu (dönüşümü bozar)",src:"u",from:"Witcher 3 (Skellige)",lore:"Skellige'nin ayıya dönüşen eski savaşçıları. Bazı klanlar onları hâlâ kutsal sayar, bazıları lanet."},
+{id:"lanetli",n:"Lanetli insan (Nivellen gibi)",cat:"Lanetli",tr:1,sp:5,st:[6,7,6,10,6,5,4,7],stun:8,hp:60,dod:5,atk:[["Pençe ×2","4d6","REF",7,"turda 2"]],ab:"Bir rahibe ya da tapınağa yapılan kötülük yüzünden canavar kılığına sokulmuş insan. Konuşur, düşünür, çoğu zaman yalnızlıktan delirmiştir. Lanet gerçek bir sevgiyle ya da işlenen suçun kefaretiyle kırılır.",wk:"Lanetli yağı · lanetin kaynağı",src:"u",from:"Kitaplar ('Bir Parça Gerçek')",lore:"Nivellen'in hikâyesi: canavar kılığında bir adam ve yanındaki kadının aslında bir bruxa olduğu ortaya çıkar. Canavar her zaman canavar kılığındaki değildir."},
+/* ---------- Melezler ---------- */
+{id:"arpi",n:"Arpi",cat:"Melez",tr:0,sp:0,st:[2,7,7,3,8,1,1,4],stun:3,hp:20,dod:7,atk:[["Pençe","2d6","REF",6,""]],ab:"Uçar, sürüyle saldırır, parlak eşyaları çalar. Aard ya da sersemletme ile yere indirilirse savunması -2. Celaeno arpisi yuvaya bakanı uyutan bir şarkı söyler (WILL DC 14).",wk:"Melez yağı · Aard · Kuzey Rüzgârı",src:"u",from:"Witcher 3",lore:"Kadın yüzlü, akbaba kanatlı yağmacılar. Skellige kayalıklarında yuvalanırlar."},
+{id:"sukubus",n:"Sukubus",cat:"Melez",tr:1,sp:0,st:[7,8,7,6,7,8,4,7],stun:6,hp:40,dod:6,atk:[["Toynak","3d6+2","REF",7,""],["Cezbetme","—","EMP",9,"WILL DC 16 ya da bir tur eylem yapamaz"]],ab:"Sözlü çatışmada baştan çıkarma +10. Çoğu zararsızdır, insanlarla yaşamayı sever; ama sevgilisinin kıskanç kocaları sık sık ölü bulunur.",wk:"Melez yağı",src:"u",from:"Witcher 3 · Kitaplar",lore:"Keçi bacaklı, boynuzlu ve son derece çekici. Novigrad'da bir sukubusun peşine düşen witcher, suçlunun o olmadığını keşfedebilir."},
+{id:"kralgrifon",n:"Kral grifon",cat:"Melez",tr:3,sp:10,st:[1,11,11,16,7,1,1,6],stun:10,hp:120,dod:7,atk:[["Pençe ×2","7d6","REF",9,"turda 2"],["Isırık","8d6","REF",9,"Kanama %50"]],ab:"Uçar. Hücum: -4, 12d6. Kanat rüzgârı: 6 m koni, Physique DC 16 ya da yere düşer.",wk:"Melez yağı · Kuzey Rüzgârı (uçuşu bozar)",src:"u",from:"Witcher 3",lore:"Archgriffin. Grifonların en yaşlısı ve en büyüğü; bir köyün bütün sürüsünü bir mevsimde tüketebilir."},
+{id:"sfenks",n:"Sfenks",cat:"Melez",tr:3,sp:12,st:[9,10,9,15,8,5,3,10],stun:10,hp:120,dod:7,atk:[["Pençe ×2","7d6","REF",9,"turda 2"],["Kükreme","5d6","WILL",8,"10 m, Stun save -2"]],ab:"Zekidir, konuşur ve bilmece sorar. Bilmecesini çözen geçebilir; çözemeyen ya da yalan söyleyen saldırıya uğrar.",wk:"Melez yağı",src:"u",from:"Witcher 3: Blood and Wine",lore:"Aslan gövdeli, kanatlı ve insan yüzlü. Toussaint'in eski mezarlarını bekler."},
+/* ---------- Böcekler ---------- */
+{id:"kikimori",n:"Kikimor işçisi",cat:"Böcek",tr:0,sp:5,st:[1,6,6,5,6,1,1,4],stun:4,hp:20,dod:5,atk:[["Pençe","2d6+2","REF",5,"Zehir %25"]],ab:"Topraktan çıkarak saldırır (pusu). Kraliçe öldürülürse yuva dağılır.",wk:"Böcek yağı · Ejderha Rüyası",src:"u",from:"Witcher 3 · Kitaplar",lore:"Kikimorlar karınca gibi yeraltı yuvalarında yaşar. Geralt'ın Blaviken'e getirdiği leş bir kikimoradır."},
+{id:"kikimors",n:"Kikimor savaşçısı",cat:"Böcek",tr:1,sp:12,st:[1,8,7,9,7,1,1,6],stun:7,hp:50,dod:6,atk:[["Pençe ×2","4d6","REF",7,"Zehir %50, turda 2"]],ab:"Kesme ve delmeden yarım hasar. Zehre bağışık.",wk:"Böcek yağı · Ejderha Rüyası",src:"u",from:"Witcher 3",lore:"Yuvanın zırhlı muhafızları."},
+{id:"kikimork",n:"Kikimor kraliçesi",cat:"Böcek",tr:2,sp:15,st:[3,8,6,14,4,1,1,8],stun:10,hp:100,dod:4,atk:[["Pençe ×2","6d6","REF",7,"Zehir %50, turda 2"],["Asit","5d6","DEX",7,"10 m, zırhı 1d6 aşındırır"]],ab:"1d6 işçi çağırır. Toprağa gömülüp 10 m ötede çıkar. Kesme ve delmeden yarım hasar.",wk:"Böcek yağı · Ejderha Rüyası · Samum",src:"u",from:"Witcher 3",lore:"Yuvanın kalbi. Onu öldüren, bir bölgeyi yıllarca kikimorsuz bırakır."},
+{id:"kirkayak",n:"Skolopendromorf (dev kırkayak)",cat:"Böcek",tr:1,sp:10,st:[1,8,6,10,7,1,1,5],stun:7,hp:60,dod:5,atk:[["Çene","5d6","REF",7,"Zehir %75"]],ab:"Toprağa gömülür; titreşimle avlanır, göremese de hedefini bulur. Ortaya çıktığı tur savunması -2.",wk:"Böcek yağı · Samum",src:"u",from:"Kitaplar · Witcher 3: Blood and Wine",lore:"Brokilon kıyılarında ve Toussaint'in tarlalarında görülen, insan boyunda kırkayak."},
+{id:"orumcek",n:"Örümcek (Araknomorf)",cat:"Böcek",tr:1,sp:8,st:[1,9,8,7,8,1,1,5],stun:6,hp:45,dod:7,atk:[["Isırık","4d6","REF",7,"Zehir %75"],["Ağ","—","DEX",7,"10 m, yakalanır (Physique DC 15)"]],ab:"Duvarda ve tavanda yürür. Ağa yakalanan hedefe saldırısı +3.",wk:"Böcek yağı · Igni (ağı yakar)",src:"u",from:"Witcher 3",lore:"Mağaraların ve terk edilmiş madenlerin tüylü avcısı."},
+/* ---------- Ogroidler ---------- */
+{id:"nekkersef",n:"Nekker şefi",cat:"Ogroid",tr:0,sp:2,st:[3,6,7,5,7,2,2,6],stun:5,hp:25,dod:7,atk:[["Pençe","3d6","REF",6,""]],ab:"Yaşadıkça sürü Courage +4 alır. Ölürse kalan nekkerler Courage DC 12 ya da kaçar.",wk:"Ogroid yağı · Kuzey Rüzgârı",src:"u",from:"Witcher 3",lore:"Nekker yuvasının en iri ve en kurnazı."},
+{id:"buztrol",n:"Buz trolü",cat:"Ogroid",tr:1,sp:20,st:[3,8,6,13,4,5,6,5],stun:9,hp:90,dod:4,atk:[["Yumruk ×2","6d6","REF",8,"Donma %25, turda 2"]],ab:"Delme, ezme ve kesmeden yarım hasar; ateşten çift hasar. Konuşulabilir, kendine özgü bir mantığı vardır.",wk:"Ogroid yağı · Igni",src:"u",from:"Witcher 3 (Skellige)",lore:"Kaya trolünün buzullarda yaşayan akrabası. Bir köprüyü korumak için tutulmuşsa ücretini kendisi belirler."},
+{id:"siklop",n:"Siklop",cat:"Ogroid",tr:2,sp:10,st:[3,8,6,16,6,2,3,6],stun:10,hp:110,dod:3,atk:[["Yumruk","8d6","REF",7,"Savuşturulamaz"],["Yer sarsma","5d6","REF",6,"4 m çevre, yere devirir"]],ab:"Tek gözü zayıf noktası: göze nişan -8, ama isabet ederse kritik bir kademe ağır sayılır.",wk:"Ogroid yağı · göze nişan",src:"u",from:"Witcher 3",lore:"Tek gözlü dev. Mağara girişlerini kayalarla kapatıp sürü besler gibi insan besler."},
+{id:"buzdevi",n:"Buz devi",cat:"Ogroid",tr:3,sp:15,st:[4,9,7,18,6,2,4,8],stun:10,hp:160,dod:3,atk:[["Çapa","9d6","REF",8,"3 m erim, savuşturulamaz"],["Tekme","6d6","REF",7,""]],ab:"Turda bir saldırı ve bir hareket. 2 m'den yakındaki hedeflere -2 (çok iri). Yere düşen dev bir tur kalkamaz.",wk:"Ogroid yağı · Igni",src:"u",from:"Witcher 3 (Undvik)",lore:"Skellige'nin Undvik adasını boşaltan dev. Dev bir gemi çapasını silah olarak kullanır."},
+/* ---------- Drakonidler ---------- */
+{id:"catalkuyruk",n:"Çatalkuyruk",cat:"Drakonid",tr:2,sp:8,st:[1,10,9,10,8,1,1,6],stun:8,hp:70,dod:6,atk:[["Pençe ×2","5d6","REF",8,"turda 2"],["Kuyruk","6d6","REF",8,"3 m erim"],["Isırık","6d6","REF",8,""]],ab:"Uçar. Yere inince kuyruğunu 3 m yarım daire savurur. Vivernadan hızlı, ama zehirsiz.",wk:"Drakonid yağı · Kuzey Rüzgârı · Aard (yere indirir)",src:"u",from:"Witcher 3",lore:"Forktail. Velen'in yanık köylerine sık uğrayan çatal kuyruklu drakonid."},
+{id:"bazilisk",n:"Bazilisk",cat:"Drakonid",tr:2,sp:10,st:[1,9,8,11,7,1,1,7],stun:9,hp:80,dod:5,atk:[["Pençe ×2","5d6","REF",8,"turda 2"],["Isırık","6d6","REF",8,"Zehir %75"],["Asit","4d6","DEX",7,"8 m, zırhı 1d6 aşındırır"]],ab:"Halk bakışıyla taşlaştırdığına inanır; aslında öldüren zehridir. Uçar ama kısa mesafe.",wk:"Drakonid yağı · Kuzey Rüzgârı · Aard",src:"u",from:"Witcher 3 · Kitaplar",lore:"Mahzenlerde, yıkıntılarda ve şehir altlarında yaşar. Vizima'nın kanalizasyonunda biri yakalanmıştı."},
+{id:"kokatris",n:"Kokatris",cat:"Drakonid",tr:1,sp:5,st:[1,9,8,7,8,1,1,5],stun:6,hp:50,dod:6,atk:[["Gaga","5d6","REF",7,"Kanama %50, zırh delici"]],ab:"Uçar. Bakışı taşlaştırmaz ama halk öyle sanır: köylüler ona aynayla yaklaşır.",wk:"Drakonid yağı · Aard",src:"u",from:"Witcher 3 · Kitaplar",lore:"Horoz başlı, yılan kuyruklu drakonid. Geralt'ın ilk ünlü kontratlarından biri bir kokatristi."},
+{id:"slyzard",n:"Slyzard",cat:"Drakonid",tr:2,sp:10,st:[1,10,9,11,8,1,1,6],stun:8,hp:80,dod:6,atk:[["Pençe ×2","5d6","REF",8,"turda 2"],["Isırık","6d6","REF",8,""],["Ateş soluğu","5d6","DEX",7,"6 m koni, Ateş %75"]],ab:"Uçar. Ejderhaya benzer ama zekâsı yoktur.",wk:"Drakonid yağı · Kuzey Rüzgârı",src:"u",from:"Witcher 3 (Skellige)",lore:"Skellige'nin dağlarında, ejderhaların küçük ve aptal kuzeni."},
+{id:"ejderha",n:"Ejderha (genç)",cat:"Drakonid",tr:3,sp:18,st:[9,12,10,20,10,6,4,12],stun:10,hp:200,dod:8,atk:[["Pençe ×2","8d6","REF",10,"turda 2"],["Isırık","10d6","REF",10,"Kanama %75"],["Ateş soluğu","8d6","DEX",10,"15 m koni, Ateş %100"],["Kuyruk","7d6","REF",9,"4 m erim"]],ab:"Zekidir, konuşur, büyü yapar; altın ejderha şekil değiştirir. Bir partiyi tek nefeste yok edebilir: konuşmak çoğu zaman tek seçenektir.",wk:"Drakonid yağı · pratikte yok",src:"u",from:"Kitaplar ('Bilgeliğin Sınırı') · Witcher 3",lore:"Villentretenmerth (Borch Üç Kakava) ve Saesenthessis gibi ejderhalar insan kılığında yaşayabilir. Ejderha avı, krallıkların açgözlülüğünün en eski hikâyesidir."},
+/* ---------- Vampirler ---------- */
+{id:"ekimmara",n:"Ekimmara",cat:"Vampir",tr:1,sp:5,st:[3,8,7,9,7,1,1,6],stun:7,hp:60,dod:6,atk:[["Pençe ×2","4d6","REF",7,"Kanama %50, turda 2"],["Isırık","5d6","REF",7,""]],ab:"Turda 3 HP yeniler; kan içtiği tur 6. Yarasa kanatlıdır ama uçamaz.",wk:"Vampir yağı · Kara Kan · Ay Tozu",src:"u",from:"Witcher 3 · Witcher 1",lore:"Alt vampirlerin en hayvansısı. Mezarlıklarda ve terk edilmiş şatolarda."},
+{id:"fleder",n:"Fleder",cat:"Vampir",tr:1,sp:5,st:[2,9,8,8,8,1,1,6],stun:7,hp:55,dod:7,atk:[["Pençe ×2","4d6","REF",7,"Kanama %50, turda 2"],["Isırık","5d6+2","REF",7,"Kanama %75"]],ab:"Sürü halinde avlanır; bir garkainin peşinden gider.",wk:"Vampir yağı · Kara Kan · Ay Tozu",src:"u",from:"Witcher 3: Blood and Wine · Witcher 1",lore:"Toussaint'in mağaralarında yaşayan, ekimmaranın çevik akrabası."},
+{id:"garkain",n:"Garkain",cat:"Vampir",tr:2,sp:5,st:[4,10,8,11,9,1,1,8],stun:9,hp:80,dod:7,atk:[["Pençe ×2","5d6","REF",8,"Kanama %50, turda 2"]],ab:"Kan çekişi: 8 m içindekiler WILL DC 16 ya da Sersem. Sürü lideridir; ölünce fleder sürüsü dağılır.",wk:"Vampir yağı · Kara Kan · Ay Tozu",src:"u",from:"Witcher 3: Blood and Wine · Witcher 1",lore:"Kafatası gibi yüzü olan, hipnotik bir alt vampir."},
+{id:"alp",n:"Alp",cat:"Vampir",tr:2,sp:0,st:[6,13,10,8,11,6,3,8],stun:8,hp:70,dod:9,atk:[["Pençe ×2","5d6+2","REF",9,"Kanama %50, turda 2"],["Isırık","6d6","REF",9,""]],ab:"Görünmez olur (Yrden ya da Ay Tozu durdurur). Sise dönüşür. Uyuyanlara kâbus gönderip kanlarını emer.",wk:"Vampir yağı · Ay Tozu · Kara Kan",src:"u",from:"Witcher 3 · Witcher 1",lore:"Dişi bir vampir; çoğu zaman genç bir kadın kılığında bir hanın odasında kalır."},
+{id:"bruxa",n:"Bruxa",cat:"Vampir",tr:3,sp:0,st:[8,14,12,9,12,6,4,10],stun:9,hp:90,dod:10,atk:[["Pençe ×2","6d6","REF",10,"Kanama %50, turda 2"],["Çığlık","4d6","WILL",9,"10 m, Stun save -2"]],ab:"Güzel bir kadın kılığında yaşar; kıskanç ve sahiplenicidir. Görünmez olur (Yrden ya da Ay Tozu). Turda 5 HP yeniler.",wk:"Vampir yağı · Ay Tozu · Kara Kan",src:"u",from:"Kitaplar ('Bir Parça Gerçek') · Witcher 3: Blood and Wine",lore:"Vereena, Nivellen'in sevgilisi, bir bruxaydı. Bruxalar sevdikleri adamı başkasıyla paylaşmaz."},
+{id:"yuksekvampir",n:"Yüksek vampir",cat:"Vampir",tr:3,sp:5,st:[10,15,12,12,12,8,6,14],stun:10,hp:150,dod:10,atk:[["Pençe ×2","8d6","REF",11,"Kanama %75, turda 2"],["Isırık","8d6","REF",11,""]],ab:"Turda 10 HP yeniler. Parçalansa bile yüzyıllar içinde yeniden oluşur. Sis olur, görünmezleşir, uçar. Gümüş ve vampir yağı onu yalnızca yavaşlatır. Kana bağımlı değildir; kan onu sarhoş eder.",wk:"Pratikte yok · yalnızca bir başka yüksek vampir onu kesin öldürebilir",src:"u",from:"Kitaplar ('Kan Vaftizi') · Witcher 3: Blood and Wine",lore:"Emiel Regis Rohellec Terzieff-Godefroy, Geralt'ın en bilge dostu. Dettlaff ise öfkesi uyandırıldığında bir şehri kana boğabilir. Onlarla savaşmayın, konuşun."},
+/* ---------- Reliktler ---------- */
+{id:"lesen",n:"Leşen (Orman efendisi)",cat:"Relikt",tr:3,sp:10,st:[6,10,8,14,7,2,1,10],stun:10,hp:120,dod:6,atk:[["Pençe ×2","6d6","REF",9,"turda 2"],["Kökler","5d6","WILL",8,"15 m, yerden çıkar, Dodge DC 16"]],ab:"Bir köylüyü işaretler; işaretli yaşadıkça Leşen ölmez, onda yeniden doğar. 1d6 kurt ve kuzgun sürüsü çağırır. Sise dönüşüp 15 m ışınlanır.",wk:"Relikt yağı · Igni · Ejderha Rüyası · işaretliyi bulun",src:"u",from:"Witcher 3",lore:"Kadim bir orman ruhu. Köylüler ona adak sunar, karşılığında av ve bereket alır. Adak kesilirse orman açlığını başka yoldan doyurur."},
+{id:"cort",n:"Çort",cat:"Relikt",tr:2,sp:8,st:[1,11,9,13,8,1,1,7],stun:9,hp:90,dod:6,atk:[["Pençe ×2","5d6+2","REF",8,"turda 2"],["Boynuz","7d6","REF",8,""]],ab:"Hücum: -4, 8d6, hedefi yere devirir. Yüksek seslerle sendeler.",wk:"Relikt yağı · Ay Tozu · gürültü",src:"u",from:"Witcher 3",lore:"Şeytanın (fiend) küçük kuzeni. Köylüler onu kara cinin kendisi sanar."},
+{id:"tanricik",n:"Tanrıcık",cat:"Relikt",tr:0,sp:0,st:[6,8,8,4,8,6,3,6],stun:5,hp:25,dod:8,atk:[["Yumruk","1d6","REF",4,""]],ab:"Savaşmaz, kaçar. Ayna gibi davranır: ona nazik olana yardım eder, kaba olanla oyun oynar. Sesini kaybetmiş bir tanrıcık, sesini geri verene sadakat borçludur.",wk:"Gerek yok",src:"u",from:"Witcher 3 (Johnny)",lore:"Godling. Çocukların gözüne görünen, bataklık ve ormanların şakacı küçük ruhları."},
+{id:"kocakari",n:"Ormanın Hanımları (Kocakarılar)",cat:"Relikt",tr:3,sp:5,st:[10,9,8,10,7,6,6,14],stun:10,hp:110,dod:6,atk:[["Pençe","5d6","REF",8,"Kanama %50"],["Lanet","—","WILL",12,"Hex Weaving"]],ab:"Üç kardeştir; biri öldürülse diğerleri onu yeniden çağırabilir. Yanılsama yaratır, kılık değiştirir, köylülerin rüyalarına girer. Köyün adakları kesilirse güçleri azalır.",wk:"Relikt yağı · Ay Tozu · köyün inancını kırmak",src:"u",from:"Witcher 3 (Kambur Bataklık)",lore:"Dokumacı, Fısıltı ve Kurucu. Köylülere 'Hanımlar' diye tapınılır, ama yetim kızları besler gibi besleyip sonra yerler."},
+{id:"shaelmaar",n:"Shaelmaar",cat:"Relikt",tr:2,sp:15,st:[1,8,5,15,6,1,1,8],stun:10,hp:100,dod:3,atk:[["Hücum","8d6","REF",7,"Yere devirir"],["Kaya fırlatma","5d6","DEX",6,"12 m"]],ab:"Toprağa gömülür; sese ve titreşime gelir. Ön zırhı SP 15, sırtı SP 5. Ortaya çıktığı tur sersemletme etkilerine açıktır.",wk:"Relikt yağı · Samum",src:"u",from:"Witcher 3: Blood and Wine",lore:"Mağaraların derinliklerinde, gürültü yapan madencileri avlayan zırhlı relikt."},
+{id:"silvan",n:"Silvan",cat:"Relikt",tr:1,sp:0,st:[6,8,8,6,8,6,4,6],stun:6,hp:40,dod:7,atk:[["Toynak","3d6+2","REF",7,"Yere devirir"]],ab:"Keçi bacaklı, şakacı orman ruhu. Sözlü çatışmaya bayılır; kendini eğlendiren birine dokunmaz.",wk:"Relikt yağı",src:"u",from:"Witcher 3: Blood and Wine",lore:"Kır şenliklerinin davetsiz misafiri. Bir silvanın kanunsuz olduğunu söylemek, rüzgârın kanunsuz olduğunu söylemek gibidir."},
+/* ---------- Elementa ---------- */
+{id:"toprakel",n:"Toprak elementali",cat:"Elementa",tr:2,sp:20,st:[1,8,5,16,4,1,1,6],stun:10,hp:100,dod:3,atk:[["Yumruk ×2","6d6","REF",7,"Savuşturulamaz, turda 2"],["Şok dalgası","4d6","REF",6,"5 m, yere devirir"]],ab:"Zehir, kanama, ateş ve zihin büyüsüne bağışık. Kesme ve delmeden yarım hasar.",wk:"Elementa yağı · Dimeritium bombası",src:"u",from:"Witcher 3",lore:"Bir büyücünün çağırıp bağladığı kaya ve topraktan beden. Efendisi ölse bile verilen emri sürdürür."},
+{id:"atesel",n:"Ateş elementali",cat:"Elementa",tr:2,sp:5,st:[1,10,8,10,8,1,1,7],stun:9,hp:80,dod:6,atk:[["Yumruk ×2","5d6","REF",8,"Ateş %75, turda 2"],["Ateş topu","5d6","DEX",8,"15 m, Ateş %100"]],ab:"Ateşe bağışık. 2 m içinde duran her tur 1d6 ısı hasarı alır. Sudan ve dondurucu etkilerden çift hasar.",wk:"Elementa yağı · Kuzey Rüzgârı · Dimeritium",src:"u",from:"Witcher 3",lore:"Büyücü kulelerinin kapı bekçisi."},
+{id:"buzel",n:"Buz elementali",cat:"Elementa",tr:2,sp:15,st:[1,8,6,14,5,1,1,7],stun:10,hp:90,dod:4,atk:[["Yumruk ×2","6d6","REF",7,"Donma %50, turda 2"],["Buz sarkıtları","4d6","DEX",7,"10 m"]],ab:"Donmaya bağışık, ateşten çift hasar.",wk:"Elementa yağı · Igni · Dimeritium",src:"u",from:"Witcher 3 (Skellige)",lore:"Skellige'nin buzullarında ya da bir Aen Elle büyücüsünün yanında görülür."},
+{id:"gargoyl",n:"Gargoyl",cat:"Elementa",tr:1,sp:15,st:[1,8,6,12,6,1,1,6],stun:9,hp:70,dod:4,atk:[["Pençe ×2","5d6","REF",7,"turda 2"]],ab:"Hareketsizken heykel gibidir (Stealth +10). Uçar. Zehir ve kanamaya bağışık.",wk:"Elementa yağı · Dimeritium",src:"u",from:"Witcher 3 · Witcher 1",lore:"Taştan bekçi. Bir büyücü malikânesinin çatısındaki her heykele güvenmeyin."},
+{id:"cin",n:"Cin",cat:"Elementa",tr:3,sp:0,st:[10,12,10,8,12,5,5,15],stun:10,hp:120,dod:10,atk:[["Rüzgâr","6d6","WILL",12,"20 m, yere devirir"],["Şimşek","8d6","WILL",12,"Sersem %50"]],ab:"Maddesizdir; yalnızca büyü ve Dimeritium ona dokunur. Mühürlü bir şişeye hapsedilebilir. Onu çağırana üç dilek borçlu olduğu söylenir; ama dilekler hep beklenmedik biçimde gerçekleşir.",wk:"Dimeritium · mühür · doğru dilek",src:"u",from:"Kitaplar ('Son Dilek')",lore:"Geralt ile Yennefer'i birbirine bağlayan şey, Geralt'ın bir cine dilediği son dilekti."},
+{id:"avtazisi",n:"Vahşi Av tazısı",cat:"Elementa",tr:1,sp:5,st:[2,9,8,8,9,1,1,6],stun:7,hp:50,dod:7,atk:[["Isırık","4d6","REF",8,"Donma %50"]],ab:"Soğuğa bağışık, ateşten çift hasar. Uluması: 10 m içindekiler Courage DC 15. Ardında buz izi bırakır.",wk:"Elementa yağı · Igni",src:"u",from:"Witcher 3",lore:"Aen Elle'nin buzdan tazıları; Vahşi Av gökyüzünde geçerken yerde koşarlar."},
+/* ---------- İnsanlar ---------- */
+{id:"witcherr",n:"Witcher (Kedi Okulu)",cat:"İnsan",tr:2,sp:12,st:[6,10,9,8,8,2,4,7],stun:8,hp:50,dod:8,atk:[["Çelik kılıç","2d6+4","REF",9,"Hızlı vuruş: turda 2"],["Gümüş kılıç","1d6+2","REF",9,"Canavarlara 3d6 ek"],["İşaret","—","WILL",7,"Aard ya da Igni"]],ab:"İksirler: Kırlangıç (turda 3 HP), Kedi (gece görüşü). Witcher işaretleri. Medalyonu büyüyü sezer. Para için her işi yapar.",wk:"Dimeritium (işaretleri keser)",src:"u",from:"Kitaplar · Witcher 3",lore:"Kedi Okulu witcherları ün kaybetmiş bir okulun dağınık paralı askerleridir; çoğu suikastı da kontrat sayar."},
+{id:"cadiavcisi",n:"Cadı avcısı",cat:"İnsan",tr:1,sp:10,st:[5,7,6,7,6,3,4,7],stun:7,hp:35,dod:5,atk:[["Kılıç","2d6+4","REF",7,""],["Arbalet","3d6+3","DEX",7,""]],ab:"Dimeritium kelepçe ve bomba taşır: büyü kullananlara karşı Dimeritium bombası (2 tur büyü yok).",wk:"—",src:"u",from:"Witcher 3",lore:"Kutsal Ateş adına büyücü, elf ve 'canavar dostu' avlayan fanatikler."},
+{id:"akinci",n:"Skellige akıncısı",cat:"İnsan",tr:0,sp:8,st:[3,7,6,8,6,3,4,6],stun:7,hp:35,dod:4,atk:[["Balta","3d6+2","REF",7,""],["Kalkan darbesi","1d6+2","REF",6,"Sendeleme"]],ab:"Kalkan duvarı: yan yana iki akıncı birbirine +2 blok verir.",wk:"—",src:"u",from:"Witcher 3 · Kitaplar",lore:"Skellige klanlarının uzun gemileriyle kıyıları yağmalayan savaşçıları. Ölümü değil, korkaklığı utanç sayarlar."},
+{id:"druid",n:"Druid",cat:"İnsan",tr:1,sp:2,st:[7,6,5,5,5,6,5,9],stun:7,hp:35,dod:4,atk:[["Asa","2d6","REF",5,""],["Doğa büyüsü","—","WILL",8,"Sarmaşık tutuşu ya da böcek sürüsü"]],ab:"Hayvanlara hükmeder (1d6 kurt ya da kuş sürüsü). Bitkilerden tuzak kurar. Vigor 8.",wk:"Dimeritium",src:"u",from:"Witcher 3 (Skellige) · Kitaplar",lore:"Doğanın dengesini koruyan bilgeler. Skellige'de Ermion'un gölgesinde, Kuzey'de ise Mayena çemberlerinde yaşarlar."},
+{id:"suikastci",n:"Suikastçı",cat:"İnsan",tr:1,sp:5,st:[6,9,9,6,8,4,5,6],stun:6,hp:30,dod:8,atk:[["Zehirli hançer","2d6+2","REF",8,"Zehir %75"],["Atma bıçağı","1d6+2","DEX",8,"10 m"]],ab:"Pusu ustası: ilk saldırısı fark edilmezse hasar ×2. Kaçış yolu her zaman hazırdır.",wk:"—",src:"u",from:"Kitaplar · Witcher 2",lore:"Kral katilleri Letho ve Rience gibi, bir kralın ya da bir büyücünün kirli işini görenler."},
+/* ---------- Irklar ---------- */
+{id:"elf",n:"Elf (Aen Seidhe)",cat:"Irk",tr:1,sp:5,st:[5,8,8,5,7,4,5,6],stun:5,hp:30,dod:6,atk:[["Uzun yay","4d6","DEX",8,"200 m"],["Elf kılıcı","2d6+4","REF",6,""]],ab:"Ormanda Stealth ve Wilderness Survival +2. Uzun ömürlü, sanatçı ve okçu.",wk:"—",src:"u",from:"Kitaplar · Witcher 3",lore:"Kürelerin Birleşimi'nden sonra gemilerle gelip kıtanın efendisi oldular; insanlar gelince geri çekildiler. Çoğu Scoia'tael saflarında ya da Dol Blathanna'nın son vadilerinde yaşar."},
+{id:"aenelle",n:"Aen Elle (Vahşi Av savaşçısı)",cat:"Irk",tr:2,sp:18,st:[6,10,8,10,8,2,4,9],stun:9,hp:70,dod:6,atk:[["Büyük kılıç","6d6","REF",8,"Donma %25"]],ab:"Soğuğa bağışık. Zırhı buz büyüsüyle güçlendirilmiştir. Navigatörleri (Caranthir gibi) portal açar; navigatör ölürse Av geri çekilir.",wk:"Dimeritium (navigatörü durdurur) · Igni",src:"u",from:"Kitaplar ('Kırlangıç Kulesi', 'Göl Hanımı') · Witcher 3",lore:"Başka bir dünyanın elfleri. Vahşi Av, onların kızıl süvarileridir. Ciri'nin kanındaki Kadim Kan için kıtaya gelirler."},
+{id:"cuce",n:"Cüce (Mahakam savaşçısı)",cat:"Irk",tr:1,sp:14,st:[5,7,6,9,4,4,7,7],stun:8,hp:40,dod:4,atk:[["Savaş baltası","4d6","REF",7,""],["Savaş çekici","4d6+2","REF",7,""]],ab:"Doğal zırh 2 (kalın deri). Endurance ve Courage +2. Taş, metal ve madencilik bilgisi.",wk:"—",src:"u",from:"Kitaplar · Witcher 3",lore:"Mahakam dağlarından. Zoltan Chivay ve Yarpen Zigrin gibi; tüccar, demirci, paralı asker ya da bankacı (Vivaldi bankası)."},
+{id:"gnom",n:"Gnom",cat:"Irk",tr:0,sp:5,st:[7,6,8,3,5,5,9,5],stun:4,hp:20,dod:6,atk:[["Gwyhyr kılıcı","2d6+4","REF",6,""]],ab:"Crafting +3. Küçük ve çevik: büyük rakiplere karşı Dodge +1.",wk:"—",src:"u",from:"Kitaplar",lore:"Dünyanın en iyi kılıçlarını onlar döver: gwyhyr. Mahakam'da cücelerle birlikte yaşarlar."},
+{id:"bucukluk",n:"Buçukluk",cat:"Irk",tr:0,sp:2,st:[5,7,8,3,5,6,6,5],stun:4,hp:20,dod:7,atk:[["Hançer","1d6+2","REF",5,""],["Sapan","1d6","DEX",7,"20 m"]],ab:"Resist Magic +2. Gizlenmede ve pazarlıkta usta.",wk:"—",src:"u",from:"Kitaplar ('Bilgeliğin Sınırı', 'Kader Kılıcı')",lore:"Dainty Biberveldt'in halkı: çiftçi, tüccar, iyi yemek ve iyi ayakkabı tutkunu."},
+{id:"driyad",n:"Driyad",cat:"Irk",tr:1,sp:0,st:[5,9,10,5,8,4,5,8],stun:6,hp:30,dod:7,atk:[["Yay","4d6+2","DEX",10,"Sessiz, 150 m"]],ab:"Brokilon ormanında neredeyse görünmezdir (Stealth +10). Brokilon suyu her yarayı iyileştirir.",wk:"—",src:"u",from:"Kitaplar ('Kader Kılıcı')",lore:"Yalnızca kadınlardan oluşan, Brokilon'u bekleyen orman halkı. Kayıp kız çocuklarını kendilerinden biri yaparlar. Ciri bir zamanlar neredeyse onlardan biri olacaktı."},
+{id:"doppler",n:"Doppler",cat:"Irk",tr:1,sp:0,st:[8,7,7,5,6,7,5,6],stun:5,hp:30,dod:6,atk:[["Hançer","1d6+2","REF",6,""]],ab:"Gördüğü canlının şeklini, sesini ve yüzeysel anılarını kopyalar (Disguise +15). Barışçıldır. Ancak köpekler ve dikkatli büyücüler fark eder.",wk:"Gümüş · köpekler · Witcher medalyonu titrer",src:"u",from:"Kitaplar ('Bilgeliğin Sınırı') · Witcher 1",lore:"Dudu Biberveldt, Novigrad'da bir buçukluğun kılığına girip onun işini ondan daha iyi yürütmüştü. Doppler avcıları onları neşter gibi kılıklarından avlar."},
+{id:"vran",n:"Vran",cat:"Irk",tr:0,sp:5,st:[6,7,6,7,6,3,6,7],stun:7,hp:35,dod:5,atk:[["Mızrak","3d6","REF",6,"Uzun erim"]],ab:"Soğukkanlı, sabırlı. Eski büyülere ve yazıtlara hakim.",wk:"—",src:"u",from:"Kitaplar",lore:"Kertenkele benzeri, nesli neredeyse tükenmiş kadim ırk. Elflerden önce kıtadaydılar; geriye mezarları ve taş yazıtları kaldı."},
+{id:"bobolak",n:"Bobolak",cat:"Irk",tr:0,sp:2,st:[4,8,7,6,6,2,4,6],stun:6,hp:30,dod:6,atk:[["Pençe","2d6+2","REF",6,""]],ab:"Dağda ve madende yön kaybetmez. Yabancılara güvenmez.",wk:"—",src:"u",from:"Kitaplar",lore:"Kısa, kıllı ve yalnız yaşayan bir ırk. Elfler gelince dağlara ve madenlere çekildiler."},
+{id:"vodyanoy",n:"Vodyanoy (balık halkı)",cat:"Irk",tr:1,sp:5,st:[5,7,6,7,6,3,4,7],stun:7,hp:35,dod:5,atk:[["Mızrak","3d6+2","REF",6,""]],ab:"Su altında nefes alır ve SPD +3 ile yüzer. Karada uzun süre kalırsa Endurance DC 14 ya da STA -5.",wk:"—",src:"u",from:"Witcher 1 · halk inancı",lore:"Göllerin derinliklerinde kadim bir tanrıya tapan balık yüzlü halk. İnsanlarla sınırları gergindir."},
+{id:"werebbubb",n:"Werebbubb",cat:"Irk",tr:0,sp:2,st:[3,6,6,8,6,3,3,6],stun:7,hp:35,dod:4,atk:[["Yumruk","2d6+2","REF",5,""]],ab:"Sakin ve barışçıldır; kışkırtılmadıkça saldırmaz.",wk:"—",src:"u",from:"Kitaplar",lore:"İri, tüylü, neredeyse soyu tükenmiş bir ırk. Kıtada son görülenleri bir masal kahramanı gibi anlatılır."}
+];
+/* Kitaptaki ve maceradaki kayıtlar için kaynak ve kısa bilgi */
+window.BXMETA={
+ bandit:{pg:270,lore:"Kaçaklar, asker kaçakları ve savaşın açlığa ittiği köylüler. Savaş uzadıkça yollar onlarla doldu."},
+ mage:{pg:272,lore:"Kaos'u kullanan, saygı gören ve korkulan mutantlar. Bir büyücü haritadaki en tehlikeli şeydir."},
+ scoia:{pg:274,lore:"Sincaplar: insanlara karşı savaşan elf ve cüce gerillaları. Nilfgaard onları kullanır, Kuzey asar."},
+ drowner:{pg:276,lore:"Halk, çok kötü birinin cesedi suya düşünce boğulana dönüştüğüne inanır. Nehir kıyılarında sürüyle yaşar."},
+ ghoul:{pg:278,lore:"Savaşla birlikte Kuzey'de çoğalan leş yiyiciler. Gece savaş alanlarında dolaşırlar."},
+ hag:{pg:280,lore:"Konuşabilen, tuzak kuran ve kurbanını kandıran nekrofaj. Mezarlıklarda kafatası çemberleri bırakır."},
+ wraith:{pg:282,lore:"Ölülerin ve lanetlilerin, dünyaya geri dönen ruhları. Bir intikam ya da bitmemiş bir iş onları tutar."},
+ noon:{pg:284,lore:"Düğünden hemen önce öldürülen genç kadınların ruhları olduğuna inanılır. Öğle sıcağında tarlalarda dans ederler."},
+ wolf:{pg:286,lore:"Beş altı kişilik sürüyle avlanır; ateş onları geri püskürtür. Savaş uzadıkça kasabalara kadar inmeye başladılar."},
+ were:{pg:288,lore:"Ayışığında insandan kurda dönüşen lanetliler. Lanet çoğu zaman bir kadının ya da tanrının öfkesinden doğar."},
+ siren:{pg:290,lore:"Eskiden balık kuyruklu güzel kadınlardı; zamanla denizcileri avlayan kanatlı canavarlara dönüştüler."},
+ griffin:{pg:292,lore:"Soylular onu armasına koyar, köylüler sürüsünü ona kaptırır. Bir çift grifon, bir yolu tek başına kesebilir."},
+ endrega:{pg:294,lore:"Ormanlarda yuvalar kuran böcekler. Halk onları sıradan haşere sanır, bu yüzden çok köylü ölür."},
+ arachas:{pg:296,lore:"Bataklıkta kımıldayan ama görünmeyen bir şey duyarsanız muhtemelen bir arakastır."},
+ golem:{pg:298,lore:"Tek insan yapımı canavar. Elementlerin gücüyle yapılır ve büyücünün emriyle canlanır."},
+ fiend:{pg:300,lore:"Dağlarda yaşayan, üç gözlü ve geyik boynuzlu dev relikt. Gözlerinden birine bakan hipnoza düşer."},
+ nekker:{pg:302,lore:"Köprü altlarında yaşayıp yolunu kaybedenleri avlayan küçük, sürü halindeki ogroidler."},
+ troll:{pg:304,lore:"Büyük inşaatçılardır; köprüleri ve duvarları onlar yapar. Konuşulabilir ve pazarlık edilebilir."},
+ wyvern:{pg:306,lore:"İki ayaklı ejderhaya benzer; kuyruğundaki zehir ölümcüldür."},
+ katakan:{pg:308,lore:"Yarasaya ya da kurda dönüştüğü söylenen alt vampir. Görünmez olabilir."},
+ dog:{pg:310,lore:"Sahibini kaybetmiş, sürüye katılmış köpekler. Kokuyla iz sürerler."},
+ snake:{pg:311,lore:"Bataklık ve çayırların sessiz tehlikesi."},
+ horse:{pg:312,lore:"Bir witcher'ın en sadık dostu. Bütün atlarına Kelpie ya da Hamamböceği adını veren witcherlar vardır."},
+ warhorse:{pg:312,lore:"Savaşta ürkmeyen, ağır zırhlı süvarinin atı."},
+ gelin:{lore:"Bu maceranın hayaleti: Gosia. 'Kapıyı kim kilitledi?' diye sorar."},
+ gelin2:{lore:"Yeni bir parti için zayıflatılmış öğle gelini."},
+ wit:{lore:"Direnişten kalan son adam; maceranın dostu ya da tanığı."},
+ ceal:{lore:"Köyü işgal eden Nilfgaard levazım subayı."},
+ nilf:{lore:"İmparatorluğun disiplinli piyadeleri."},
+ koylu:{lore:"Savaşın en çok ezdiği insanlar."}
+};
+
+</script>
+<!--BX-END-->
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1118,7 +1296,7 @@ const SK=[
 ];
 const SKM=Object.fromEntries(SK.map(s=>[s[0],s]));
 
-const CATS=['İnsan','Nekrofaj','Hayalet','Lanetli','Melez','Böcek','Ogroid','Drakonid','Vampir','Relikt','Yapay','Hayvan','Macera'];
+const CATS=['İnsan','Irk','Nekrofaj','Hayalet','Lanetli','Melez','Böcek','Ogroid','Drakonid','Vampir','Relikt','Elementa','Yapay','Hayvan','Macera'];
 // st: INT REF DEX BODY SPD EMP CRA WILL ; atk: [ad, zar, stat, yetenek, ek]
 const BEST=[
  {id:'gelin',n:'Öğle Gelini (Gosia)',cat:'Macera',icon:'Hayalet',tr:1,sp:0,st:[5,8,6,7,6,1,1,9],stun:6,hp:60,dod:9,atk:[['Pençe ×2','5d6','REF',8,'turda 2 saldırı']],ab:'Maddesiz: Yrden ya da Ay Tozu olmadan fiziksel saldırı işlemez. Toz hortumu, Öğle dansı. Ay ışığında -2. İtiraf kuralı (macera): gerçek söylenirse HP yarıya iner.',wk:'Hayalet yağı · Yrden · Ay Tozu bombası',pr:1},
@@ -1152,9 +1330,11 @@ const BEST=[
  {id:'horse',n:'At',cat:'Hayvan',tr:0,sp:0,st:[1,4,5,12,12,4,1,4],stun:8,hp:40,dod:8,atk:[['Toynak','2d6+2','REF',6,'']],ab:'Koşu 36 m.',wk:'—'},
  {id:'warhorse',n:'Savaş atı',cat:'Hayvan',tr:0,sp:0,st:[1,6,6,14,11,3,1,6],stun:10,hp:50,dod:6,atk:[['Toynak','4d6+2','REF',8,'']],ab:'Courage +10: savaşta ürkmez.',wk:'—'}
 ];
+(window.BX||[]).forEach(b=>{if(!BEST.some(x=>x.id===b.id))BEST.push(b)});
+BEST.forEach(b=>{const m=(window.BXMETA||{})[b.id];if(m){if(m.lore&&!b.lore)b.lore=m.lore;if(m.pg&&!b.pg){b.pg=m.pg;b.src=b.src||'k'}}if(!b.src)b.src=b.cat==='Macera'?'m':/^Uyarlama/.test(b.ab)?'u':b.pg?'k':'u';if(!b.from)b.from=b.src==='k'?'Kitap':b.src==='m'?'Öğle Gelini':''});
 const BM=Object.fromEntries(BEST.map(b=>[b.id,b]));
 const THR=['Kolay','Orta','Zor','Ölümcül'];
-const CATCOL={'İnsan':'#d98c7a','Nekrofaj':'#7fa36a','Hayalet':'#b9d3ff','Lanetli':'#c98b5a','Melez':'#d9b25f','Böcek':'#9b8f4a','Ogroid':'#8d7a68','Drakonid':'#7fb0a0','Vampir':'#c8322b','Relikt':'#a57bd6','Yapay':'#9aa3ad','Hayvan':'#b0916a','Macera':'#e5534b'};
+const CATCOL={'İnsan':'#d98c7a','Nekrofaj':'#7fa36a','Hayalet':'#b9d3ff','Lanetli':'#c98b5a','Melez':'#d9b25f','Böcek':'#9b8f4a','Ogroid':'#8d7a68','Drakonid':'#7fb0a0','Vampir':'#c8322b','Relikt':'#a57bd6','Yapay':'#9aa3ad','Hayvan':'#b0916a','Macera':'#e5534b','Elementa':'#e08a3c','Irk':'#8fc3d6'};
 
 const CONDS=['Ateş','Kanama','Zehir','Sersem','Donma','Sendeleme','Kör','Yerde','Sarhoş'];
 const CONDNOTE={'Ateş':'her bölgeye 5 hasar (zırh emer, zırh ve silah 1 aşınır). Söndürmek: bir tur yuvarlan ya da su dök.','Kanama':'2 hasar aldı. First Aid DC 15 ya da iyileştirme büyüsü durdurur.','Zehir':'3 hasar aldı (zırh işlemez). Endurance DC 15 ile atılır.','Sersem':'eylem yapamaz; tüm turunu Stun save ile geçirir. Ona saldıran DC 10 yeter; ilk darbe ayıltır.','Donma':'SPD -3, REF -1. Physique DC 16 kırar.','Sendeleme':'sonraki eylemde -2, tur başında geçer.','Kör':'saldırı ve savunma -3, görsel Awareness -5. Bir tur gözlerini temizler.','Yerde':'saldırı ve savunma -2; kalkmak hareket eylemi.','Sarhoş':'REF, DEX, INT -2; sözlü çatışma -3.'};
@@ -1432,7 +1612,7 @@ function renderCbt(){
     ${CONDS.map(k=>`<span class="tag ${c.cond.includes(k)?'on':''}" role="button" tabindex="0" aria-pressed="${c.cond.includes(k)}" data-a="cond" data-k="${k}">${k}</span>`).join('')}
     <button class="s" data-a="hid" title="Oyuncu ekranında gizle/göster">${c.hid?'Göster':'Gizle'}</button>
     <button class="s" data-a="del" aria-label="${esc(c.name)} sil" style="margin-left:auto">Sil</button>
-   </div></div>`}).join('')||'<p class="mut">Listede kimse yok. Karakterler ya da Bestiyer sekmesinden ekle.</p>';
+   </div></div>`}).join('')||'<p class="mut">Listede kimse yok. Karakterler ya da Canavarname sekmesinden ekle.</p>';
  $('#rndTop').textContent=S.round;
  $('#sampleNote').classList.toggle('hide',!S.sample);
  const opts='<option value="">— seç —</option>'+L.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
@@ -1706,27 +1886,34 @@ bindSheet($('#sheets'),box=>S.cbt.find(x=>x.id==box.dataset.id),{
  del:c=>{if(c.uid){S.gone=[...(S.gone||[]),c.uid]}S.cbt=S.cbt.filter(x=>x!==c);if(S.turn>=S.cbt.length)S.turn=S.cbt.length-1;renderAll();save()},
  open:c=>openCsModal(c.id)});
 
-/* ================= BESTİYER ================= */
+/* ================= CANAVARNAME ================= */
 let bCat='';
 $('#bCat').innerHTML=['',...CATS].map(k=>`<span class="tag ${k===''?'on':''}" role="button" tabindex="0" data-cat="${k}">${k||'Hepsi'}</span>`).join('');
 $('#bCat').onclick=e=>{const t=e.target.closest('[data-cat]');if(!t)return;bCat=t.dataset.cat;$$('#bCat .tag').forEach(x=>x.classList.toggle('on',x===t));renderBest()};
 $('#bCat').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.cat!=null){e.preventDefault();e.target.click()}};
-$('#bQ').oninput=()=>renderBest();
+$('#bQ').oninput=()=>renderBest();['#bSrc','#bThr','#bSort'].forEach(k=>$(k).onchange=()=>renderBest());
 const monIcon=cat=>{const c=CATCOL[cat]||'#c9ccd4';return`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#111" stroke="${c}" stroke-width="2"/>${
  cat==='Hayalet'?`<path d="M12 30V17a8 8 0 0 1 16 0v13l-3-3-3 3-2-3-2 3-3-3z" fill="${c}"/><circle cx="17" cy="18" r="1.8" fill="#111"/><circle cx="23" cy="18" r="1.8" fill="#111"/>`:
  cat==='Hayvan'||cat==='Lanetli'?`<path d="M11 14l4 4h10l4-4v10l-5 6h-8l-5-6z" fill="${c}"/><circle cx="17" cy="21" r="1.6" fill="#111"/><circle cx="23" cy="21" r="1.6" fill="#111"/>`:
  cat==='Böcek'?`<ellipse cx="20" cy="22" rx="7" ry="9" fill="${c}"/><path d="M13 16l-4-4M27 16l4-4M13 22H8M27 22h5M13 28l-4 3M27 28l4 3" stroke="${c}" stroke-width="2"/>`:
  cat==='Melez'||cat==='Drakonid'?`<path d="M20 12l4 8 8-4-4 10H12L8 16l8 4z" fill="${c}"/>`:
+ cat==='Elementa'?`<path d="M20 8l8 10-8 14-8-14z" fill="${c}"/><path d="M20 8v24M12 18h16" stroke="#111" stroke-width="1.4" opacity=".55"/>`:
+ cat==='Irk'?`<circle cx="20" cy="18" r="6" fill="${c}"/><path d="M14 16l-6-5 5 9zM26 16l6-5-5 9z" fill="${c}"/><path d="M11 32c1-5 5-8 9-8s8 3 9 8z" fill="${c}"/>`:
+ cat==='Vampir'?`<path d="M8 16c4-4 8-2 12 2 4-4 8-6 12-2-2 8-6 12-12 14C14 28 10 24 8 16z" fill="${c}"/><path d="M17 22l1 4 1-4M21 22l1 4 1-4" stroke="#111" stroke-width="1.2"/>`:
  cat==='İnsan'||cat==='Macera'?`<circle cx="20" cy="15" r="5" fill="${c}"/><path d="M11 31c1-6 5-9 9-9s8 3 9 9z" fill="${c}"/>`:
  `<path d="M12 19a8 8 0 1 1 16 0v4l-2 1v4H14v-4l-2-1z" fill="${c}"/><circle cx="17" cy="19" r="1.8" fill="#111"/><circle cx="23" cy="19" r="1.8" fill="#111"/>`}</svg>`};
-function renderBest(){const q=$('#bQ').value.trim().toLocaleLowerCase('tr');
- const L=BEST.filter(b=>(!bCat||b.cat===bCat)&&(!q||(b.n+' '+b.cat+' '+b.ab+' '+b.wk).toLocaleLowerCase('tr').includes(q)));
+const SRCN={k:'Kitaptan',u:'Uyarlama',m:'Bu macera'};
+function renderBest(){const q=$('#bQ').value.trim().toLocaleLowerCase('tr'),sr=$('#bSrc').value,th=$('#bThr').value,so=$('#bSort').value;
+ let L=BEST.filter(b=>(!bCat||b.cat===bCat)&&(!sr||b.src===sr)&&(th===''||b.tr===+th)&&(!q||(b.n+' '+b.cat+' '+b.ab+' '+b.wk+' '+(b.lore||'')+' '+(b.from||'')).toLocaleLowerCase('tr').includes(q)));
+ if(so==='ad')L=[...L].sort((a,b)=>a.n.localeCompare(b.n,'tr'));else if(so==='thr')L=[...L].sort((a,b)=>a.tr-b.tr||a.n.localeCompare(b.n,'tr'));else L=[...L].sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat));
+ $('#bCount').textContent=`${L.length} / ${BEST.length} kayıt`;
  $('#best').innerHTML=L.map(b=>`<article class="mon"><header>${monIcon(b.icon||b.cat)}<div style="flex:1"><h3 style="margin:0">${esc(b.n)}</h3><span class="mut">${esc(b.cat)}</span></div><span class="thr t${b.tr}">${THR[b.tr]}</span></header>
+ <div class="srcl"><span class="src s${b.src}">${SRCN[b.src]||''}${b.src==='k'&&b.pg?` · s.${b.pg}`:''}</span>${b.from&&b.src!=='k'?`<span class="mut">${esc(b.from)}</span>`:''}</div>
  <div class="b"><div class="row" style="gap:4px"><span class="chip">HP ${b.hp}</span><span class="chip">SP ${b.sp}</span><span class="chip">Stun ${b.stun}</span><span class="chip">Savunma ${b.st[1]+b.dod}</span></div>
  <div class="stl">${['INT','REF','DEX','BODY','SPD','EMP','CRA','WILL'].map((k,i)=>`<div>${k}<b>${b.st[i]}</b></div>`).join('')}</div>
  ${b.atk.map(a=>`<p>⚔ <b>${esc(a[0])}</b> ${a[1]!=='—'?esc(a[1]):''} · +${b.st[['INT','REF','DEX','BODY','SPD','EMP','CRA','WILL'].indexOf(a[2])]+a[3]}${a[4]?` · <span class="mut">${esc(a[4])}</span>`:''}</p>`).join('')}
- <p class="mut">${esc(b.ab)}</p><p><span class="gd">Zayıflık:</span> ${esc(b.wk)}</p></div>
- <footer><label class="mut" style="margin:0" for="n-${b.id}">Adet</label><select id="n-${b.id}">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select><button class="s p" data-add="${b.id}" style="flex:1">Savaşa ekle</button></footer></article>`).join('')||'<p class="mut">Eşleşen canavar yok.</p>'}
+ <p class="mut">${esc(b.ab)}</p><p><span class="gd">Zayıflık:</span> ${esc(b.wk)}</p>${b.lore?`<details class="lore"><summary>Bilgi</summary><p>${esc(b.lore)}</p></details>`:''}</div>
+ <footer><label class="mut" style="margin:0" for="n-${b.id}">Adet</label><select id="n-${b.id}">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select><button class="s p" data-add="${b.id}" style="flex:1">Savaşa ekle</button></footer></article>`).join('')||'<p class="mut">Eşleşen yaratık yok.</p>'}
 $('#best').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;addMon(b.dataset.add,+$('#n-'+b.dataset.add).value||1);b.textContent='Eklendi ✓';setTimeout(()=>b.textContent='Savaşa ekle',1200)};
 
 /* ================= SÖZLÜ ================= */
@@ -2450,7 +2637,7 @@ boot();
 if(isPV()){try{bc?.postMessage('hi')}catch(e){}}
 
 /* ================= MASA: ÇOK OYUNCULU ================= */
-const SYNCF=['name','race','prof','col','st','sk','wp','sp','vig','note','hp','max','stun','ref','cond','ds','img','pt','bio','inv','coin','mag','story','home','age','sex','pk','dsk','luk','stam','enc','cw','look'];
+const SYNCF=['name','race','prof','col','st','sk','wp','sp','vig','note','hp','max','stun','ref','cond','ds','img','pt','bio','inv','coin','mag','story','home','age','sex','pk','dsk','luk','stam','enc','cw','look','cid'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const pickF=c=>{const o={};SYNCF.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});return clone(o)};
 const lastSync={},seenRoll={},charDocs={};
@@ -2470,6 +2657,7 @@ function cleanChar(d){const o={},num=(v,a=0,b=999)=>Math.max(a,Math.min(b,Math.r
  o.mag=(Array.isArray(d.mag)?d.mag:[]).slice(0,30).map(m=>({n:str(m?.n,40),el:str(m?.el,20),c:str(m?.c,12),e:str(m?.e,320)}));
  o.pk=(Array.isArray(d.pk)?d.pk:[]).filter(k=>SKM[k]).slice(0,20);o.dsk=SKM[d.dsk]?d.dsk:'';
  o.cw=(Array.isArray(d.cw)?d.cw:[]).slice(0,20).map(w=>({l:num(w?.l,0,3),i:num(w?.i,0,5),s:num(w?.s,0,2)}));o.look=Object.fromEntries(['boy','yapi','isaret','tarz','tavir','koku'].filter(k=>d.look?.[k]).map(k=>[k,str(d.look[k],60)]));o.luk=d.luk==null?null:num(d.luk,0,30);o.stam=d.stam==null?null:num(d.stam,-50,300);o.enc=num(d.enc,0,100);
+ o.cid=/^[a-z0-9]{6,16}$/.test(d.cid||'')?d.cid:'';
  return o}
 /* yazma kuyruğu: belge başına tek yazma */
 const wq={};
@@ -2529,11 +2717,20 @@ $('#netCopy').onclick=async()=>{const v=$('#netLink').value;try{await navigator.
 $('#linked').onclick=e=>{const u=e.target.dataset.back;if(!u)return;S.gone=(S.gone||[]).filter(x=>x!==u);applyCharDoc(u,charDocs[u],true);renderAll();save();renderTable()};
 
 /* ---- Oyuncu tarafı ---- */
+/* karakter defteri: oyuncunun yarattığı bütün karakterler bu tarayıcıda */
+const ROSTER='wdm-roster';
+const rosterGet=()=>{try{const r=JSON.parse(localStorage.getItem(ROSTER)||'[]');return Array.isArray(r)?r.filter(x=>x&&x.cid):[]}catch(e){return[]}};
+const rosterSet=r=>{try{localStorage.setItem(ROSTER,JSON.stringify(r.slice(0,24)))}catch(e){try{localStorage.setItem(ROSTER,JSON.stringify(r.slice(0,24).map(c=>Object.assign({},c,{img:''}))))}catch(e2){}}};
+const newCid=()=>Math.random().toString(36).slice(2,12).padEnd(8,'x');
+function rosterPut(c){if(!c)return;if(!c.cid)c.cid=newCid();const r=rosterGet(),o=Object.assign(pickF(c),{cid:c.cid,at:Date.now()});const i=r.findIndex(x=>x.cid===c.cid);if(i>=0)r[i]=o;else r.unshift(o);rosterSet(r)}
+const pickedKey=()=>window.NET?.active?NET.code:'1';
+const isPicked=()=>{try{return sessionStorage.getItem('wdm-picked')===pickedKey()}catch(e){return false}};
+const setPicked=v=>{try{v?sessionStorage.setItem('wdm-picked',pickedKey()):sessionStorage.removeItem('wdm-picked')}catch(e){}};
 const meRef=()=>'chars/'+myId;
 const localPid=()=>{let v=null;try{v=localStorage.getItem('wdm-pid')}catch(e){}if(!v){v='p-'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('wdm-pid',v)}catch(e){}}return v};
 let meT=0;
 function writeMe(){if(!me)return;try{localStorage.setItem('wdm-me',JSON.stringify(me))}catch(e){}
- clearTimeout(meT);meT=setTimeout(()=>{const o=pickF(me),ch={};for(const k in o)if(JSON.stringify(o[k])!==JSON.stringify(lastMe[k]))ch[k]=o[k];if(Object.keys(ch).length){lastMe=Object.assign(lastMe,clone(ch));dbPut(meRef(),ch)}},350)}
+ clearTimeout(meT);meT=setTimeout(()=>{const o=pickF(me),ch={};for(const k in o)if(JSON.stringify(o[k])!==JSON.stringify(lastMe[k]))ch[k]=o[k];if(Object.keys(ch).length){lastMe=Object.assign(lastMe,clone(ch));dbPut(meRef(),ch)}rosterPut(me)},350)}
 function renderMeNote(){const n=$('#meNote');
  n.innerHTML=!db?'<p class="note">Ortak kayıt bu görünümde yok: karakterin sadece bu tarayıcıda saklanır, zarların DM\'e gitmez.</p>':canWrite===false?'<p class="note hl" style="font-weight:400">Sadece izleme iznin var. Karakterini kaydedip zar atabilmen için DM\'in seni "düzenleyebilir" olarak davet etmesi gerekiyor. Şimdilik zarların sadece sende görünür.</p>':''}
 function renderMe(){if(role!=='pc')return;renderMeNote();
@@ -2569,12 +2766,12 @@ bindSheet($('#mySheet'),()=>me,{after:(c,re)=>{if(re)renderMe();else renderMeSta
 $('#ncGo').onclick=()=>{const n=$('#ncName').value.trim();if(!n){$('#ncName').focus();return}
  const race=$('#ncRace').value,prof=$('#ncProf').value;
  seatMe({name:n,race,prof,col:$('#ncCol').value,st:{},sk:[{k:'dod',v:2},{k:'awa',v:2}],wp:prof==='Witcher'?[{n:'Çelik kılıç',d:'2d6+2',k:'swo'},{n:'Gümüş kılıç',d:'1d6+2',k:'swo'}]:[{n:'Hançer',d:'1d6',k:'smb'}],cond:[]})};
-function seatMe(raw){me=cleanChar(raw);syncDerived(me);me.hp=me.max;me.stam=null;me.luk=null;lastMe=pickF(me);try{localStorage.setItem('wdm-me',JSON.stringify(me))}catch(e){}
+function seatMe(raw){me=cleanChar(raw);syncDerived(me);me.hp=me.max;me.stam=null;me.luk=null;me.cid=newCid();rosterPut(me);lastMe=pickF(me);try{localStorage.setItem('wdm-me',JSON.stringify(me))}catch(e){}
  meTab='act';if(db)dbPut(meRef(),pickF(me),'set');renderMe();room?.presence?.({r:'pc',u:myId}).catch?.(()=>{})}
 $('#ncWiz').onclick=()=>openBuilder({title:'Karakter yaratıcı',done:c=>seatMe(c)});
-function mergeMe(raw){const dt=cleanChar(raw);if(!me){me=dt;lastMe=pickF(dt);renderMe();return}
+function mergeMe(raw){const dt=cleanChar(raw);if(!me){me=dt;lastMe=pickF(dt);if(me.cid)rosterPut(me);renderMe();return}
  let sheetCh=false,ch=false;SYNCF.forEach(k=>{if(JSON.stringify(dt[k])!==JSON.stringify(lastMe[k])){me[k]=clone(dt[k]);lastMe[k]=clone(dt[k]);ch=true;if(!['hp','cond','ds'].includes(k))sheetCh=true}});
- if(!ch)return;const foc=$('#mySheet').contains(document.activeElement);if(sheetCh&&!foc)renderMe();else renderMeStat()}
+ if(!ch)return;rosterPut(me);const foc=$('#mySheet').contains(document.activeElement);if(sheetCh&&!foc)renderMe();else renderMeStat()}
 /* oyuncu haritada kendi jetonunu sürükler */
 let pDrag=null;const pMapEl=$('#pMap');
 const pCell=e=>{const p=svgPt(pMapEl,e);return[Math.max(0,Math.min(MW-1,Math.floor(p.x/CELL))),Math.max(0,Math.min(MH-1,Math.floor(p.y/CELL)))]};
@@ -2615,19 +2812,58 @@ async function renderLobby(){if(!document.body.classList.contains('lobby'))retur
   el.append((pr.name||(p.isMe?'Sen':'Biri'))+(p.presence?.r==='dm'?' · DM':p.presence?.r==='pc'?' · oyuncu':' · lobide')+(p.isMe&&p.sameTab?' (sen)':''));box.append(el)})}
 function showLobby(owner){isOwnerV=owner;document.body.classList.add('lobby');
  if(window.NET?.active){$('#lobNet').classList.remove('hide');$('#lobCode').textContent=NET.code;
-  $('#lobOwner .note').textContent='Masanın kurucusu sensin. Oyuncu tarafını denemek istersen başka bir tarayıcıda (ya da gizli pencerede) bağlantıyı açıp oyuncu olarak katıl.';$('#lobGoPcO').classList.add('hide')}$('#lobOwner').classList.toggle('hide',!owner);$('#lobPlayer').classList.toggle('hide',owner);
+  $('#lobNewNote').textContent='Yeni oturum yeni bir masa kodu alır; eski bağlantı çalışmaz, yeni bağlantıyı oyunculara gönderirsin. Günlük ve tur sıfırlanır. Karakterler, düşmanlar, harita ve sahneler olduğu gibi kalır.';$('#lobNew').textContent='Yeni kodla oturumu başlat';
+  $('#lobOwner > .note').textContent='Masanın kurucusu sensin. Oyuncu tarafını denemek istersen başka bir tarayıcıda (ya da gizli pencerede) bağlantıyı açıp oyuncu olarak katıl.';$('#lobGoPcO').classList.add('hide')}$('#lobOwner').classList.toggle('hide',!owner);$('#lobPlayer').classList.toggle('hide',owner);
  if(!owner&&canWrite===false)$('#lobPnote').textContent='Sadece izleme iznin var: sahneyi ve zarları görürsün, ama karakter kaydetmek için DM\'in seni "düzenleyebilir" olarak davet etmesi gerekir.';
  usr?.me?.().then(m=>{if(m?.name)$('#lobHi').textContent=`Hoş geldin, ${m.name}`}).catch(()=>{});
  if(db)db.doc('table/pub').get().then(s=>{if(s.exists){lobPub=s.data();renderLobby()}}).catch(()=>{});
  renderLobby();(owner?$('#lobGoDm'):$('#lobGoPc')).focus()}
 async function enterDM(newSes){role='dm';ssSet('dm');document.body.classList.remove('lobby');ready();route();room?.presence({r:'dm',u:null}).catch(()=>{});
  await startDM();
- if(newSes){S.session=newSes;S.log=[];S.turn=-1;S.round=1;S.rolls=[];S.last=null;S.cbt.forEach(c=>c.init=0);log(`${newSes.no}. oturum başladı: ${newSes.name}`,'Masa');renderAll();renderLog();save()}else{send();syncOut()}}
-async function enterPC(){ssSet('pc');document.body.classList.remove('lobby');await startPC();ready()}
+ if(newSes){S.session=newSes;S.log=[];S.turn=-1;S.round=1;S.rolls=[];S.last=null;S.cbt.forEach(c=>c.init=0);if(window.NET?.active)newSes.code=NET.code;log(`${newSes.no}. oturum başladı: ${newSes.name}`,'Masa');if(window.NET?.active){log(`Yeni masa kodu: ${NET.code}. Bağlantıyı oyunculara gönder; eski bağlantı artık çalışmaz.`,'Masa');setTimeout(()=>{const m=$('#netCard')||$('#netLink')?.closest('.card');if(m){m.scrollIntoView({block:'center'});m.classList.add('flash');setTimeout(()=>m.classList.remove('flash'),2600)}},300)}renderAll();renderLog();save()}else{send();syncOut()}}
+async function enterPC(){ssSet('pc');document.body.classList.remove('lobby');if(!isPicked()){await showPick();return}await startPC();ready()}
+let pkSel=null,pkActive=null;
+async function showPick(){ready();document.body.classList.add('picking','player');
+ myId=(usr?await usr.id():null)||localPid();
+ if(usr){try{canWrite=await usr.can('data.write')}catch(e){}}
+ pkActive=null;
+ if(db){try{const s=await Promise.race([db.doc(meRef()).get(),new Promise(r=>setTimeout(()=>r(null),8000))]);if(s?.exists)pkActive=cleanChar(s.data())}catch(e){}}
+ let loc=null;try{loc=JSON.parse(localStorage.getItem('wdm-me')||'null')}catch(e){}
+ const r=rosterGet();
+ const adopt=c=>{if(!c)return null;c=cleanChar(c);if(!c.cid){const m=r.find(x=>x.name===c.name&&x.race===c.race&&x.prof===c.prof);c.cid=m?m.cid:newCid()}return c};
+ if(loc){loc=adopt(loc);if(!r.some(x=>x.cid===loc.cid))rosterPut(loc)}
+ if(pkActive){pkActive=adopt(pkActive);rosterPut(pkActive)}
+ const R=rosterGet();pkSel=pkActive?.cid||R[0]?.cid||null;
+ const ses=(await (db?db.doc('table/pub').get().then(s=>s.exists?s.data():null).catch(()=>null):null))?.ses;
+ $('#pkSes').textContent=ses?`${ses.no}. oturum · ${ses.name}`:(window.NET?.active?`Masa ${NET.code}`:'');
+ renderPick();($('#pkList .pkc.on .pksel')||$('#pkNew')).focus()}
+function renderPick(){const R=rosterGet();
+ $('#pkList').innerHTML=R.length?R.map(c=>{const D=derived(c)||{},mx=c.max||D.hp||1,hp=c.hp==null?mx:c.hp,on=c.cid===pkSel,act=pkActive&&pkActive.cid===c.cid;
+  return`<div class="pkc${on?' on':''}"><button class="pksel" data-cid="${esc(c.cid)}" role="option" aria-selected="${on}"><span class="pkpor">${avatar(c,'pkav')}</span><b>${esc(c.name)}</b><span class="mut">${esc([c.race,c.prof].filter(Boolean).join(' · ')||'—')}</span><span class="mut">Can ${hp} / ${mx}${c.cw?.length?` · Kritik ×${c.cw.length}`:''}</span><span class="pkhp" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,hp/mx*100))}%"></i></span></button>
+  <span class="pkchk" aria-hidden="true">✓</span>${act?'<span class="pkbadge">Bu masada</span>':''}<button class="s pkdel" data-del="${esc(c.cid)}" aria-label="${esc(c.name)} karakterini sil">Sil</button></div>`}).join(''):'<div class="pkempty"><p style="margin:0 0 6px;font-size:18px;color:var(--ink)">Henüz karakterin yok</p><p style="margin:0">Aşağıdan yeni bir karakter oluştur; kitaptaki yedi adımı sırayla geçeceksin.</p></div>';
+ $('#pkGo').disabled=!R.some(c=>c.cid===pkSel);
+ const c=R.find(c=>c.cid===pkSel);$('#pkGo').textContent=c?`${c.name} ile oturuma gir`:'Oturuma gir'}
+$('#pkList').onclick=e=>{const d=e.target.closest('[data-del]');if(d){const R=rosterGet(),c=R.find(x=>x.cid===d.dataset.del);if(!c)return;
+  if(pkActive&&pkActive.cid===c.cid){alert('Bu karakter şu an masada oturuyor. Silmeden önce başka bir karakterle oturuma gir.');return}
+  if(!confirm(`${c.name} silinsin mi? Bu geri alınamaz.`))return;rosterSet(R.filter(x=>x.cid!==c.cid));if(pkSel===c.cid)pkSel=rosterGet()[0]?.cid||null;renderPick();return}
+ const b=e.target.closest('[data-cid]');if(!b)return;pkSel=b.dataset.cid;renderPick();$(`#pkList [data-cid="${CSS.escape(pkSel)}"]`)?.focus()};
+$('#pkList').ondblclick=e=>{if(e.target.closest('[data-cid]')&&!$('#pkGo').disabled)$('#pkGo').click()};
+$('#pkNew').onclick=()=>openBuilder({title:'Karakter yaratıcı',done:raw=>{const c=cleanChar(raw);syncDerived(c);c.hp=c.max;c.stam=null;c.luk=null;c.cid=newCid();rosterPut(c);pkSel=c.cid;renderPick();$('#pkGo').focus()}});
+$('#pkBack').onclick=()=>{setPicked(false);ssSet('');if(window.NET?.active)NET.leave();else location.reload()};
+$('#pkGo').onclick=async()=>{const R=rosterGet(),c=R.find(x=>x.cid===pkSel);if(!c)return;const b=$('#pkGo');b.disabled=true;b.textContent='Masaya oturuluyor…';
+ const ch=cleanChar(c);ch.cid=c.cid;syncDerived(ch);if(c.hp==null||c.max==null)ch.hp=ch.max;
+ if(!(pkActive&&pkActive.cid===ch.cid)){
+  if(db&&canWrite!==false){try{await Promise.race([db.doc(meRef()).set(pickF(ch)),new Promise(r=>setTimeout(r,6000))])}catch(e){}}
+  try{localStorage.setItem('wdm-me',JSON.stringify(ch))}catch(e){}
+ }else if(db&&canWrite!==false)dbPut(meRef(),{cid:ch.cid});
+ me=null;lastMe={};setPicked(true);document.body.classList.remove('picking');meTab='act';await startPC();ready()};
 $('#lobGoDm').onclick=()=>enterDM();
-$('#lobNew').onclick=()=>{const n=$('#lobName').value.trim();if(!n){$('#lobName').focus();return}enterDM({name:n.slice(0,60),no:(S.session?.no||0)+1,at:Date.now()})};
+$('#lobNew').onclick=async()=>{const n=$('#lobName').value.trim();if(!n){$('#lobName').focus();return}const ns={name:n.slice(0,60),no:(S.session?.no||0)+1,at:Date.now()};
+ if(window.NET?.active&&NET.host){const b=$('#lobNew');b.disabled=true;b.textContent='Yeni masa kodu hazırlanıyor…';
+  try{sessionStorage.setItem('wdm-newses',JSON.stringify(ns))}catch(e){}ssSet('dm');await NET.rotate();location.reload();return}
+ enterDM(ns)};
 $('#lobGoPc').onclick=()=>enterPC();$('#lobLeave').onclick=()=>{if(confirm('Masadan çıkıp giriş ekranına dönülsün mü?'))NET.leave()};$('#lobGoPcO').onclick=()=>enterPC();
-const backLobby=()=>{ssSet('');location.reload()};$('#toLobby').onclick=backLobby;$('#toLobby2').onclick=backLobby;
+const backLobby=()=>{ssSet('');setPicked(false);location.reload()};$('#toLobby').onclick=backLobby;$('#toLobby2').onclick=backLobby;
 
 async function connect(){
  const w=window.claude;if(!w?.use){role='dm';ready();$('#sync').textContent='Bağlantı: canlı paylaşım bu görünümde yok; aynı tarayıcıdaki pencereler yine de eşleşmeye çalışır.';renderTable();return}
@@ -2651,12 +2887,12 @@ async function connect(){
  }).catch(()=>{$('#sync').textContent='Bağlantı: canlı paylaşım kurulamadı.'});
  if(isPV()){if(db)db.doc('table/pub').onSnapshot(s=>{if(s.exists){pvData=s.data();renderPV(pvData)}},()=>{});return}
  const mem=ssGet();
- if(mem==='dm'&&owner)await enterDM();
+ if(mem==='dm'&&owner){let ns=null;try{ns=JSON.parse(sessionStorage.getItem('wdm-newses')||'null');sessionStorage.removeItem('wdm-newses')}catch(e){}await enterDM(ns||undefined)}
  else if(mem==='pc')await enterPC();
  else showLobby(owner);
 }
 if(isPV())ready();
-(window.NET?NET.gate():Promise.resolve()).then(()=>{if(window.NET?.active)NET.net.onStatus(()=>{if(role==='dm')renderNet();const m=$('#meConn');if(role==='pc'&&m){const st=NET.net.state();m.textContent=!st.brokers?'Bağlantı koptu, yeniden deneniyor…':!st.host?'DM şu an masada değil. Karakterin kayıtlı; DM gelince eşleşir.':''}});return connect()});
+(window.NET?NET.gate():Promise.resolve()).then(()=>{if(window.NET?.active)NET.net.onStatus(()=>{if(role==='dm')renderNet();const m=$('#meConn');if(role==='pc'&&m){const st=NET.net.state();m.textContent=!st.brokers?'Bağlantı koptu, yeniden deneniyor…':!st.host?'DM şu an masada değil. Karakterin kayıtlı; DM gelince eşleşir. DM yeni oturum başlattıysa yeni bağlantıyı iste.':''}});return connect()});
 }
 </script>
 </body>

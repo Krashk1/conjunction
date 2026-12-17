@@ -126,7 +126,7 @@ function Net(code,isHost,name){
    return}
   // oyuncu
   if(t==='h'){
-   if(m.t==='docs'){hostSeen=Math.max(hostSeen,m.at&&Date.now()-m.at<30000?Date.now():hostSeen);
+   if(m.t==='docs'){const at=+m.at||0;if(at&&at<docsAt)return;if(at)docsAt=at;hostSeen=Math.max(hostSeen,m.at&&Date.now()-m.at<30000?Date.now():hostSeen);
     const mine=store['chars/'+uid];store=m.d||{};
     const want=LS.get(PEND);
     if(store['chars/'+uid]===undefined&&want){store['chars/'+uid]=want;pub('c/'+uid,{t:'op',u:uid,op:'set',path:'chars/'+uid,data:want,r:'re'})}
@@ -140,8 +140,10 @@ function Net(code,isHost,name){
    return}
   if(t==='r/'+uid&&m.t==='ack'){const f=pend[m.r];if(f){delete pend[m.r];f()}}
  }
- let adopted=false;
+ let adopted=false,docsAt=0;
 
+ this.close=async()=>{try{if(isHost){await pub('h',{t:'down'});clients.forEach(c=>{if(c.connected)c.publish(B+'h',new Uint8Array(0),{retain:true,qos:1})})}
+  await new Promise(r=>setTimeout(r,350));clients.forEach(c=>{try{c.end(true)}catch(e){}})}catch(e){}};
  /* ---------- bağlan ---------- */
  this.start=async()=>{
   K=await keyFor(code);B=K.base;
@@ -175,12 +177,20 @@ const SS='wnet-ses';
 const ses={get(){try{return JSON.parse(sessionStorage.getItem(SS))}catch(e){return null}},set(v){try{v?sessionStorage.setItem(SS,JSON.stringify(v)):sessionStorage.removeItem(SS)}catch(e){}}};
 const NET={active:false,net:null,code:'',host:false,normCode,
  link(){const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('masa',this.code);return u.toString()},
+ async rotate(){if(!this.host||!this.net)return null;const old=this.code,c=newCode();
+  const d=LS.get('wnet-db-'+old);if(d)LS.set('wnet-db-'+c,d);
+  LS.set('wnet-host',{code:c,at:Date.now(),prev:old});
+  const s=ses.get()||{};s.code=c;s.host=true;ses.set(s);
+  await this.net.close();try{localStorage.removeItem('wnet-db-'+old)}catch(e){}
+  this.code=c;return c},
  leave(){ses.set(null);try{sessionStorage.removeItem('wdm-mode')}catch(e){}const u=new URL(location.href);u.search='';u.hash='';location.href=u.toString()},
  async gate(){
   if(window.claude?.use)return; // claude.ai içinde: kendi altyapısı
   if(location.hash==='#oyuncu')return; // yayın penceresi aynı tarayıcıdaki DM'den beslenir
   if(!window.isSecureContext||!crypto?.subtle){document.body.classList.add('nonet');return}
   let s=ses.get();
+  const qm=new URLSearchParams(location.search).get('masa');
+  if(s&&qm&&normCode(qm)!==s.code)s=null; // farklı bir masanın bağlantısı açıldı
   if(!s)s=await this.ask();
   this.active=true;this.code=s.code;this.host=!!s.host;
   const st=document.getElementById('gateMsg');
